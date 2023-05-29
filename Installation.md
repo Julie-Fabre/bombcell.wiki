@@ -12,4 +12,4 @@ If you have z-lib compressed ephys data, compressed with [mtscomp](https://githu
 
 ### Requirements 
 
-Bombcell is currently compatible with MATLAB >= 2020a
+Bombcell has been tested on MATLAB >= 2020a. You may get bugs if you use an older matlab version.
