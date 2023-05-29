@@ -1,5 +1,4 @@
 * [Installation](#Installation)
-* [Dependancies](#Dependancies)
 * [Quality metrics guide ](#Quality-metrics-guide)
 * [Quality metrics GUI guide ](#Quality-metrics-GUI-guide)
 * [Ephys properties guide](#Ephys-properties-guide)
