@@ -1,5 +1,5 @@
 * [Installation](#Installation)
-* [Guide to bombcell's quality metrics](#Guide-to-bombcell's-quality-metrics)
+* [Guide to bombcell's quality metrics](#Guide-to-bombcell-s-quality-metrics)
 * [Quality metrics GUI guide ](#Quality-metrics-GUI-guide)
 * [Ephys properties guide](#Ephys-properties-guide)
 * [Recommended pre-processing](#Recommended-pre-processing)
