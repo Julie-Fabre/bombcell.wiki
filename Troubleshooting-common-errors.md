@@ -10,6 +10,6 @@ You have the same number of units (try to do `length(qMetric)` and `length(uniqu
 
 Kilosort's labels are 0-indexed (ie starts at 0). This isn't very practical in matlab, so we add a `+ 1` to 1-index them. To find the kilosort label, simply do `qMetric.clusterID - 1`.
 
-##### *Something else*
+### *Something else*
 
 Please raise a github issue or alternatively email [us](mailto:julie.mfabre@gmail.com).
