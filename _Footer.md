@@ -1,1 +1,1 @@
-💣
+💣 Any issues? [Create a github issue](https://github.com/Julie-Fabre/bombcell/issues) to get support. Alternatively, you can email [us](mailto:julie.mfabre@gmail.com). 
