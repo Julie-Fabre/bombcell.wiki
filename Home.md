@@ -1,4 +1,4 @@
-Welcome to the bombcell wiki!
+Welcome to the bombcell 💣 wiki!
 
 Bombcell is a powerful toolbox designed to evaluate the quality of recorded units and extract essential electrophysiological properties. It is specifically tailored for units recorded with Neuropixel probes (3A, 1.0, and 2.0) using SpikeGLX or OpenEphys and spike-sorted with Kilosort.
 
