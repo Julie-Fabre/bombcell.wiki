@@ -1,3 +1,4 @@
+* [Home](Home)
 * [Installation](Installation)
 * [Guide to bombcell's quality metrics](Guide-to-bombcell's-quality-metrics)
 * [Guide to bombcell's GUI](Guide-to-bombcell's-GUI)
