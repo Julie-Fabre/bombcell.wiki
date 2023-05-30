@@ -6,4 +6,5 @@
 * [Troubleshooting: common errors](Troubleshooting-common-errors)
 * [Other ephys utilities](Other-ephys-utilities)
 * [Example studies that use bombcell](Example-studies-that-use-bombcell)
+* [Important changes log](Important-changes-log)
 * [Contact us](Contact-us)
