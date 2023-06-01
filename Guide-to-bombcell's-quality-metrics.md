@@ -15,7 +15,7 @@ Additionally, in order to avoid possible conflicts, all Bombcell functions are p
    `[spikeTimes_samples, spikeTemplates, templateWaveforms, templateAmplitudes, pcFeatures,
      pcFeatureIdx, channelPositions] = bc_loadEphysData(ephysKilosortPath)`
 
-2. Run all quality metrics and clasify cells with the function `bc_runAllQualityMetrics`, eg:
+2. Run all quality metrics and classify cells with the function `bc_runAllQualityMetrics`, eg:
 
     `[qMetric, unitType] = bc_runAllQualityMetrics(param, spikeTimes_samples, spikeTemplates,
       templateWaveforms, templateAmplitudes, pcFeatures, pcFeatureIdx, channelPositions, savePath)`
@@ -25,7 +25,7 @@ Additionally, in order to avoid possible conflicts, all Bombcell functions are p
     `unitQualityGuiHandle = bc_unitQualityGUI(memMapData, ephysData, qMetric, forGUI, rawWaveforms,
       param, probeLocation, unitType, loadRawTraces)`
 
-4. Refine classification : choose quality metric thresholds (see the section Setting appropriate quality metric paramaters and thresholds below).
+4. Refine classification : choose quality metric thresholds (see the section Setting appropriate quality metric parameters and thresholds below).
 
 ### *Plotting quality metrics*
 
@@ -56,13 +56,13 @@ In addition, Bombcells' GUI allows you to flip through cells and their quality m
 
   Additionally, optionally if `param.saveMatFileForGUI` is set to true, Bombcell saves a templates.qualityMetricDetailsforGUI.mat file containing various data needed for Bombcells GUI. This data can also be loaded using the function `bc_loadMetricsForGUI`.
 
-### *Setting appropriate quality metric paramaters and thresholds*
+### *Setting appropriate quality metric parameters and thresholds*
 
-We suggest first computing quality metrics with the default paramater values (defined by the `param` structure in `bc_qualityParamValues`). You can fine-tune the thresholds based on your specific neuronal region and requirements by looking at the following:
+We suggest first computing quality metrics with the default parameter values (defined by the `param` structure in `bc_qualityParamValues`). You can fine-tune the thresholds based on your specific neuronal region and requirements by looking at the following:
 
 - individual units, in the interactive [GUI](#Quality-metrics-GUI-guide ). Do the current quality metric threshold classify units into categories in a reasonable manner? (ie do "good"-classified units look good ?)
 
-- the distribution histograms of the units' quality metrics (see General plots). Ther can be natural places to set thresholds id there are for instance bimodal distributions.
+- the distribution histograms of the units' quality metrics (see General plots). There can be natural places to set thresholds id there are for instance bimodal distributions.
 
 - the numbers of units removed by each quality metric.
 
@@ -73,7 +73,7 @@ We suggest first computing quality metrics with the default paramater values (de
 Depending on your settings, Bombcell takes between 2' and 35' for a typical 1 hour long neuropixels recording, on a computer with 32GB of RAM. The running time varies according to three main parameters:
 - if this is the first run, raw waveforms are extracted from your raw .bin or .dat ephys file. These are then saved in two .npy files. Subsequent runs load in the already extracted waveforms and thus take ~10-15' less. Initial running time increases or decreases as the number of spikes extracted per unit, defined  by `param.nRawSpikesToExtract`, increases or decreases.
 - if `param.computeDrift` is true, drift is computed. This can add ~10' per run, and is disabled by default.
-- if `param.computeDistanceMetrics` is true, several distance metrics are computed. This can add ~10' per run. Distance metrics are susceptible to probe drift, and correlate well with a units raw waveform amplitude. As a result, we suggest using a units amplitude instead of distance metrics and this parameter is diabled by default.
+- if `param.computeDistanceMetrics` is true, several distance metrics are computed. This can add ~10' per run. Distance metrics are susceptible to probe drift, and correlate well with a units raw waveform amplitude. As a result, we suggest using a units amplitude instead of distance metrics and this parameter is disabled by default.
 
 ## Detailed overview of the quality metrics
 
@@ -90,11 +90,11 @@ Depending on your settings, Bombcell takes between 2' and 35' for a typical 1 ho
 
 ### Quality metrics to classify multi-units
 
-After classifying noise units, the remaining units are classifyed as good single units if the criteria below are met. They are classifying as multi-units otherwise.
+After classifying noise units, the remaining units are classified as good single units if the criteria below are met. They are classifying as multi-units otherwise.
 
 - the estimated percentage of spikes missing is below the `param.maxPercSpikesMissing`
 
-    The percent of spikes missing (false negatives) is estimated by fitting a gaussian the distribution of amplitudes, with a cutoff parameter. This assumes the spike amplitudes follow a gaussian distribution, which is not strictly true for bursty cells, like MSNs. Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the percentage of spikes missing is estimated seperately on these time chunks. Then, only the time chunks with a percent of spikes missing below the threshold are kept, and the rest of the quality metrics are computed on these epochs. This can be of use in cases where there is a lot of drift during the recording.
+    The percent of spikes missing (false negatives) is estimated by fitting a gaussian the distribution of amplitudes, with a cutoff parameter. This assumes the spike amplitudes follow a gaussian distribution, which is not strictly true for bursty cells, like MSNs. Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the percentage of spikes missing is estimated separately on these time chunks. Then, only the time chunks with a percent of spikes missing below the threshold are kept, and the rest of the quality metrics are computed on these epochs. This can be of use in cases where there is a lot of drift during the recording.
 
     Below: example of unit with many spikes below the detection threshold in the first two time chunks of the recording.
 
@@ -136,7 +136,7 @@ After classifying noise units, the remaining units are classifyed as good single
 
 If `param.plotGlobal` is set to true, after computing quality metrics, bombcell will output 3 summary plots for each dataset :
 
-- a [Euler diagram](https://en.wikipedia.org/wiki/Euler_diagram) of the number of units classifyed as noise/multi-unit with each quality metric. Numbers in the circles indicate the number of units classifying as noise/multi-unit by that quality metric/intersection of quality metrics.
+- a [Euler diagram](https://en.wikipedia.org/wiki/Euler_diagram) of the number of units classified as noise/multi-unit with each quality metric. Numbers in the circles indicate the number of units classifying as noise/multi-unit by that quality metric/intersection of quality metrics.
 
     <img src="https://github.com/Julie-Fabre/bombcell/blob/master/images/unitRemovedEulerVenn.png" width=60% height=60%>
 
@@ -144,7 +144,7 @@ If `param.plotGlobal` is set to true, after computing quality metrics, bombcell 
 
     <img src="https://github.com/Julie-Fabre/bombcell/blob/master/images/generalPlotHist.png" width=100% height=100%>
 
-- template waveforms for each unit classiyed as good, multi-unit and noise, overlaid on top of each other. This is a quick way of checking there is no odd, noisy unit that has mistakenly been classifyed as either good or multi-unit.
+- template waveforms for each unit classified as good, multi-unit and noise, overlaid on top of each other. This is a quick way of checking there is no odd, noisy unit that has mistakenly been classified as either good or multi-unit.
 
     <img src="https://github.com/Julie-Fabre/bombcell/blob/master/images/waveformsSingleNoise.png" width=70% height=70%>
 
