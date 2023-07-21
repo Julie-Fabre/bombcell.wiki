@@ -2,7 +2,9 @@ Welcome to the bombcell 💣 wiki!
 
 Bombcell is a powerful toolbox designed to evaluate the quality of recorded units and extract essential electrophysiological properties. It is specifically tailored for units recorded with Neuropixel probes (3A, 1.0, and 2.0) using SpikeGLX or OpenEphys and spike-sorted with Kilosort.
 
-Please note that bombcell is currently unpublished (manuscript under preparation). If you find Bombcell useful in your work, we kindly request that you email us in order to acknowledge its contribution.
+Please note that Bombcell is currently unpublished (manuscript under preparation). If you find Bombcell useful in your work, we kindly request that you cite:
+
+> Fabre, JMJ, van Beest, EH, Peters, AJ, Carandini, M, & Harris, KD. (2023). Bombcell: automated curation and cell classification of spike-sorted electrophysiology data. (1.0.0). Zenodo. https://doi.org/10.5281/zenodo.8172822.
 
 If you have any issues or suggestions please [create a github issue](https://github.com/Julie-Fabre/bombcell/issues) by going to the "issues" tab and clicking on the green "new issue" button. Alternatively, you can email [us](mailto:julie.mfabre@gmail.com). 
 
