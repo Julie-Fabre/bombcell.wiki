@@ -4,7 +4,7 @@ Bombcell is a powerful toolbox designed to evaluate the quality of recorded unit
 
 Please note that Bombcell is currently unpublished (manuscript under preparation). If you find Bombcell useful in your work, we kindly request that you cite:
 
-> Julie M.J. Fabre, Enny H. van Beest, Andrew J. Peters, Matteo Carandini, & Kenneth H. Harris. (2023). Bombcell: automated curation and cell classification of spike-sorted electrophysiology data. (1.0.0). Zenodo. https://doi.org/10.5281/zenodo.8172822
+> Julie M.J. Fabre, Enny H. van Beest, Andrew J. Peters, Matteo Carandini, & Kenneth H. Harris. (2023). Bombcell: automated curation and cell classification of spike-sorted electrophysiology data (1.0.0). Zenodo. https://doi.org/10.5281/zenodo.8172822
 
 If you have any issues or suggestions please [create a github issue](https://github.com/Julie-Fabre/bombcell/issues) by going to the "issues" tab and clicking on the green "new issue" button. Alternatively, you can email [us](mailto:julie.mfabre@gmail.com). 
 
