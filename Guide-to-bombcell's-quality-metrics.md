@@ -66,7 +66,7 @@ We suggest first computing quality metrics with the default parameter values (de
 
 - the numbers of units removed by each quality metric.
 
-- It may also be helpful to plot the quantity you which to measure as a function of each quality metric (see [Fig. 2 Harris et al., Nat. Neuro, 2016](https://www.nature.com/articles/nn.4365/figures/2)).
+- It may also be helpful to plot the quantity you are measuring as a function of each quality metric (see [Fig. 2 Harris et al., Nat. Neuro, 2016](https://www.nature.com/articles/nn.4365/figures/2)).
 
 ### *Running speed and bottlenecks*
 
