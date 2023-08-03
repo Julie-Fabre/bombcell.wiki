@@ -1,5 +1,7 @@
 :rocket: Here's a log of important changes in bombcell:
 
+- :bookmark: 2023/07/21: Bombcell version 1 released! [10.5281/zenodo.8172821](https://doi.org/10.5281/zenodo.8172821)
+
 - :goal_net: 2023/07/06: Updated SNR calculation. Previously was using largest peak rather largest absolute value - thanks @LaurenzMuessig !
 
 - :broom: 2023/06/23: Added un-whitening step to templates - thanks @petersaj !
