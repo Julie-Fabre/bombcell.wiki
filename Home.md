@@ -10,6 +10,8 @@ If you have any issues or suggestions please [create a github issue](https://git
 
 *Table of contents*
 
+- [Why use quality metrics?](https://github.com/Julie-Fabre/bombcell/wiki/Why-use-quality-metrics%3F)
+
 - [Installation](https://github.com/Julie-Fabre/bombcell/wiki/Installation)
 
 - [Guide to bombcell's quality metrics](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-quality-metrics)
