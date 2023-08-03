@@ -1,4 +1,5 @@
 * [Home](Home)
+* [Why use quality metrics?](Why-use-quality-metrics%3F)
 * [Installation](Installation)
 * [Guide to bombcell's quality metrics](Guide-to-bombcell's-quality-metrics)
 * [Guide to bombcell's GUI](Guide-to-bombcell's-GUI)
