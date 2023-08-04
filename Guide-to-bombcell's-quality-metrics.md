@@ -14,19 +14,24 @@ Take a look at [bc_qualityMetrics_pipeline](https://github.com/Julie-Fabre/bombc
 
 1. Load ephys data, eg:
 
-   `[spikeTimes_samples, spikeTemplates, templateWaveforms, templateAmplitudes, pcFeatures,
-     pcFeatureIdx, channelPositions] = bc_loadEphysData(ephysKilosortPath)`
+```MATLAB
+    [spikeTimes_samples, spikeTemplates, templateWaveforms, templateAmplitudes, pcFeatures,
+      pcFeatureIdx, channelPositions] = bc_loadEphysData(ephysKilosortPath)
+```
 
 2. Run all quality metrics and classify cells with the function `bc_runAllQualityMetrics`, eg:
 
-    `[qMetric, unitType] = bc_runAllQualityMetrics(param, spikeTimes_samples, spikeTemplates,
-      templateWaveforms, templateAmplitudes, pcFeatures, pcFeatureIdx, channelPositions, savePath)`
+```MATLAB
+    [qMetric, unitType] = bc_runAllQualityMetrics(param, spikeTimes_samples, spikeTemplates,
+      templateWaveforms, templateAmplitudes, pcFeatures, pcFeatureIdx, channelPositions, savePath)
+```
 
 3. Look at global output plots and flip through cells with the GUI:
 
-    `unitQualityGuiHandle = bc_unitQualityGUI(memMapData, ephysData, qMetric, forGUI, rawWaveforms,
-      param, probeLocation, unitType, loadRawTraces)`
-
+```MATLAB
+    unitQualityGuiHandle = bc_unitQualityGUI(memMapData, ephysData, qMetric, forGUI, rawWaveforms,
+      param, probeLocation, unitType, loadRawTraces)
+```
 4. Refine classification : choose quality metric thresholds (see the section Setting appropriate quality metric parameters and thresholds below).
 
 ### *Plotting quality metrics*
