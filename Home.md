@@ -8,26 +8,23 @@ Please note that Bombcell is currently unpublished (manuscript under preparation
 
 If you have any issues or suggestions please [create a github issue](https://github.com/Julie-Fabre/bombcell/issues) by going to the "issues" tab and clicking on the green "new issue" button. Alternatively, you can email [us](mailto:julie.mfabre@gmail.com). 
 
-*Table of contents*
+# Table of contents
 
+### Overview
 - [Why use quality metrics?](https://github.com/Julie-Fabre/bombcell/wiki/Why-use-quality-metrics%3F)
-
 - [Installation](https://github.com/Julie-Fabre/bombcell/wiki/Installation)
-
-- [Guide to bombcell's quality metrics](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-quality-metrics)
-
-- [Guide to bombcell's GUI](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-GUI)
-
-- [Guide to bombcell's ephys properties](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-ephys-properties)
-
 - [Recommended pre-processing and data acquisition](https://github.com/Julie-Fabre/bombcell/wiki/Recommended-pre-processing)
 
+### Quality metrics 
+- [Guide to bombcell's quality metrics](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-quality-metrics)
+- [Guide to bombcell's GUI](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-GUI)
+
+### Ephys properties and classifying cells 
+- [Guide to bombcell's ephys properties](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-ephys-properties)
+
+### Troubleshooting and other resources
 - [Troubleshooting: common errors](https://github.com/Julie-Fabre/bombcell/wiki/Troubleshooting-common-errors)
-
-- [Other ephys utilities](https://github.com/Julie-Fabre/bombcell/wiki/Other-ephys-utilities)
-
 - [Example studies that use bombcell](https://github.com/Julie-Fabre/bombcell/wiki/Example-studies-that-use-bombcell)
-
+- [Other ephys utilities](https://github.com/Julie-Fabre/bombcell/wiki/Other-ephys-utilities)
 - [Important changes log](https://github.com/Julie-Fabre/bombcell/wiki/Important-changes-log)
-
 - [Contact us](https://github.com/Julie-Fabre/bombcell/wiki/Contact-us)
