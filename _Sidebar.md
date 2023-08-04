@@ -1,12 +1,21 @@
-* [Home](Home)
+### [Home](Home)
+
+### Overview
 * [Why use quality metrics?](Why-use-quality-metrics%3F)
 * [Installation](Installation)
+* [Recommended pre-processing and data acquisition](Recommended-pre-processing)
+
+
+### Quality metrics 
 * [Guide to bombcell's quality metrics](Guide-to-bombcell's-quality-metrics)
 * [Guide to bombcell's GUI](Guide-to-bombcell's-GUI)
+
+### Ephys properties and classifying cells 
 * [Guide to bombcell's ephys properties](Guide-to-bombcell's-ephys-properties)
-* [Recommended pre-processing and data acquisition](Recommended-pre-processing)
+
+### Troubleshooting and other resources
 * [Troubleshooting: common errors](Troubleshooting-common-errors)
-* [Other ephys utilities](Other-ephys-utilities)
 * [Example studies that use bombcell](Example-studies-that-use-bombcell)
 * [Important changes log](Important-changes-log)
+* [Other ephys utilities](Other-ephys-utilities)
 * [Contact us](Contact-us)
