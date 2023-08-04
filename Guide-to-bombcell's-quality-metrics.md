@@ -10,6 +10,8 @@ Additionally, in order to avoid possible conflicts, all Bombcell functions are p
 
 ### *A run-through of a typical workflow*
 
+Take a look at [bc_qualityMetrics_pipeline](https://github.com/Julie-Fabre/bombcell/blob/master/bc_qualityMetrics_pipeline.m) to see an example workflow.
+
 1. Load ephys data, eg:
 
    `[spikeTimes_samples, spikeTemplates, templateWaveforms, templateAmplitudes, pcFeatures,
