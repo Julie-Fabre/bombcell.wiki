@@ -19,4 +19,4 @@ To begin using Bombcell:
 
 ### Requirements 
 
-Bombcell has been tested on MATLAB >= 2020a. You may get bugs if you use an older matlab version.
+Bombcell has been tested on MATLAB >= 2020a.  You may get bugs if you use an older matlab version. Bombcell has been successfully used on Ubuntu (20.04 LTS "Focal Fossa"), Debian (11 "Bullseye" and 12 "Bookworm") and Windows 10.
