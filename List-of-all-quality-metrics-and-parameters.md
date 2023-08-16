@@ -18,4 +18,4 @@ Here is a list of all the quality metrics, and associated parameters, that bombc
 | Signal-to-noise ratio                         | `signalToNoiseRatio`           | `param.waveformBaselineNoiseWindow`              | if `param.computeDrift` is true| `param.minSNR` |  MUA (Multi-unit) |
 | Isolation distance                            | `isoD`            | if `param.computeDistanceMetrics` is true| `param.nChannelsIsoDist` | `param.isoDmin` |  MUA (Multi-unit) |
 | L-ratio                                       | `Lratio`           | if `param.computeDistanceMetrics` is true| `param.nChannelsIsoDist` | `param.lratioMax` |  MUA (Multi-unit) |
-| Silhouette score                              | `x`           | if `param.computeDistanceMetrics` is true | xx | `param.ssMin` |  MUA (Multi-unit) |
+| Silhouette score                              | `silhouetteScore`           | if `param.computeDistanceMetrics` is true | `param.nChannelsIsoDist` | `param.ssMin` |  MUA (Multi-unit) |
