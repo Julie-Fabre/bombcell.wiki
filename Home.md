@@ -6,7 +6,7 @@ Please note that Bombcell is currently unpublished (manuscript under preparation
 
 > Julie M.J. Fabre, Enny H. van Beest, Andrew J. Peters, Matteo Carandini, & Kenneth D. Harris. (2023). Bombcell: automated curation and cell classification of spike-sorted electrophysiology data. Zenodo. https://doi.org/10.5281/zenodo.8172821
 
-If you have any issues or suggestions please [create a github issue](https://github.com/Julie-Fabre/bombcell/issues) by going to the "issues" tab and clicking on the green "new issue" button. Alternatively, you can email [us: julie[dot]mfabre[at]gmail[dot]com](mailto:julie.mfabre@gmail.com). 
+If you have any issues or suggestions please [create a github issue](https://github.com/Julie-Fabre/bombcell/issues) by going to the "issues" tab and clicking on the green "new issue" button. Alternatively, you can email  [us: juliemfabre[at]gmail[dot]com](mailto:juliemfabre@gmail.com).
 
 # Table of contents
 
