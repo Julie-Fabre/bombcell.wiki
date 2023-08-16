@@ -8,6 +8,7 @@
 
 ### Quality metrics 
 * [Guide to bombcell's quality metrics](Guide-to-bombcell's-quality-metrics)
+* [List of all quality metrics and parameters](List-of-all-quality-metrics-and-parameters)
 * [Guide to bombcell's GUI](Guide-to-bombcell's-GUI)
 
 ### Ephys properties and classifying cells 
