@@ -17,6 +17,7 @@ If you have any issues or suggestions please [create a github issue](https://git
 
 ### Quality metrics 
 - [Guide to bombcell's quality metrics](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-quality-metrics)
+- [List of all quality metrics and parameters](https://github.com/Julie-Fabre/bombcell/wiki/List-of-all-quality-metrics-and-parameters)
 - [Guide to bombcell's GUI](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-GUI)
 
 ### Ephys properties and classifying cells 
