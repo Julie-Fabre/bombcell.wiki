@@ -1,5 +1,4 @@
-Here is a list of all the quality metrics, and associated parameters, that bombcell can compute : 
-
+### List of all the quality metrics, and associated parameters
 -Noise parameters: 
 
 | Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter | 
@@ -32,7 +31,70 @@ Here is a list of all the quality metrics, and associated parameters, that bombc
 | L-ratio                                       | `Lratio`           | if `param.` `computeDistanceMetrics`| Yes (see below) | `param.lratioMax` |
 | Silhouette score                              | `silhouetteScore`           | if `param.` `computeDistanceMetrics` | Yes (see below) | `param.ssMin` |  
 
-Here is a list of all the parameters associated with quality metrics:
+### List of all the parameters associated with quality metrics
+
+- General parameters: 
+
 | Brief description                             | Parameter             | Associated quality metrics | Options |
 | --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
-| Plot 
+| Plot | `plotDetails` | N/A | |
+| Plot | `plotGlobal` | N/A | |
+| Plot | `verbose` | N/A | |
+| Plot | `reextractRaw` | N/A | |
+| Plot | `saveAsParquet` | N/A | |
+| Plot | `saveMatFileForGUI` | N/A | |
+
+- Ephys data parameters:
+
+| Brief description                             | Parameter             | Associated quality metrics | Options |
+| --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
+| Plot | `ephys_sample_rate` | N/A | |
+| Plot | `nChannels` | N/A | |
+| Plot | `nSyncChannels` | N/A | |
+| Plot | `ephysMetaFile` | N/A | |
+| Plot | `rawFile` | N/A | |
+
+- Quality metric parameters: 
+
+| Brief description                             | Parameter             | Associated quality metrics | Options |
+| --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
+| Plot | `nRawSpikesToExtract` | N/A | |
+| Plot | `saveMultipleRaw` | N/A | |
+| Plot | `decompressData` | N/A | |
+| Plot | `spikeWidth` | N/A | |
+| Plot | `extractRaw` | N/A | |
+| Plot | `waveformBaselineNoiseWindow` | N/A | |
+| Plot | `tauR_valuesMin` | N/A | |
+| Plot | `tauR_valuesStep` | N/A | |
+| Plot | `tauR_valuesMax` | N/A | |
+| Plot | `tauC` | N/A | |
+| Plot | `computeTimeChunks` | N/A | |
+| Plot | `deltaTimeChunk` | N/A | |
+| Plot | `driftBinSize` | N/A | |
+| Plot | `computeDrift` | N/A | |
+| Plot | `waveformBaselineWindowStart` | N/A | |
+| Plot | `waveformBaselineWindowStop` | N/A | |
+| Plot | `minThreshDetectPeaksTroughs` | N/A | |
+| Plot | `computeDistanceMetrics` | N/A | |
+| Plot | `nChannelsIsoDist` | N/A | |
+
+- Classification parameters: 
+
+| Brief description                             | Parameter             | Associated quality metrics | Options |
+| --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
+| Plot | `minAmplitude` | N/A | |
+| Plot | `maxRPVviolations` | N/A | |
+| Plot | `maxPercSpikesMissing` | N/A | |
+| Plot | `minNumSpikes` | N/A | |
+| Plot | `maxDrift` | N/A | |
+| Plot | `minSNR` | N/A | |
+| Plot | `maxNPeaks` | N/A | |
+| Plot | `maxNTroughs` | N/A | |
+| Plot | `somatic` | N/A | |
+| Plot | `minWvDuration` | N/A | |
+| Plot | `maxWvDuration` | N/A | |
+| Plot | `minSpatialDecaySlope` | N/A | |
+| Plot | `maxWvBaselineFraction` | N/A | |
+| Plot | `isoDmin` | N/A | |
+| Plot | `lratioMax` | N/A | |
+| Plot | `ssMin` | N/A | |
