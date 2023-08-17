@@ -10,7 +10,7 @@ Here is a list of all the quality metrics, and associated parameters, that bombc
 | Main waveform peak precedes trough            | `isSomatic`           | Always               | N/A                  | `param.` `somatic` | Non-somatic |
 | Main waveform peak is larger than trough      | `isSomatic`           | Always               | N/A                  | `param.` `somatic` | Non-somatic |
 | Number of spikes                              | `nSpikes`     | Always               | N/A                  | `param.` `minNumSpikes` | MUA (Multi-unit) |
-| Percentage of spikes below detection threshold| `percentageSpikesMissing` `_gaussian`   | Always               | N/A          | `param.maxPercSpikesMissing`|  MUA (Multi-unit) |
+| Percentage of spikes below detection threshold| `percentageSpikesMissing` `_gaussian`   | Always               | N/A          | `param.` `maxPercSpikesMissing`|  MUA (Multi-unit) |
 | Fraction of refractory period violations      | `fractionRPVs` `_estimatedTauR` | Always               | Yes (see below) | `param.` `maxRPVviolations` |  MUA (Multi-unit) |
 | Drift estimate                                | `maxDriftEstimate`           | Always               | N/A                  | `param.` `maxDrift` |  MUA (Multi-unit) |
 | Presence ratio                                | `presenceRatio`           | Always            | Yes (see below) | `param.` `minPresenceRatio` |  MUA (Multi-unit) |
