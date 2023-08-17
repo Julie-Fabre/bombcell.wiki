@@ -14,8 +14,8 @@ Here is a list of all the quality metrics, and associated parameters, that bombc
 | Fraction of refractory period violations      | `fractionRPVs_estimatedTauR` | Always               | Yes (see below) | `param.maxRPVviolations` |  MUA (Multi-unit) |
 | Drift estimate                                | `maxDriftEstimate`           | Always               | N/A                  | `param.maxDrift` |  MUA (Multi-unit) |
 | Presence ratio                                | `presenceRatio`           | Always            | Yes (see below) | `param.minPresenceRatio` |  MUA (Multi-unit) |
-| Mean raw waveform amplitude                   | `rawAmplitude`            | if `param.extractRaw==1` | Yes (see below) | `param.max` |  MUA (Multi-unit) |
+| Mean raw waveform amplitude                   | `rawAmplitude`            | if `param.extractRaw` | Yes (see below) | `param.max` |  MUA (Multi-unit) |
 | Signal-to-noise ratio                         | `signalToNoiseRatio`           | Yes (see below) | if `param.computeDrift` is true| `param.minSNR` |  MUA (Multi-unit) |
-| Isolation distance                            | `isoD`            | if `param.computeDistanceMetrics==1` | Yes (see below) | `param.isoDmin` |  MUA (Multi-unit) |
-| L-ratio                                       | `Lratio`           | if `param.computeDistanceMetrics==1`| Yes (see below) | `param.lratioMax` |  MUA (Multi-unit) |
-| Silhouette score                              | `silhouetteScore`           | if `param.computeDistanceMetrics==1` | Yes (see below) | `param.ssMin` |  MUA (Multi-unit) |
+| Isolation distance                            | `isoD`            | if `param.computeDistanceMetrics` | Yes (see below) | `param.isoDmin` |  MUA (Multi-unit) |
+| L-ratio                                       | `Lratio`           | if `param.computeDistanceMetrics`| Yes (see below) | `param.lratioMax` |  MUA (Multi-unit) |
+| Silhouette score                              | `silhouetteScore`           | if `param.computeDistanceMetrics` | Yes (see below) | `param.ssMin` |  MUA (Multi-unit) |
