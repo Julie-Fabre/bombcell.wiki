@@ -37,32 +37,32 @@
 
 | Brief description                             | Parameter             | Associated quality metrics | Options |
 | --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
-| Plot | `plotDetails` | N/A | |
-| Plot | `plotGlobal` | N/A | |
-| Plot | `verbose` | N/A | |
-| Plot | `reextractRaw` | N/A | |
-| Plot | `saveAsParquet` | N/A | |
-| Plot | `saveMatFileForGUI` | N/A | |
+| Plot all quality metrics, for each unit | `plotDetails` | N/A | |
+| Plot global summary plots for each dataset | `plotGlobal` | N/A | |
+| Display progress bar and information | `verbose` | N/A | |
+| Re-extract raw mean waveforms | `reextractRaw` | N/A | |
+| Save data in .parquet files | `saveAsParquet` | N/A | |
+| Save a .mat structure, to be used in GUI | `saveMatFileForGUI` | N/A | |
 
 - Ephys data parameters:
 
 | Brief description                             | Parameter             | Associated quality metrics | Options |
 | --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
-| Plot | `ephys_sample_rate` | N/A | |
-| Plot | `nChannels` | N/A | |
-| Plot | `nSyncChannels` | N/A | |
-| Plot | `ephysMetaFile` | N/A | |
-| Plot | `rawFile` | N/A | |
+| Ephys sample rate | `ephys_sample_rate` | `qMetric.rawAmplitude` | |
+| Number of channels recorded in ephys binary file | `nChannels` |`qMetric.rawAmplitude`| |
+| Number of sync channels recorded in ephys binary file | `nSyncChannels` | `qMetric.rawAmplitude` | |
+| Location of ephys .meta or .oebin file | `ephysMetaFile` | `qMetric.rawAmplitude` | |
+| Location of ephys .bin or .dat raw data file | `rawFile` | `qMetric.rawAmplitude` | |
 
 - Quality metric parameters: 
 
 | Brief description                             | Parameter             | Associated quality metrics | Options |
 | --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
-| Plot | `nRawSpikesToExtract` | N/A | |
-| Plot | `saveMultipleRaw` | N/A | |
-| Plot | `decompressData` | N/A | |
-| Plot | `spikeWidth` | N/A | |
-| Plot | `extractRaw` | N/A | |
+| Number of raw spikes to extract | `nRawSpikesToExtract` | `qMetric.rawAmplitude` | |
+| Plot | `saveMultipleRaw` | `qMetric.rawAmplitude` | |
+| Plot | `decompressData` | `qMetric.rawAmplitude` | |
+| Plot | `spikeWidth` | `qMetric.rawAmplitude` | |
+| Plot | `extractRaw` | `qMetric.rawAmplitude` | |
 | Plot | `waveformBaselineNoiseWindow` | N/A | |
 | Plot | `tauR_valuesMin` | N/A | |
 | Plot | `tauR_valuesStep` | N/A | |
