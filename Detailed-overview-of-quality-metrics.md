@@ -116,7 +116,7 @@ If a unit has less than `param.minSpikes` spikes, it is classified as multi-unit
 
 The percent of spikes missing (false negatives) is estimated by fitting a gaussian the distribution of amplitudes, with a cutoff parameter. This assumes the spike amplitudes follow a gaussian distribution, which is not strictly true for bursty cells, like for instance Medium Spiny Neurons in the striatum. 
 
-Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the percentage of spikes missing is estimated separately on these time chunks. Then, only the time chunks with a percent of spikes missing below the threshold are kept, and the rest of the quality metrics are computed on these epochs. These time points are stored in `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop`. This can be of use in cases where there is a lot of drift during the recording.
+Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the percentage of spikes missing (and the fraction of refractpry period violations -see below) is estimated separately on these time chunks. Then, only the time chunks with a percent of spikes missing  and fraction of refractory period violations (see below) below the threshold are kept, and the rest of the quality metrics are computed on these epochs. These time points are stored in `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop`. This can be of use in cases where there is a lot of drift during the recording. All subsequent metrics are computed only on these time chunks. 
 
 Two additional metrics are calculated, but not currently used: 
 - `qMetric.ksTest_pValue` gives the output p-value of a Kolmogorov–Smirnov test
@@ -132,7 +132,7 @@ Below: example of unit with many spikes below the detection threshold in the fir
 
 The fraction of refractory period violations (false positives) is estimated using  r = 2*(tauR - tauC) * N^2 * (1-Fp) * Fp / T , solving for Fp, with tauR the refractory period, tauC the censored period, T the total experiment duration, r the number of refractory period violations, Fp the fraction of contamination. method from [Hill et al., J. Neuro, 2011](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3123734/). tauC is defined in `param.tauC` and tauR is defined in `param.tauR_valuesMin`, in seconds. 
 
-Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the fraction of refractory period violations estimated separately on these time chunks. Then, only the time chunks with a fraction of refractory period violation below the threshold are kept, and the rest of the quality metrics are computed on these epochs. These time points are stored in `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop`. This can be of use in cases where there is a lot of drift during the recording.
+Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the fraction of refractory period violations (and the percentage of spikes missing - see above) estimated separately on these time chunks. Then, only the time chunks with a fraction of refractory period violation and percentage of spikes missing (see above) below the threshold are kept, and the rest of the quality metrics are computed on these epochs. These time points are stored in `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop`. This can be of use in cases where there is a lot of drift during the recording. All subsequent metrics are computed only on these time chunks. 
 
 Additionally, if `param.tauR_valuesMax` is larger than `param.tauR_valuesMin`, the fraction of refractory violations is calculated for several possible tauR values, ranging from `param.tauR_valuesMin` to `param.tauR_valuesMax` in steps of `param.tauR_valuesStep`. This matrix (units by tauR value) of fraction of refractory period values is saved seperatly from the other quality metrics, in a `templates._bc_fractionRefractoryPeriodViolationsPerTauR.parquet` file. The tauR value used to calculate the fraction of refractory periods to classify a unit is defined as the tauR value which gives the smallest estimate. 
 
@@ -152,13 +152,19 @@ Each units cumulative drift is also calculated, and stored in `qMetric.cumDriftE
 
 Units with a maximum drift (`qMetric.maxDriftEstimate`) larger than `param.maxDrift` are classified as multi-unit activity. 
 
+Bombcell can uses anotherhelpful tool to assess drift, and can also define time chunks of low drift:  optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the fraction of refractory period violations and percentage of spikes missing is estimated separately on these time chunks. Then, only the time chunks with a fraction of refractory period violation and percentage of spikes missing below the threshold are kept, and the rest of the quality metrics are computed on these epochs. These time points are stored in `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop`. This can be of use in cases where there is a lot of drift during the recording. All subsequent metrics are computed only on these time chunks. 
+
 #### Presence ratio
 
-The pre
+The presence ratio is defined as number of time chunks of size `param.presenceRatioBinSize` which contain at least one spike over the total number of time chunks in the recording. 
+
+Units with a presence ratio `qMetric.presenceRatio` smaller than `` are classified as multi-unit activity. 
 
 #### Mean raw waveform amplitude
 
-Units with low amplitude are noisy, further away units, that are more likely to be multi-unit activity. If a unit's raw mean waveform maximum amplitude is below `param.minAmplitude`, it is classified as multi-unit activity. 
+Units with low amplitude are noisy, further away units, that are more likely to be multi-unit activity. If `param.extractRaw` is equal to 1, bombcell extracts `param.nRawSpikesToExtract` spikes of width `param.spikeWidth` (in samples) from the raw binary file located at `param.rawFile`. Bombcell then uses information in the recording's .meta or .oebin meta file located at `param.ephysMetaFile` to get amplitude values in uV. 
+
+If a unit's raw mean waveform maximum amplitude is below `param.minAmplitude`, it is classified as multi-unit activity. 
 
 Below: examples of a unit with high amplitude (blue) and one with low amplitude (red).
 
@@ -166,9 +172,13 @@ Below: examples of a unit with high amplitude (blue) and one with low amplitude 
 
 #### Signal-to-noise ratio
 
+If `param.extractRaw` is equal to 1, bombcell extracts `param.nRawSpikesToExtract` spikes of width `param.spikeWidth` (in samples) from the raw binary file located at `param.rawFile`. A signal-to-noise ratio is calculated by taking each units maximum waveform value (on its peak channel) and dividing that by the variance across its raw extracted waveform baselines. The waveform baseline is defined by `param.waveformBaselineNoiseWindow` (in samples). 
+
+Units with a signal-to-noise ratio (`qMetric.signalToNoiseRatio`) below `param.minSNR` are classified as multi-unit activity. 
+
 #### Distance metrics: isolation distance, L-ratio and silhouette score
 
-Disabled by default. This is if the most time-consuming part of the script. See [Harris et al., Neuron, 2001](https://www.sciencedirect.com/science/article/pii/S0896627301004470?via%3Dihub) for more information on isolation distance, (see [Schmitzer-Torbert and Redish, 2004](https://journals.physiology.org/doi/full/10.1152/jn.00687.2003)) for more information on l-ratio and (see [Rousseeuw, 1987](https://www.sciencedirect.com/science/article/pii/0377042787901257) for more information on silhouette-score.
+If `param.computeDistanceMetrics` is equal to 1, bombcell computes a few distance metrics. This is the most time-consuming part of the script. See [Harris et al., Neuron, 2001](https://www.sciencedirect.com/science/article/pii/S0896627301004470?via%3Dihub) for more information on isolation distance, (see [Schmitzer-Torbert and Redish, 2004](https://journals.physiology.org/doi/full/10.1152/jn.00687.2003)) for more information on l-ratio and (see [Rousseeuw, 1987](https://www.sciencedirect.com/science/article/pii/0377042787901257) for more information on silhouette-score.
 
 If a unit has distance metrics below `param.minIsoD` for the isolation distance, above `param.lratioMax` for l-ratio, or above `param.ssMax` for the silhouette score it is classified as multi-unit activity. 
 
