@@ -7,7 +7,7 @@
 
 
 ### Quality metrics 
-* [Guide to bombcell's quality metrics](Guide-to-bombcell's-quality-metrics)
+* [Overview of quality metrics and options](Overview-of-quality-metrics-and-options)
 * [List of all quality metrics and parameters](List-of-all-quality-metrics-and-parameters)
 * [Guide to bombcell's GUI](Guide-to-bombcell's-GUI)
 
