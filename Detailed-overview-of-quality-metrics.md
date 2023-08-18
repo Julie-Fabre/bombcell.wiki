@@ -74,9 +74,13 @@ We compute each units spatial decay by taking the waveform's absolute maximum va
 
 #### Waveform baseline 'flatness'
 
-Empirically, we noticed that artefactual units often had a 'non-flat' baseline (see below). To quantify this, we compute how large the biggest value in the window `param.waveformBaselineWindowStart:param.waveformBaselineWindowStop` is relative to the waveforms largest value. 
+<p>
+<p align="center">
+ <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/f9b585e8-ffb8-4428-ad1e-871b18188beb" width="40%" title="nPeaks" alt="nPeaks" align="right">
+</p>
 
-![bombcell_baseline6](https://github.com/Julie-Fabre/bombcell/assets/29582008/f9b585e8-ffb8-4428-ad1e-871b18188beb)
+Empirically, we noticed that artefactual units often had a 'non-flat' baseline (see below). To quantify this, we compute how large the biggest value in the window `param.waveformBaselineWindowStart:param.waveformBaselineWindowStop` is relative to the waveforms largest value. 
+</p>
 
 ### Quality metrics to classify non-somatic units
 
