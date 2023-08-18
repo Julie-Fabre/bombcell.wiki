@@ -17,6 +17,7 @@ If you have any issues or suggestions please [create a github issue](https://git
 
 ### Quality metrics 
 - [Overview of quality metrics and options](https://github.com/Julie-Fabre/bombcell/wiki/Overview-of-quality-metrics-and-options)
+- [Detailed overview of quality metrics](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics)
 - [List of all quality metrics and parameters](https://github.com/Julie-Fabre/bombcell/wiki/List-of-all-quality-metrics-and-parameters)
 - [Guide to bombcell's GUI](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-GUI)
 
