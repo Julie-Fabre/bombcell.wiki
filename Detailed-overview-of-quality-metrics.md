@@ -1,6 +1,6 @@
 ## Table of contents
 
-[Quality metrics to weed out noise units](Quality-metrics-to-classify-noise/non-somatic-units):
+[**Quality metrics to weed out noise units**](Quality-metrics-to-weed-out-noise-units):
 
 - [Number of waveform peaks](Number-of-waveform-peaks)
 - [Number of waveform troughs](Number-of-waveform-troughs)
@@ -8,12 +8,12 @@
 - [Waveform spatial decay](Waveform-spatial-decay)
 - [Waveform baseline 'flatness'](Waveform-baseline-'flatness')
 
-[Quality metrics to classify non-somatic units](Quality-metrics-to-classify-noise/non-somatic-units):
+[**Quality metrics to classify non-somatic units**](Quality-metrics-to-classify-noise-units):
 
 - [Main waveform peak time relative to trough](Main-waveform-peak-time-relative-to-trough)
 - [Main waveform peak size relative to trough](Main-waveform-peak-size-relative-to-trough)
 
-[Quality metrics to weed out multi-units](Quality metrics to classify multi-units):
+[**Quality metrics to weed out multi-units**](Quality-metrics-to-weed-out-multi-units):
 
 - Number of spikes 
 - Percentage of spikes below detection threshold
@@ -26,34 +26,51 @@
 - L-ratio 
 - Silhouette score
 
-[Detailed overview of bombcell's summary global output plots](Detailed-overview-of-bombcell's-global-output-plots)
+[**Detailed overview of bombcell's summary global output plots**](Detailed-overview-of-bombcell's-global-output-plots)
 
 ## Detailed overview of the quality metrics
 
 ### Quality metrics to weed out noise units
 
+Spikes that come from real neurons (as opposed to being artifacts) have stereotypical waveform shapes that typically include a set number of peaks (1-2) and troughs (1), waveforms with set durations, and a waveform with spatial decay across channels. We use the following waveform-based metrics to weed-out artefactual units. 
+
 #### Number of waveform peaks
-#### Number of waveform peaks
+
+We detect waveform peaks using the template waveform for each unit on the peak channel for that unit (channel with maximum absolute value). Any peak with a minimum prominence of `param.minThreshDetectPeaksTroughs` multiplied by the waveform maximum absolute value are detected, using MATLAB's `findpeaks` function. If this function returns no peak, the maximum value is taken as peak. 
+
+![bombcell_nPeaks2](https://github.com/Julie-Fabre/bombcell/assets/29582008/72a46006-f8ae-4cf1-8a63-6caafa69c333)
+
+
 #### Number of waveform troughs 
+
+
+We detect waveform troughs using the template waveform for each unit on the peak channel for that unit (channel with maximum absolute value). Any trough with a minimum prominence of `param.minThreshDetectPeaksTroughs` multiplied by the waveform maximum absolute value are detected, using MATLAB's `findpeaks` function. If this function returns no trough, the minimum value is taken as peak. 
+
+![bombcell_nTrough2](https://github.com/Julie-Fabre/bombcell/assets/29582008/f9ce7c65-d657-41ba-94fc-6c1b1746c216)
+
+
 #### Waveform peak-to-trough duration
+
+To calculate a waveform's peak-to-trough duration (in us), we take the time samples (divided by `param.ephys_sample_rate` and multiplied by `1e6`) either:
+- if the waveform has a trough that is bigger any of the peaks: from the waveforms biggest trough to the biggest peak that occurs *after* the trough
+- if the waveform has a trough that is smaller any of the peaks: from the waveforms biggest peak to the biggest trough that occurs *after* the peak.
+
+![bombcell_wvDuration](https://github.com/Julie-Fabre/bombcell/assets/29582008/417d4063-8f8c-41a5-aa64-7ccf754a4e43)
+
 #### Waveform spatial decay 
+
+
 #### Waveform baseline 'flatness'
 
 ### Quality metrics to classify non-somatic units
 
+Somatic waveforms are defined as waveforms where the largest trough precedes the largest peak (Deligkaris, Bullmann & Frey, 2016).
+
 #### Main waveform peak time relative to trough
 #### Main waveform peak size relative to trough
 
-- Somatic waveforms are defined as waveforms where the largest trough precedes the largest peak (Deligkaris, Bullmann & Frey, 2016).
-- Noise units are classified as noise if any of the following are true
-    - the number of peaks or troughs detected in the max channel template waveform for the unit exceeds the defined thresholds : `param.maxNPeaks` and `param.maxNTroughs`.
-    - the baseline of the max channel template waveform for the unit is not flat (exceeds the defined threshold `param.maxWvBaselineFraction`).
-    - the slope template waveform spatial decay is above a defined threshold `param.minSpatialDecaySlope`.
 
-
-<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/numberTroughsPeaks.png" width=100% height=100%>
-
-### Quality metrics to classify multi-units
+### Quality metrics to weed out multi-units
 
 After classifying noise units, the remaining units are classified as good single units if the criteria below are met. They are classifying as multi-units otherwise.
 
