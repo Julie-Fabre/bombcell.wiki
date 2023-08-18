@@ -8,6 +8,7 @@
 
 ### Quality metrics 
 * [Overview of quality metrics and options](Overview-of-quality-metrics-and-options)
+* [Detailed overview of quality metrics](Detailed-overview-of-quality-metrics)
 * [List of all quality metrics and parameters](List-of-all-quality-metrics-and-parameters)
 * [Guide to bombcell's GUI](Guide-to-bombcell's-GUI)
 
