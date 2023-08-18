@@ -64,7 +64,7 @@ On high-density probes, like Neuropixels, recording sites are tightly spaced tog
 
 We compute each units spatial decay by taking the waveform's absolute maximum value for each unit, on the peak channel and channels up to 75-100 um away from the peak channel. We use MATLAB's function `polyfit` to fit a first-order polynomial to these points and extract the slope of this fit. 
 
- <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/860a6c00-3fa4-40a9-a292-cc9ca0d46afb" width="60%" title="spDecay_ex" alt="spDecay_ex">
+ <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/860a6c00-3fa4-40a9-a292-cc9ca0d46afb" width="80%" title="spDecay_ex" alt="spDecay_ex">
 
 #### Waveform baseline 'flatness'
 
