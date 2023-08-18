@@ -22,7 +22,7 @@
 - [Presence ratio](Presence-ratio)
 - [Mean raw waveform amplitude](Mean-raw-waveform-amplitude)
 - [Signal-to-noise ratio](Signal-to-noise-ratio)
-- [Distance metrics: isolation distance, L-ratio and silhouette score](Distance-metrics:-isolation-distance,-L-ratio-and-silhouette-score)
+- [Distance metrics: isolation distance, L-ratio and silhouette score](Distance-metrics-isolation-distance,-L-ratio-and-silhouette-score)
 
 [**Detailed overview of bombcell's summary global output plots**](Detailed-overview-of-bombcell's-global-output-plots)
 
