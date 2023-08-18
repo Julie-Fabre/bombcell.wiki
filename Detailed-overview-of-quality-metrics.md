@@ -35,6 +35,7 @@
 Spikes that come from real neurons (as opposed to being artifacts) have stereotypical waveform shapes that typically include a set number of peaks (1-2) and troughs (1), waveforms with set durations, and a waveform with spatial decay across channels. We use the following waveform-based metrics to weed-out artefactual units. 
 
 #### Number of waveform peaks
+
 <p>
 <p align="center">
  <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/72a46006-f8ae-4cf1-8a63-6caafa69c333" width="50%" title="nPeaks" alt="nPeaks" align="right">
@@ -42,7 +43,7 @@ Spikes that come from real neurons (as opposed to being artifacts) have stereoty
 We detect waveform peaks using the template waveform for each unit on the peak channel for that unit (channel with maximum absolute value). Any peak with a minimum prominence of `param.minThreshDetectPeaksTroughs` multiplied by the waveform maximum absolute value are detected, using MATLAB's `findpeaks` function. If this function returns no peak, the maximum value is taken as peak. 
 </p>
 
-Units with a template waveform containing more than  `param.maxNPeaks` are classified as noise. 
+Units with a template waveform containing more than detected peaks than `param.maxNPeaks` are classified as noise. 
 
 
 #### Number of waveform troughs 
@@ -54,6 +55,8 @@ Units with a template waveform containing more than  `param.maxNPeaks` are class
 We detect waveform troughs using the template waveform for each unit on the peak channel for that unit (channel with maximum absolute value). Any trough with a minimum prominence of `param.minThreshDetectPeaksTroughs` multiplied by the waveform maximum absolute value are detected, using MATLAB's `findpeaks` function. If this function returns no trough, the minimum value is taken as peak. 
 </p>
 
+Units with a template waveform containing more detected troughs than `param.maxNTroughs` are classified as noise. 
+
 #### Waveform peak-to-trough duration
 
 <p>
@@ -64,6 +67,7 @@ To calculate a waveform's peak-to-trough duration (in us), we take the time samp
 - if the waveform has a trough that is bigger any of the peaks: from the waveforms biggest trough to the biggest peak that occurs *after* the trough
 - if the waveform has a trough that is smaller any of the peaks: from the waveforms biggest peak to the biggest trough that occurs *after* the peak.
 
+Units with peak-to-trough template waveform durations of less than `param.minWvDuration` us or more than `param.maxWvDuration` are classified as noise. 
 
 #### Waveform spatial decay 
 
@@ -72,6 +76,7 @@ On high-density probes, like Neuropixels, recording sites are tightly spaced tog
 
 We compute each units spatial decay by taking the waveform's absolute maximum value for each unit, on the peak channel and channels up to 75-100 um away from the peak channel. We use MATLAB's function `polyfit` to fit a first-order polynomial to these points and extract the slope of this fit. 
 
+Units with a spatial decay slope of less than `param.minSpatialDecaySlope` (a.u.)/um 
 
  <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/860a6c00-3fa4-40a9-a292-cc9ca0d46afb" width="100%" title="spDecay_ex" alt="spDecay_ex">
 
@@ -85,13 +90,19 @@ We compute each units spatial decay by taking the waveform's absolute maximum va
 Empirically, we noticed that artefactual units often had a 'non-flat' baseline (see below). To quantify this, we compute how large the biggest value in the window `param.waveformBaselineWindowStart:param.waveformBaselineWindowStop` is relative to the waveforms largest value. 
 </p>
 
+Units with a maximum waveform baseline value exceeding a fraction of the waveforms maximum absolute value by `param.maxWvBaselineFraction` are classified as noise. 
+
 ### Quality metrics to classify non-somatic units
 
 Somatic waveforms are defined as waveforms where the largest trough precedes the largest peak, and the trough is larger than the peak ([Deligkaris, Bullmann & Frey, 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5021702/)). If `param.somatic` is equal to 1, the waveforms that meet these criteria are classified into a separate non-somatic category.
 
 #### Main waveform peak time relative to trough
+
+![bombcell_axonal1](https://github.com/Julie-Fabre/bombcell/assets/29582008/c2508a7f-b2c2-4349-a285-99983aad2c49)
+
 #### Main waveform peak size relative to trough
 
+![bombcell_axonal2](https://github.com/Julie-Fabre/bombcell/assets/29582008/8acea97e-99b5-4d18-95bb-0365654c2c83)
 
 ### Quality metrics to weed out multi-units
 
