@@ -59,42 +59,42 @@
 | Brief description                             | Parameter             | Associated quality metrics | Options |
 | --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
 | Number of raw spikes to extract | `nRawSpikesToExtract` | `qMetric.rawAmplitude` | |
-| Plot | `saveMultipleRaw` | `qMetric.rawAmplitude` | |
-| Plot | `decompressData` | `qMetric.rawAmplitude` | |
-| Plot | `spikeWidth` | `qMetric.rawAmplitude` | |
-| Plot | `extractRaw` | `qMetric.rawAmplitude` | |
-| Plot | `waveformBaselineNoiseWindow` | N/A | |
-| Plot | `tauR_valuesMin` | N/A | |
-| Plot | `tauR_valuesStep` | N/A | |
-| Plot | `tauR_valuesMax` | N/A | |
-| Plot | `tauC` | N/A | |
-| Plot | `computeTimeChunks` | N/A | |
-| Plot | `deltaTimeChunk` | N/A | |
-| Plot | `driftBinSize` | N/A | |
-| Plot | `computeDrift` | N/A | |
-| Plot | `waveformBaselineWindowStart` | N/A | |
-| Plot | `waveformBaselineWindowStop` | N/A | |
-| Plot | `minThreshDetectPeaksTroughs` | N/A | |
-| Plot | `computeDistanceMetrics` | N/A | |
-| Plot | `nChannelsIsoDist` | N/A | |
+| Save individual raw waveform traces for each unit | `saveMultipleRaw` | `qMetric.rawAmplitude` | |
+| Decompress data or not  | `decompressData` | `qMetric.rawAmplitude` | |
+| Spike width (in samples) to extract | `spikeWidth` | `qMetric.rawAmplitude` | |
+| Extract raw data or not | `extractRaw` | `qMetric.rawAmplitude` | |
+| Time samples in the baseline raw waveforms to use for signal-to-noise ratio | `waveformBaselineNoiseWindow` | `qMetric.fractionRPVs` | |
+| Refractory period time (s) | `tauR_valuesMin` | `qMetric.fractionRPVs` | If this value is different than `tauR_valuesMax`, bombcell will estimate the tauR value taking possible values between `tauR_valuesMin:tauR_valuesStep:tauR_valuesMax` |
+| Refractory period time (s) step | `tauR_valuesStep` | `qMetric.fractionRPVs` | Only used if `tauR_valuesMin` and `tauR_valuesMax` are not equal |
+| Refractory period time (s) | `tauR_valuesMax` |`qMetric.fractionRPVs` | |
+| Refractory period censored time (s) | `tauC` | `qMetric.fractionRPVs` | |
+| Divide the recording into time chunks or not | `computeTimeChunks` | `qMetric.fractionRPVs`, `qMetric.percentageSpikesMissing_gaussian`, `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop` | If this is enabled, the recording is split into chunks of size `deltaTimeChunk` and the refractory period violations and percentage of spikes missing are evaluated on these time chunks |
+| Size of recording time chunks | `deltaTimeChunk` | same as above | |
+| Bin size in seconds for presence ratio | `driftBinSize` | `presenceRatio` | |
+| Compute presence ratio or not | `computeDrift` | `presenceRatio` | |
+| Start time in samples to compute template waveform flatness | `waveformBaselineWindowStart` | `qMetric.waveformBaselineFlatness` | |
+| Stop time in samples to compute template waveform flatness | `waveformBaselineWindowStop` | `qMetric.waveformBaselineFlatness` | |
+| Threshold to detect template waveform peaks | `minThreshDetectPeaksTroughs` | `qMetric.nPeaks` and `qMetric.nTroughs` | |
+| Compute distance metrics or not | `computeDistanceMetrics` | `qMetric.isoD`, `qMetric.lratio` and `qMetric.silhouetteScore` | |
+| Number of channels to use for distance metrics | `nChannelsIsoDist` | `qMetric.isoD`, `qMetric.lratio` and `qMetric.silhouetteScore` | |
 
 - Classification parameters: 
 
 | Brief description                             | Parameter             | Associated quality metrics | Options |
 | --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
-| Plot | `minAmplitude` | N/A | |
-| Plot | `maxRPVviolations` | N/A | |
-| Plot | `maxPercSpikesMissing` | N/A | |
-| Plot | `minNumSpikes` | N/A | |
-| Plot | `maxDrift` | N/A | |
-| Plot | `minSNR` | N/A | |
-| Plot | `maxNPeaks` | N/A | |
-| Plot | `maxNTroughs` | N/A | |
-| Plot | `somatic` | N/A | |
-| Plot | `minWvDuration` | N/A | |
-| Plot | `maxWvDuration` | N/A | |
-| Plot | `minSpatialDecaySlope` | N/A | |
-| Plot | `maxWvBaselineFraction` | N/A | |
-| Plot | `isoDmin` | N/A | |
-| Plot | `lratioMax` | N/A | |
-| Plot | `ssMin` | N/A | |
+| Minimum waveform amplitude (in uV) | `minAmplitude` | N/A | |
+| Maximum fraction of refractory period violations | `maxRPVviolations` | N/A | |
+| Maximum percentage of spikes missing | `maxPercSpikesMissing` | N/A | |
+| Minimum number of spikes | `minNumSpikes` | N/A | |
+| Maximum amount of drift | `maxDrift` | N/A | |
+| Minimum raw waveform signal-to-noise ratio | `minSNR` | N/A | |
+| Maximum number of template waveform peaks | `maxNPeaks` | N/A | |
+| Maximum number of template waveform troughs | `maxNTroughs` | N/A | |
+| Classify non-somatic unit into a separate class | `somatic` | N/A | |
+| Minimum waveform duration (in us) | `minWvDuration` | N/A | |
+| Maximum waveform duration (in us) | `maxWvDuration` | N/A | |
+| Minimum template spatial decay slope | `minSpatialDecaySlope` | N/A | |
+| Maximum fraction of template waveform peak that baseline should not exceed | `maxWvBaselineFraction` | N/A | |
+| Minimum isolation distance | `isoDmin` | N/A | |
+| Maximum L-Ratio | `lratioMax` | N/A | |
+| Minimum silhouette score | `ssMin` | N/A | |
