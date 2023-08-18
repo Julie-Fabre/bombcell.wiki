@@ -1,16 +1,17 @@
+## Table of contents
 
 [Quality metrics to weed out noise units](Quality-metrics-to-classify-noise/non-somatic-units):
 
-- Number of waveform peaks
-- Number of waveform troughs 
-- Waveform peak-to-trough duration
-- Waveform spatial decay 
-- Waveform baseline 'flatness'
+- [Number of waveform peaks](Number-of-waveform-peaks)
+- [Number of waveform troughs](Number-of-waveform-troughs)
+- [Waveform peak-to-trough duration](Waveform-peak-to-trough-duration)
+- [Waveform spatial decay](Waveform-spatial-decay)
+- [Waveform baseline 'flatness'](Waveform-baseline-'flatness')
 
-[Quality metrics to weed out non-somatic units](Quality-metrics-to-classify-noise/non-somatic-units):
+[Quality metrics to classify non-somatic units](Quality-metrics-to-classify-noise/non-somatic-units):
 
-- Main waveform peak time relative to trough
-- Main waveform peak size relative to trough
+- [Main waveform peak time relative to trough](Main-waveform-peak-time-relative-to-trough)
+- [Main waveform peak size relative to trough](Main-waveform-peak-size-relative-to-trough)
 
 [Quality metrics to weed out multi-units](Quality metrics to classify multi-units):
 
@@ -29,7 +30,19 @@
 
 ## Detailed overview of the quality metrics
 
-### Quality metrics to classify noise/non-somatic units
+### Quality metrics to weed out noise units
+
+#### Number of waveform peaks
+#### Number of waveform peaks
+#### Number of waveform troughs 
+#### Waveform peak-to-trough duration
+#### Waveform spatial decay 
+#### Waveform baseline 'flatness'
+
+### Quality metrics to classify non-somatic units
+
+#### Main waveform peak time relative to trough
+#### Main waveform peak size relative to trough
 
 - Somatic waveforms are defined as waveforms where the largest trough precedes the largest peak (Deligkaris, Bullmann & Frey, 2016).
 - Noise units are classified as noise if any of the following are true
