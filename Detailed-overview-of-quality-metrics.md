@@ -1,4 +1,32 @@
 
+[Quality metrics to weed out noise units](Quality-metrics-to-classify-noise/non-somatic-units):
+
+- Number of waveform peaks
+- Number of waveform troughs 
+- Waveform peak-to-trough duration
+- Waveform spatial decay 
+- Waveform baseline 'flatness'
+
+[Quality metrics to weed out non-somatic units](Quality-metrics-to-classify-noise/non-somatic-units):
+
+- Main waveform peak time relative to trough
+- Main waveform peak size relative to trough
+
+[Quality metrics to weed out multi-units](Quality metrics to classify multi-units):
+
+- Number of spikes 
+- Percentage of spikes below detection threshold
+- Fraction of refractory period violations
+- Drift estimate
+- Presence ratio
+- Mean raw waveform amplitude
+- Signal-to-noise ratio
+- Isolation distance
+- L-ratio 
+- Silhouette score
+
+[Detailed overview of bombcell's summary global output plots](Detailed-overview-of-bombcell's-global-output-plots)
+
 ## Detailed overview of the quality metrics
 
 ### Quality metrics to classify noise/non-somatic units
