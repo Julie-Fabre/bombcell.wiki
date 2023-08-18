@@ -114,7 +114,9 @@ If a unit has less than `param.minSpikes`, it is classified as multi-unit activi
 
 #### Percentage of spikes below detection threshold
 
-The percent of spikes missing (false negatives) is estimated by fitting a gaussian the distribution of amplitudes, with a cutoff parameter. This assumes the spike amplitudes follow a gaussian distribution, which is not strictly true for bursty cells, like for instance Medium Spiny Neurons in the striatum. Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the percentage of spikes missing is estimated separately on these time chunks. Then, only the time chunks with a percent of spikes missing below the threshold are kept, and the rest of the quality metrics are computed on these epochs. This can be of use in cases where there is a lot of drift during the recording.
+The percent of spikes missing (false negatives) is estimated by fitting a gaussian the distribution of amplitudes, with a cutoff parameter. This assumes the spike amplitudes follow a gaussian distribution, which is not strictly true for bursty cells, like for instance Medium Spiny Neurons in the striatum. 
+
+Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the percentage of spikes missing is estimated separately on these time chunks. Then, only the time chunks with a percent of spikes missing below the threshold are kept, and the rest of the quality metrics are computed on these epochs. These time points are stored in `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop`. This can be of use in cases where there is a lot of drift during the recording.
 
 If the estimated percentage of spikes missing is above the `param.maxPercSpikesMissing`, the unit is classified as multi-unit activity. 
 
@@ -124,7 +126,11 @@ Below: example of unit with many spikes below the detection threshold in the fir
 
 #### Fraction of refractory period violations
 
-The fraction of refractory period violations (false positives) is estimated using  r = 2*(tauR - tauC) * N^2 * (1-Fp) * Fp / T , solving for Fp, with tauR the refractory period, tauC the censored period, T the total experiment duration, r the number of refractory period violations, Fp the fraction of contamination. method from [Hill et al., J. Neuro, 2011](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3123734/).
+The fraction of refractory period violations (false positives) is estimated using  r = 2*(tauR - tauC) * N^2 * (1-Fp) * Fp / T , solving for Fp, with tauR the refractory period, tauC the censored period, T the total experiment duration, r the number of refractory period violations, Fp the fraction of contamination. method from [Hill et al., J. Neuro, 2011](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3123734/). tauC is defined in `param.tauC` and tauR is defined in `param.tauR_valuesMin`, in seconds. 
+
+Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the fraction of refractory period violations estimated separately on these time chunks. Then, only the time chunks with a fraction of refractory period violation below the threshold are kept, and the rest of the quality metrics are computed on these epochs. These time points are stored in `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop`. This can be of use in cases where there is a lot of drift during the recording.
+
+Additionally, if `param.tauR_valuesMax` is larger than `param.tauR_valuesMin`, the fraction of refractory violations is calculated for several possible tauR values, ranging from `param.tauR_valuesMin` to `param.tauR_valuesMax` in steps of `param.tauR_valuesStep`. This matrix (units by tauR value) of fraction of refractory period values is saved seperatly from the other quality metrics, in a `templates._bc_fractionRefractoryPeriodViolationsPerTauR.parquet` file. The tauR value used to calculate the fraction of refractory periods to classify a unit is defined as the tauR value which gives the smallest estimate. 
 
 If the estimated percent of refractory period violations is above `param.maxRPVviolations`, the unit is classified as multi-unit activity.
 
@@ -138,7 +144,7 @@ Below: examples of a unit with a small fraction of refractory period violations 
 
 #### Mean raw waveform amplitude
 
-Units with low amplitude are noisy, further away units, that are more likely to be multi-unit activity. If a unit's raw mean waveform maximum amplitude is below `param.minAmplitude, it is classified as multi-unit activity. 
+Units with low amplitude are noisy, further away units, that are more likely to be multi-unit activity. If a unit's raw mean waveform maximum amplitude is below `param.minAmplitude`, it is classified as multi-unit activity. 
 
 Below: examples of a unit with high amplitude (blue) and one with low amplitude (red).
 
