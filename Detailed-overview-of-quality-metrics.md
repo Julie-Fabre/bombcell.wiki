@@ -59,7 +59,7 @@ To calculate a waveform's peak-to-trough duration (in us), we take the time samp
 
 #### Waveform spatial decay 
 
- <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/17b0237f-e00b-4521-8d97-858f70344513" width="15%" title="spDecay" alt="spDecay" align="left" vspace = "50">
+ <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/17b0237f-e00b-4521-8d97-858f70344513" width="15%" title="spDecay" alt="spDecay" align="left">
 On high-density probes, like Neuropixels, recording sites are tightly spaced together (typically between 15 and 20um). Thanks to this, each neuron is recorded on multiple sites, that are at different distances from the neuron. The sites closest to the neuron will record the highest amplitude spikes, and spikes' amplitudes will decrease as sites get further away from the neuron. This property if often not true in the case of artefactual units.
 
 We compute each units spatial decay by taking the waveform's absolute maximum value for each unit, on the peak channel and channels up to 75-100 um away from the peak channel. We use MATLAB's function `polyfit` to fit a first-order polynomial to these points and extract the slope of this fit. 
