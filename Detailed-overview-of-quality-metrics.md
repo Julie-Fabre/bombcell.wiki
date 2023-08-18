@@ -120,17 +120,17 @@ If the estimated percentage of spikes missing is above the `param.maxPercSpikesM
 
 Below: example of unit with many spikes below the detection threshold in the first two time chunks of the recording.
 
-    <img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/percSpikesMissingDrift.png" width=60% height=60%>
+<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/percSpikesMissingDrift.png" width=60% height=60%>
 
 #### Fraction of refractory period violations
 
-    The fraction of refractory period violations (false positives) is estimated using  r = 2*(tauR - tauC) * N^2 * (1-Fp) * Fp / T , solving for Fp, with tauR the refractory period, tauC the censored period, T the total experiment duration, r the number of refractory period violations, Fp the fraction of contamination. method from [Hill et al., J. Neuro, 2011](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3123734/).
+The fraction of refractory period violations (false positives) is estimated using  r = 2*(tauR - tauC) * N^2 * (1-Fp) * Fp / T , solving for Fp, with tauR the refractory period, tauC the censored period, T the total experiment duration, r the number of refractory period violations, Fp the fraction of contamination. method from [Hill et al., J. Neuro, 2011](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3123734/).
 
 If the estimated percent of refractory period violations is above `param.maxRPVviolations`, the unit is classified as multi-unit activity.
 
-    Below: examples of a unit with a small fraction of refractory period violations (left) and one with a large fraction (right).
+Below: examples of a unit with a small fraction of refractory period violations (left) and one with a large fraction (right).
 
-    <img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/rpv.png" width=60% height=60%>
+<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/rpv.png" width=60% height=60%>
 
 #### Drift estimate
 
@@ -138,24 +138,23 @@ If the estimated percent of refractory period violations is above `param.maxRPVv
 
 #### Mean raw waveform amplitude
 
+Units with low amplitude are noisy, further away units, that are more likely to be multi-unit activity. If a unit's raw mean waveform maximum amplitude is below `param.minAmplitude, it is classified as multi-unit activity. 
 
-    Units with low amplitude are noisy, further away units, that are more likely to be multi-unit activity. If a unit's raw mean waveform maximum amplitude is below `param.minAmplitude, it is classified as multi-unit activity. 
+Below: examples of a unit with high amplitude (blue) and one with low amplitude (red).
 
-    Below: examples of a unit with high amplitude (blue) and one with low amplitude (red).
-
-    <img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/amplitude.png" width=30% height=30%>
+<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/amplitude.png" width=30% height=30%>
 
 #### Signal-to-noise ratio
 
 #### Distance metrics: isolation distance, L-ratio and silhouette score
 
-    Disabled by default. This is if the most time-consuming part of the script. See [Harris et al., Neuron, 2001](https://www.sciencedirect.com/science/article/pii/S0896627301004470?via%3Dihub) for more information on isolation distance, (see [Schmitzer-Torbert and Redish, 2004](https://journals.physiology.org/doi/full/10.1152/jn.00687.2003)) for more information on l-ratio and (see [Rousseeuw, 1987](https://www.sciencedirect.com/science/article/pii/0377042787901257) for more information on silhouette-score.
+Disabled by default. This is if the most time-consuming part of the script. See [Harris et al., Neuron, 2001](https://www.sciencedirect.com/science/article/pii/S0896627301004470?via%3Dihub) for more information on isolation distance, (see [Schmitzer-Torbert and Redish, 2004](https://journals.physiology.org/doi/full/10.1152/jn.00687.2003)) for more information on l-ratio and (see [Rousseeuw, 1987](https://www.sciencedirect.com/science/article/pii/0377042787901257) for more information on silhouette-score.
 
 If a unit has distance metrics below `param.minIsoD` for the isolation distance, above `param.lratioMax` for l-ratio, or above `param.ssMax` for the silhouette score it is classified as multi-unit activity. 
 
-    Below: examples of a unit with high isolation distance (left) and one with low isolation distance (right).
+Below: examples of a unit with high isolation distance (left) and one with low isolation distance (right).
 
-    <img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/isolationDistance.png" width=60% height=60%>
+<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/isolationDistance.png" width=60% height=60%>
 
 
 
