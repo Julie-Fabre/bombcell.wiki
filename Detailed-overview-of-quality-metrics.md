@@ -36,10 +36,10 @@ Spikes that come from real neurons (as opposed to being artifacts) have stereoty
 
 #### Number of waveform peaks
 
+<p> 
 We detect waveform peaks using the template waveform for each unit on the peak channel for that unit (channel with maximum absolute value). Any peak with a minimum prominence of `param.minThreshDetectPeaksTroughs` multiplied by the waveform maximum absolute value are detected, using MATLAB's `findpeaks` function. If this function returns no peak, the maximum value is taken as peak. 
 
-![bombcell_nPeaks2](https://github.com/Julie-Fabre/bombcell/assets/29582008/72a46006-f8ae-4cf1-8a63-6caafa69c333)
-
+</p>
 
 #### Number of waveform troughs 
 
