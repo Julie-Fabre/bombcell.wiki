@@ -15,16 +15,14 @@
 
 [**Quality metrics to weed out multi-units**](Quality-metrics-to-weed-out-multi-units):
 
-- Number of spikes 
-- Percentage of spikes below detection threshold
-- Fraction of refractory period violations
-- Drift estimate
-- Presence ratio
-- Mean raw waveform amplitude
-- Signal-to-noise ratio
-- Isolation distance
-- L-ratio 
-- Silhouette score
+- [Number of spikes](Number-of-spikes)
+- [Percentage of spikes below detection threshold](Percentage-of-spikes-below-detection-threshold)
+- [Fraction of refractory period violations](Fraction-of-refractory-period-violations)
+- [Drift estimate](Drift-estimate)
+- [Presence ratio](Presence-ratio)
+- [Mean raw waveform amplitude](Mean-raw-waveform-amplitude)
+- [Signal-to-noise ratio](Signal-to-noise-ratio)
+- [Distance metrics: isolation distance, L-ratio and silhouette score](Distance-metrics:-isolation-distance,-L-ratio-and-silhouette-score)
 
 [**Detailed overview of bombcell's summary global output plots**](Detailed-overview-of-bombcell's-global-output-plots)
 
@@ -108,17 +106,23 @@ Somatic waveforms are defined as waveforms where the largest trough precedes the
 
 After classifying noise units, the remaining units are classified as good single units if the criteria below are met. They are classifying as multi-units otherwise.
 
-- the estimated percentage of spikes missing is below the `param.maxPercSpikesMissing`
+#### Number of spikes 
 
-    The percent of spikes missing (false negatives) is estimated by fitting a gaussian the distribution of amplitudes, with a cutoff parameter. This assumes the spike amplitudes follow a gaussian distribution, which is not strictly true for bursty cells, like MSNs. Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the percentage of spikes missing is estimated separately on these time chunks. Then, only the time chunks with a percent of spikes missing below the threshold are kept, and the rest of the quality metrics are computed on these epochs. This can be of use in cases where there is a lot of drift during the recording.
+Below a certain amount of spikes, ephys properties like ACGs will not be reliable. A good minimum to use is 300 empirically, because Kilosort2 does not attempt to split any clusters that have less than 300 spikes in the post-processing phase.
 
-    Below: example of unit with many spikes below the detection threshold in the first two time chunks of the recording.
+If a unit has less than `param.minSpikes`, it is classified as multi-unit activity.
+
+#### Percentage of spikes below detection threshold
+
+The percent of spikes missing (false negatives) is estimated by fitting a gaussian the distribution of amplitudes, with a cutoff parameter. This assumes the spike amplitudes follow a gaussian distribution, which is not strictly true for bursty cells, like for instance Medium Spiny Neurons in the striatum. Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the percentage of spikes missing is estimated separately on these time chunks. Then, only the time chunks with a percent of spikes missing below the threshold are kept, and the rest of the quality metrics are computed on these epochs. This can be of use in cases where there is a lot of drift during the recording.
+
+If the estimated percentage of spikes missing is above the `param.maxPercSpikesMissing`, the unit is classified as multi-unit activity. 
+
+Below: example of unit with many spikes below the detection threshold in the first two time chunks of the recording.
 
     <img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/percSpikesMissingDrift.png" width=60% height=60%>
 
-- number of spikes is above `param.minSpikes`
-
-    Below a certain amount of spikes, ephys properties like ACGs will not be reliable. A good minimum to use is 300 empirically, because Kilosort2 does not attempt to split any clusters that have less than 300 spikes in the post-processing phase.
+#### Fraction of refractory period violations
 
 - the estimated percent of refractory period violations is below `param.maxRPVviolations`
 
@@ -128,6 +132,11 @@ After classifying noise units, the remaining units are classified as good single
 
     <img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/rpv.png" width=60% height=60%>
 
+#### Drift estimate
+
+#### Presence ratio
+
+#### Mean raw waveform amplitude
 
 - the raw mean waveform maximum amplitude is above `param.minAmplitude`
 
@@ -136,6 +145,10 @@ After classifying noise units, the remaining units are classified as good single
     Below: examples of a unit with high amplitude (blue) and one with low amplitude (red).
 
     <img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/amplitude.png" width=30% height=30%>
+
+#### Signal-to-noise ratio
+
+#### Distance metrics: isolation distance, L-ratio and silhouette score
 
 
 - distance metrics are above `param.minIsoD` for the isolation distance, `param.lratioMin` for l-ratio, `param.ssMin` for the silhouette score
