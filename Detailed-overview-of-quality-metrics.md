@@ -37,7 +37,7 @@ Spikes that come from real neurons (as opposed to being artifacts) have stereoty
 #### Number of waveform peaks
 <p>
 <p align="center">
- <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/72a46006-f8ae-4cf1-8a63-6caafa69c333" width="30%" title="nPeaks" alt="nPeaks" align="right">
+ <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/72a46006-f8ae-4cf1-8a63-6caafa69c333" width="40%" title="nPeaks" alt="nPeaks" align="right">
 </p>
 We detect waveform peaks using the template waveform for each unit on the peak channel for that unit (channel with maximum absolute value). Any peak with a minimum prominence of `param.minThreshDetectPeaksTroughs` multiplied by the waveform maximum absolute value are detected, using MATLAB's `findpeaks` function. If this function returns no peak, the maximum value is taken as peak. 
 </p>
@@ -46,7 +46,7 @@ We detect waveform peaks using the template waveform for each unit on the peak c
 
 <p>
 <p align="center">
- <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/f9ce7c65-d657-41ba-94fc-6c1b1746c216" width="30%" title="nTroughs" alt="nTroughs"  align="right">
+ <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/f9ce7c65-d657-41ba-94fc-6c1b1746c216" width="40%" title="nTroughs" alt="nTroughs"  align="right">
 </p>
 We detect waveform troughs using the template waveform for each unit on the peak channel for that unit (channel with maximum absolute value). Any trough with a minimum prominence of `param.minThreshDetectPeaksTroughs` multiplied by the waveform maximum absolute value are detected, using MATLAB's `findpeaks` function. If this function returns no trough, the minimum value is taken as peak. 
 </p>
@@ -55,7 +55,7 @@ We detect waveform troughs using the template waveform for each unit on the peak
 
 <p>
 <p align="center">
- <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/417d4063-8f8c-41a5-aa64-7ccf754a4e43" width="30%" title="nTroughs" alt="nTroughs"  align="right">
+ <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/417d4063-8f8c-41a5-aa64-7ccf754a4e43" width="40%" title="nTroughs" alt="nTroughs"  align="right">
 </p>
 To calculate a waveform's peak-to-trough duration (in us), we take the time samples (divided by `param.ephys_sample_rate` and multiplied by `1e6`) either:
 - if the waveform has a trough that is bigger any of the peaks: from the waveforms biggest trough to the biggest peak that occurs *after* the trough
