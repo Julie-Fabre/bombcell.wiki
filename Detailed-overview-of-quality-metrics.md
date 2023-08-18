@@ -64,13 +64,17 @@ On high-density probes, like Neuropixels, recording sites are tightly spaced tog
 
 We compute each units spatial decay by taking the waveform's absolute maximum value for each unit, on the peak channel and channels up to 75-100 um away from the peak channel. We use MATLAB's function `polyfit` to fit a first-order polynomial to these points and extract the slope of this fit. 
 
+ <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/860a6c00-3fa4-40a9-a292-cc9ca0d46afb" width="60%" title="spDecay_ex" alt="spDecay_ex">
+
 #### Waveform baseline 'flatness'
 
-Empirically, we noticed that artefactual units often had a 'non-flat' baseline. 
+Empirically, we noticed that artefactual units often had a 'non-flat' baseline (see below). To quantify this, we compute how large the biggest value in the window `param.waveformBaselineWindowStart:param.waveformBaselineWindowStop` is relative to the waveforms largest value. 
+
+![bombcell_baseline6](https://github.com/Julie-Fabre/bombcell/assets/29582008/f9b585e8-ffb8-4428-ad1e-871b18188beb)
 
 ### Quality metrics to classify non-somatic units
 
-Somatic waveforms are defined as waveforms where the largest trough precedes the largest peak (Deligkaris, Bullmann & Frey, 2016).
+Somatic waveforms are defined as waveforms where the largest trough precedes the largest peak, and the trough is larger than the peak ([Deligkaris, Bullmann & Frey, 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5021702/)). If `param.somatic` is equal to 1, the waveforms that meet these criteria are classified into a separate non-somatic category.
 
 #### Main waveform peak time relative to trough
 #### Main waveform peak size relative to trough
