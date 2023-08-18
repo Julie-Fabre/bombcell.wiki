@@ -41,7 +41,7 @@ Spikes that come from real neurons (as opposed to being artifacts) have stereoty
 We detect waveform peaks using the template waveform for each unit on the peak channel for that unit (channel with maximum absolute value). Any peak with a minimum prominence of `param.minThreshDetectPeaksTroughs` multiplied by the waveform maximum absolute value are detected, using MATLAB's `findpeaks` function. If this function returns no peak, the maximum value is taken as peak. 
 </p>
 
-Units with a template waveform containing more than detected peaks than `param.maxNPeaks` are classified as noise. 
+Units with a template waveform containing more than detected peaks (`qMetric.nPeaks`) than `param.maxNPeaks` are classified as noise. 
 
 
 #### Number of waveform troughs 
@@ -53,7 +53,7 @@ Units with a template waveform containing more than detected peaks than `param.m
 We detect waveform troughs using the template waveform for each unit on the peak channel for that unit (channel with maximum absolute value). Any trough with a minimum prominence of `param.minThreshDetectPeaksTroughs` multiplied by the waveform maximum absolute value are detected, using MATLAB's `findpeaks` function. If this function returns no trough, the minimum value is taken as peak. 
 </p>
 
-Units with a template waveform containing more detected troughs than `param.maxNTroughs` are classified as noise. 
+Units with a template waveform containing more detected troughs (`qMetric.nTroughs`) than `param.maxNTroughs` are classified as noise. 
 
 #### Waveform peak-to-trough duration
 
@@ -65,7 +65,7 @@ To calculate a waveform's peak-to-trough duration (in us), we take the time samp
 - if the waveform has a trough that is bigger any of the peaks: from the waveforms biggest trough to the biggest peak that occurs *after* the trough
 - if the waveform has a trough that is smaller any of the peaks: from the waveforms biggest peak to the biggest trough that occurs *after* the peak.
 
-Units with peak-to-trough template waveform durations of less than `param.minWvDuration` us or more than `param.maxWvDuration` are classified as noise. 
+Units with peak-to-trough template waveform durations (`qMetric.waveformDuration_peakTrough`) of less than `param.minWvDuration` us or more than `param.maxWvDuration` are classified as noise. 
 
 #### Waveform spatial decay 
 
@@ -74,7 +74,7 @@ On high-density probes, like Neuropixels, recording sites are tightly spaced tog
 
 We compute each units spatial decay by taking the waveform's absolute maximum value for each unit, on the peak channel and channels up to 75-100 um away from the peak channel. We use MATLAB's function `polyfit` to fit a first-order polynomial to these points and extract the slope of this fit. 
 
-Units with a spatial decay slope of less than `param.minSpatialDecaySlope` (a.u.)/um 
+Units with a spatial decay slope (`qMetric.spatialDecaySlope`) of less than `param.minSpatialDecaySlope` (a.u.)/um 
 
  <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/860a6c00-3fa4-40a9-a292-cc9ca0d46afb" width="100%" title="spDecay_ex" alt="spDecay_ex">
 
@@ -88,7 +88,7 @@ Units with a spatial decay slope of less than `param.minSpatialDecaySlope` (a.u.
 Empirically, we noticed that artefactual units often had a 'non-flat' baseline (see below). To quantify this, we compute how large the biggest value in the window `param.waveformBaselineWindowStart:param.waveformBaselineWindowStop` is relative to the waveforms largest value. 
 </p>
 
-Units with a maximum waveform baseline value exceeding a fraction of the waveforms maximum absolute value by `param.maxWvBaselineFraction` are classified as noise. 
+Units with a maximum waveform baseline value (`qMetric.waveformBaselineFlatness`) exceeding a fraction of the waveforms maximum absolute value by `param.maxWvBaselineFraction` are classified as noise. 
 
 ### Quality metrics to classify non-somatic units
 
@@ -110,7 +110,7 @@ After classifying noise units, the remaining units are classified as good single
 
 Below a certain amount of spikes, ephys properties like ACGs will not be reliable. A good minimum to use is 300 empirically, because Kilosort2 does not attempt to split any clusters that have less than 300 spikes in the post-processing phase.
 
-If a unit has less than `param.minSpikes`, it is classified as multi-unit activity.
+If a unit has less than `param.minSpikes` spikes, it is classified as multi-unit activity.
 
 #### Percentage of spikes below detection threshold
 
@@ -118,7 +118,11 @@ The percent of spikes missing (false negatives) is estimated by fitting a gaussi
 
 Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the percentage of spikes missing is estimated separately on these time chunks. Then, only the time chunks with a percent of spikes missing below the threshold are kept, and the rest of the quality metrics are computed on these epochs. These time points are stored in `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop`. This can be of use in cases where there is a lot of drift during the recording.
 
-If the estimated percentage of spikes missing is above the `param.maxPercSpikesMissing`, the unit is classified as multi-unit activity. 
+Two additional metrics are calculated, but not currently used: 
+- `qMetric.ksTest_pValue` gives the output p-value of a Kolmogorov–Smirnov test
+- `qMetric.percentageSpikesMissing_symmetric` estimates the percentage of spikes missing a distribution of spike amplitudes symmetric on both sides of its mode. 
+
+If the estimated percentage of spikes missing (`qMetric.percentageSpikesMissing_gaussian`) is above the `param.maxPercSpikesMissing`, the unit is classified as multi-unit activity. 
 
 Below: example of unit with many spikes below the detection threshold in the first two time chunks of the recording.
 
@@ -132,7 +136,7 @@ Optionally, if `param.computeTimeChunks` is true, the recording is split in time
 
 Additionally, if `param.tauR_valuesMax` is larger than `param.tauR_valuesMin`, the fraction of refractory violations is calculated for several possible tauR values, ranging from `param.tauR_valuesMin` to `param.tauR_valuesMax` in steps of `param.tauR_valuesStep`. This matrix (units by tauR value) of fraction of refractory period values is saved seperatly from the other quality metrics, in a `templates._bc_fractionRefractoryPeriodViolationsPerTauR.parquet` file. The tauR value used to calculate the fraction of refractory periods to classify a unit is defined as the tauR value which gives the smallest estimate. 
 
-If the estimated percent of refractory period violations is above `param.maxRPVviolations`, the unit is classified as multi-unit activity.
+If the estimated percent of refractory period violations (`qMetric.fractionRPVs_estimatedTauR`) is above `param.maxRPVviolations`, the unit is classified as multi-unit activity.
 
 Below: examples of a unit with a small fraction of refractory period violations (left) and one with a large fraction (right).
 
@@ -140,7 +144,17 @@ Below: examples of a unit with a small fraction of refractory period violations 
 
 #### Drift estimate
 
+If `param.computeDrift` is equal to 1, we estimate the amount of drift based on a metrics described in [Seigle et al., 2021](https://doi.org/10.1038/s41586-020-03171-x): 
+
+> To compute the maximum drift for one unit, the peak channel was calculated from the top principal components of every spike. Next, the peak channel values are binned in 51-s intervals, and the median value is calculated across all spikes in each bin (assuming at least 10 spikes per bin). The maximum drift is defined as the difference between the maximum peak channel and the minimum peak channel across all bins. The average maximum drift across all units is used to identify sessions with a high amount of probe motion relative to the brain.
+
+Each units cumulative drift is also calculated, and stored in `qMetric.cumDriftEstimate`. This metric is not currently in use. 
+
+Units with a maximum drift (`qMetric.maxDriftEstimate`) larger than `param.maxDrift` are classified as multi-unit activity. 
+
 #### Presence ratio
+
+The pre
 
 #### Mean raw waveform amplitude
 
