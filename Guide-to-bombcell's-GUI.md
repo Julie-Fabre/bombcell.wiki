@@ -1,3 +1,10 @@
+<img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/5d3f3d21-628d-46d1-8496-df9b87af66e0/ezgif com-optimize.gif" align="left" width=10% vspace="10" hspace="-10" >
+
+</br>
+
+
+## Bombcell GUI overview
+
 Plot a GUI to flip through the quality metrics for each cell with the function `bc_unitQualityGUI` Eg:
 
 ```MATLAB
@@ -7,17 +14,26 @@ Plot a GUI to flip through the quality metrics for each cell with the function `
 Toggle units by using the <kbd>→</kbd> and <kbd>←</kbd> keys. Pressing <kbd>g</kbd>, <kbd>m</kbd>, <kbd>n</kbd> brings you to the next good, multi-unit or noise unit, respectively.
 Press <kbd>u</kbd> to select a particular unit. Navigate in time through the raw data to see this units' individual spikes with the <kbd>↑</kbd> and <kbd>↓</kbd> keys.
 
+</br>
+
+
+
+## Bombcell GUI views
+
+
+
 - Unit location view
 
     This view plots the depth of each unit on the probe in y, and it's log-normalized firing rate in x. Single units are plotted in green, multi-units in indigo and noise in red. The current unit is plotted larger and circled in black.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/master/images/GUI_location.png" width=30% height=30%>
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/master/images/GUI_location.png" height=20% >
+    
 
 - Template waveform view
 
     This view plots the template waveforms for the current unit. The maximum waveform is in blue, and detected peaks are overlaid.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/master/images/GUI_tempwv.png" width=30% height=30%>
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/master/images/GUI_tempwv.png" width=20% >
 
 - Raw waveform view
 
