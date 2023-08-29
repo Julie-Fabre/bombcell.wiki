@@ -1,5 +1,7 @@
 :rocket: Here's a log of important changes in bombcell:
 
+- :handshake: 2023/08/29: Optional compatibility with [phy](https://phy.readthedocs.io/en/latest/). If `param.saveAsTSV` is true, bombcell saves a tsv file per quality metric in the `param.ephysKilosortPath` path. This needs to be the same path as where all your kilosort output paths are saved. 
+
 - :magic_wand: 2023/08/23: Move `makepretty` function to a separate repo, so it can be easily used across different projects. Users now need to download `https://github.com/Julie-Fabre/prettify_matlab` and add it to their matlab path.
 
 - :bookmark: 2023/07/21: Bombcell version 1 released! [10.5281/zenodo.8172821](https://doi.org/10.5281/zenodo.8172821)
