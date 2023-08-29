@@ -1,4 +1,4 @@
-If you wish to manually curate you units with [phy](https://phy.readthedocs.io/en/latest/), bombcell can assist you by displaying quality metrics for each unit in phy's ClusterView view. This is automatic, and does not require any modifications to phy. 
+If you wish to manually curate you units with [phy](https://phy.readthedocs.io/en/latest/), bombcell can assist you by displaying quality metrics for each unit in phy's Cluster view. This is automatic, and does not require any modifications to phy. 
 
 To enable this, simply set `param.saveAsTSV` to 1. Bombcell will then save a tsv file per quality metric in the `param.ephysKilosortPath` path. This needs to be the same path as where all your kilosort output paths are saved. Note that this just loads pre-calculated metrics, so any units you split or merge will not have quality metrics displayed. 
 
