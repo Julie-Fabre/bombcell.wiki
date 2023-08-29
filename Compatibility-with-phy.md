@@ -1,4 +1,5 @@
-Bombcell has an optional compatibility with [phy](https://phy.readthedocs.io/en/latest/). If param.saveAsTSV is true, bombcell saves a tsv file per quality metric in the param.ephysKilosortPath path. This needs to be the same path as where all your kilosort output paths are saved.
+Bombcell has an optional compatibility with [phy](https://phy.readthedocs.io/en/latest/). If `param.saveAsTSV` is equal to 1, bombcell saves a tsv file per quality metric in the `param.ephysKilosortPath` path. This needs to be the same path as where all your kilosort output paths are saved.
+
 When using phy, there will then be a column per quality metric in the `ClusterView` view. Note that this just loads pre-calculated metrics, so any units you split or merge will not have quality metrics displayed. 
 
 ![image](https://github.com/Julie-Fabre/bombcell/assets/29582008/42dd14ce-1d07-4743-8a34-d7604edc5c99)
@@ -9,7 +10,7 @@ Copy the plugins to your .phy/plugins/ folder (usually located at C:/Users/You/.
 
 ```
 c = get_config()
-c.Plugins.dirs = ['C:/Users/Julie/.phy/plugins/']
+c.Plugins.dirs = ['location of you .phy/plugins/ folder] (e.g. ['C:/Users/Julie/.phy/plugins/']) 
 c.TemplateGUI.plugins = ['MyPlugin', 'removeUselessColumnsPlugin', 'clusterViewStylingPlugin']
 ```
 
