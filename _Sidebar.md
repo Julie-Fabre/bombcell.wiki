@@ -11,7 +11,7 @@
 * [Detailed overview of quality metrics](Detailed-overview-of-quality-metrics)
 * [List of all quality metrics and parameters](List-of-all-quality-metrics-and-parameters)
 * [Guide to bombcell's GUI](Guide-to-bombcell's-GUI)
-* [Compatibility with phy](Compatibility-with-phy)
+* [Using bombcell with phy](Compatibility-with-phy)
 
 ### Ephys properties and classifying cells 
 * [Guide to bombcell's ephys properties](Guide-to-bombcell's-ephys-properties)
