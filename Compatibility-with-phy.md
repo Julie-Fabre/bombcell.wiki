@@ -2,7 +2,7 @@ If you wish to manually curate you units with [phy](https://phy.readthedocs.io/e
 
 ![image](https://github.com/Julie-Fabre/bombcell/assets/29582008/42dd14ce-1d07-4743-8a34-d7604edc5c99)
 
-All the columns can get crowded. We recommend removing some of phy's default ones if you don't use them (for instance, maybe you don't use some of these: amp, sh, ch, ContamPct, KSlabel). To do this, you can take a look at the phyPlugins [here]() - in particular the plugin `removeUselessColumnsPlugin`. To use them:
+All the columns can get crowded. We recommend removing some of phy's default ones if you don't use them (for instance, maybe you don't use some of these: amp, sh, ch, ContamPct, KSlabel). To do this, you can take a look at the phyPlugins [here]() - in particular the plugin `removeColumnsPlugin`. To use them:
 
 Copy the plugins to your .phy/plugins/ folder (usually located at C:/Users/You/.phy/plugins/ for windows users, or ~/.phy for Linux users), and modify your phy_config file located in your .phy folder to add the following lines: 
 
