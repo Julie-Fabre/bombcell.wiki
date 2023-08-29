@@ -1,10 +1,8 @@
-Bombcell has an optional compatibility with [phy](https://phy.readthedocs.io/en/latest/). If `param.saveAsTSV` is equal to 1, bombcell saves a tsv file per quality metric in the `param.ephysKilosortPath` path. This needs to be the same path as where all your kilosort output paths are saved.
-
-When using phy, there will then be a column per quality metric in the `ClusterView` view. Note that this just loads pre-calculated metrics, so any units you split or merge will not have quality metrics displayed. 
+If you wish to manually curate you units with [phy](https://phy.readthedocs.io/en/latest/), bombcell can assist you by displaying quality metrics for each unit in the ClusterView view. To enable this, set `param.saveAsTSV` to 1. Bombcell will then save a tsv file per quality metric in the `param.ephysKilosortPath` path. This needs to be the same path as where all your kilosort output paths are saved. Note that this just loads pre-calculated metrics, so any units you split or merge will not have quality metrics displayed. 
 
 ![image](https://github.com/Julie-Fabre/bombcell/assets/29582008/42dd14ce-1d07-4743-8a34-d7604edc5c99)
 
-All the columns can get crowded. We recommend removing some of phy's default ones (e.g. amp, sh, ch, ContamPct, KSlabel, ..). To do this, you can take a look at the phyPlugins [here]() - in particular the plugin `removeUselessColumnsPlugin`. To use them:
+All the columns can get crowded. We recommend removing some of phy's default ones if you don't use them (for instance, maybe you don't use some of these: amp, sh, ch, ContamPct, KSlabel). To do this, you can take a look at the phyPlugins [here]() - in particular the plugin `removeUselessColumnsPlugin`. To use them:
 
 Copy the plugins to your .phy/plugins/ folder (usually located at C:/Users/You/.phy/plugins/ for windows users, or ~/.phy for Linux users), and modify your phy_config file located in your .phy folder to add the following lines: 
 
