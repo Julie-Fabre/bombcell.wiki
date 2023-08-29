@@ -4,7 +4,7 @@ When using phy, there will then be a column per quality metric in the `ClusterVi
 
 ![image](https://github.com/Julie-Fabre/bombcell/assets/29582008/42dd14ce-1d07-4743-8a34-d7604edc5c99)
 
-All the columns can get crowded. We recommend removing some of phy's default ones (e.g. KSlabel, ..). To do this, you can take a look at the phyPlugins [here]() - in particular the plugin `removeUselessColumnsPlugin`. To use them:
+All the columns can get crowded. We recommend removing some of phy's default ones (e.g. sh, ch, ContamPct, KSlabel, ..). To do this, you can take a look at the phyPlugins [here]() - in particular the plugin `removeUselessColumnsPlugin`. To use them:
 
 Copy the plugins to your .phy/plugins/ folder (usually located at C:/Users/You/.phy/plugins/ for windows users, or ~/.phy for Linux users), and modify your phy_config file located in your .phy folder to add the following lines: 
 
