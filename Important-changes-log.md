@@ -1,4 +1,4 @@
-:rocket: Here's a log of important changes in bombcell:
+Here's a log of important changes in bombcell:
 
 - :handshake: 2023/08/29: Optional compatibility with [phy](https://phy.readthedocs.io/en/latest/). If `param.saveAsTSV` is true, bombcell saves a tsv file per quality metric in the `param.ephysKilosortPath` path. This needs to be the same path as where all your kilosort output paths are saved. 
 
@@ -13,3 +13,5 @@
 - :sparkles: 2023/05/30: New bombcell quality metric parameter `param.extractRaw` to extract or not raw waveforms. This is currently one of bombcell's most time consuming steps. Note that if this option is disabled, you will not compute each units' rawAmplitude or each units' signal-to-noise ratio. 
 
 - :bug: 2023/05/20: Updated the scaling factor for open-ephys recorded data
+
+Follow me on [twitter: basal_gang](https://twitter.com/basal_gang) for updates on bombcell. 
