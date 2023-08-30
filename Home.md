@@ -8,6 +8,8 @@ Please note that Bombcell is currently unpublished (manuscript under preparation
 
 If you have any issues or suggestions please [create a github issue](https://github.com/Julie-Fabre/bombcell/issues) by going to the "issues" tab and clicking on the green "new issue" button. Alternatively, you can email  [us: juliemfabre[at]gmail[dot]com](mailto:juliemfabre@gmail.com).
 
+Follow us on [twitter: basal_gang](https://twitter.com/basal_gang) for updates on bombcell.
+
 # Table of contents
 
 ### Overview
