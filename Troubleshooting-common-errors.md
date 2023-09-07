@@ -8,7 +8,19 @@ You have the same number of units (try to do `length(qMetric)` and `length(uniqu
 
 ### *Why does qMetric.clusterID not correspond to kilosort's labels?*
 
-Kilosort's labels are 0-indexed (ie starts at 0). This isn't very practical in matlab, so we add a `+ 1` to 1-index them. To find the kilosort label, simply do `qMetric.clusterID - 1`.
+Kilosort's labels are 0-indexed (ie starts at 0). This isn't very practical in matlab, so we add a `+ 1` to 1-index them. To find the kilosort label, simply do `qMetric.clusterID - 1` or use `qMetric.phy_clusterID`. Warning: 
+the xth row of the `qMetric` structure does not necessarily give you the quality metrics pour unit x, kilosort drops units in the last stages of the algorithm but does not rename them, leading to some empty units, and we remove this in bombcell. To get for instance the number of spikes quality metric for the unit with phy/kilosort id 0, you can do the following: 
+```
+original_id_we_want_to_load = 0;
+id_we_want_to_load_1_indexed = original_id_we_want_to_load + 1; 
+number_of_spikes_for_this_cluster = qMetric.nSpikes(qMetric.clusterID == id_we_want_to_load_1_indexed);
+```
+which is equivalent to:
+```
+original_id_we_want_to_load = 0;
+number_of_spikes_for_this_cluster = qMetric.nSpikes(qMetric.phy_clusterID == original_id_we_want_to_load);
+```
+
 
 ### *Something else*
 
