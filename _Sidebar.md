@@ -17,7 +17,7 @@
 * [Guide to bombcell's ephys properties](Guide-to-bombcell's-ephys-properties)
 
 ### Troubleshooting and other resources
-* [Troubleshooting: common errors](Troubleshooting-common-errors)
+* [Troubleshooting: common errors](Troubleshooting:-common-errors)
 * [Example studies that use bombcell](Example-studies-that-use-bombcell)
 * [Important changes log](Important-changes-log)
 * [Other ephys utilities](Other-ephys-utilities)
