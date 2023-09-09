@@ -22,7 +22,7 @@
 - [Presence ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#resence-ratio)
 - [Mean raw waveform amplitude](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#mean-raw-waveform-amplitude)
 - [Signal-to-noise ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#ignal-to-noise-ratio)
-- [Distance metrics: isolation distance, L-ratio and silhouette score](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#distance-metrics-isolation-distance,-L-ratio-and-silhouette-score)
+- [Distance metrics: isolation distance, L-ratio and silhouette score](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#distance-metrics-isolation-distance-l-ratio-and-silhouette-score)
 
 [**Detailed overview of bombcell's summary global output plots**](Detailed-overview-of-bombcell's-global-output-plots)
 
