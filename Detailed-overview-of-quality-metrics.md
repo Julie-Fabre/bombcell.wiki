@@ -1,28 +1,28 @@
 ## Table of contents
 
-[**Quality metrics to weed out noise units**](Quality-metrics-to-weed-out-noise-units):
+[**Quality metrics to weed out noise units**](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#quality-metrics-to-weed-out-noise-units):
 
-- [Number of waveform peaks](Number-of-waveform-peaks)
-- [Number of waveform troughs](Number-of-waveform-troughs)
-- [Waveform peak-to-trough duration](Waveform-peak-to-trough-duration)
-- [Waveform spatial decay](Waveform-spatial-decay)
-- [Waveform baseline 'flatness'](Waveform-baseline-'flatness')
+- [Number of waveform peaks](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#number-of-waveform-peaks)
+- [Number of waveform troughs](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#number-of-waveform-troughs)
+- [Waveform peak-to-trough duration](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-peak-to-trough-duration)
+- [Waveform spatial decay](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-spatial-decay)
+- [Waveform baseline 'flatness'](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-baseline-'flatness')
 
-[**Quality metrics to classify non-somatic units**](Quality-metrics-to-classify-noise-units):
+[**Quality metrics to classify non-somatic units**](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#quality-metrics-to-classify-noise-units):
 
-- [Main waveform peak time relative to trough](Main-waveform-peak-time-relative-to-trough)
-- [Main waveform peak size relative to trough](Main-waveform-peak-size-relative-to-trough)
+- [Main waveform peak time relative to trough](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#main-waveform-peak-time-relative-to-trough)
+- [Main waveform peak size relative to trough](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#main-waveform-peak-size-relative-to-trough)
 
-[**Quality metrics to weed out multi-units**](Quality-metrics-to-weed-out-multi-units):
+[**Quality metrics to weed out multi-units**](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#quality-metrics-to-weed-out-multi-units):
 
-- [Number of spikes](Number-of-spikes)
-- [Percentage of spikes below detection threshold](Percentage-of-spikes-below-detection-threshold)
-- [Fraction of refractory period violations](Fraction-of-refractory-period-violations)
-- [Drift estimate](Drift-estimate)
-- [Presence ratio](Presence-ratio)
-- [Mean raw waveform amplitude](Mean-raw-waveform-amplitude)
-- [Signal-to-noise ratio](Signal-to-noise-ratio)
-- [Distance metrics: isolation distance, L-ratio and silhouette score](Distance-metrics-isolation-distance,-L-ratio-and-silhouette-score)
+- [Number of spikes](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#number-of-spikes)
+- [Percentage of spikes below detection threshold](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#percentage-of-spikes-below-detection-threshold)
+- [Fraction of refractory period violations](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#fraction-of-refractory-period-violations)
+- [Drift estimate](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#drift-estimate)
+- [Presence ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#resence-ratio)
+- [Mean raw waveform amplitude](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#mean-raw-waveform-amplitude)
+- [Signal-to-noise ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#ignal-to-noise-ratio)
+- [Distance metrics: isolation distance, L-ratio and silhouette score](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#distance-metrics-isolation-distance,-L-ratio-and-silhouette-score)
 
 [**Detailed overview of bombcell's summary global output plots**](Detailed-overview-of-bombcell's-global-output-plots)
 
