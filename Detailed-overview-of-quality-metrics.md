@@ -180,6 +180,8 @@ Units with a signal-to-noise ratio (`qMetric.signalToNoiseRatio`) below `param.m
 
 If `param.computeDistanceMetrics` is equal to 1, bombcell computes a few distance metrics. This is the most time-consuming part of the script. See [Harris et al., Neuron, 2001](https://www.sciencedirect.com/science/article/pii/S0896627301004470?via%3Dihub) for more information on isolation distance, (see [Schmitzer-Torbert and Redish, 2004](https://journals.physiology.org/doi/full/10.1152/jn.00687.2003)) for more information on l-ratio and (see [Rousseeuw, 1987](https://www.sciencedirect.com/science/article/pii/0377042787901257) for more information on silhouette-score.
 
+Note that these metrics take a long time to compute, and they are not very robust to recordings with a lot of drift (as is the case for most acute Neuropixels recordings). 
+
 If a unit has distance metrics below `param.minIsoD` for the isolation distance, above `param.lratioMax` for l-ratio, or above `param.ssMax` for the silhouette score it is classified as multi-unit activity. 
 
 Below: examples of a unit with high isolation distance (left) and one with low isolation distance (right).
