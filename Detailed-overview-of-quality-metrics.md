@@ -6,7 +6,7 @@
 - [Number of waveform troughs](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#number-of-waveform-troughs)
 - [Waveform peak-to-trough duration](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-peak-to-trough-duration)
 - [Waveform spatial decay](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-spatial-decay)
-- [Waveform baseline 'flatness'](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-baseline-'flatness')
+- [Waveform baseline 'flatness'](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-baseline-flatness)
 
 [**Quality metrics to classify non-somatic units**](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#quality-metrics-to-classify-noise-units):
 
