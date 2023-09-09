@@ -28,7 +28,7 @@ Follow us on [twitter: basal_gang](https://twitter.com/basal_gang) for updates o
 - [Guide to bombcell's ephys properties](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-ephys-properties)
 
 ### Troubleshooting and other resources
-- [Troubleshooting: common errors](https://github.com/Julie-Fabre/bombcell/wiki/Troubleshooting-common-errors)
+- [Troubleshooting: common errors](https://github.com/Julie-Fabre/bombcell/wiki/Troubleshooting)
 - [Example studies that use bombcell](https://github.com/Julie-Fabre/bombcell/wiki/Example-studies-that-use-bombcell)
 - [Other ephys utilities](https://github.com/Julie-Fabre/bombcell/wiki/Other-ephys-utilities)
 - [Important changes log](https://github.com/Julie-Fabre/bombcell/wiki/Important-changes-log)
