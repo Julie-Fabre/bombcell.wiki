@@ -1,3 +1,5 @@
+See [this talk](https://www.youtube.com/watch?v=8Gauba3KzvM&list=PLfhWmWntvjl7kljKozClpjS29DoY8V5pB&index=12) at the annual Neuropixels course about quality control. 
+
 Advances in silicon manufacturing technology have led to high-throughput devices (e.g. Neuropixels probes) that now allow us to record hundreds of neurons simultaneously. These new methods generate unprecedented amounts of data, and thus new software methods are needed to process this data. In particular, because we are recording the spikes of hundreds of neurons at the same time, we need to group together spikes that are similar; they are likely to come from the same neuron. 
 
 Novel automated methods have been developed to do so, but the output of these methods is not perfect and it requires manual assessment to fine-tune the results and get rid of artifacts. Typically, this manual curation:
