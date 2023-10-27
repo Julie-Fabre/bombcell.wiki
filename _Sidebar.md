@@ -21,4 +21,4 @@
 * [Important changes log](Important-changes-log)
 * [Other ephys utilities](Other-ephys-utilities)
 * [Contact us](Contact-us)
-* [Support and citing)(Support-and-citing)
+* [Support and citing](Support-and-citing)
