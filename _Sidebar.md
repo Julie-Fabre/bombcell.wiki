@@ -5,7 +5,6 @@
 * [Installation](Installation)
 * [Recommended pre-processing and data acquisition](Recommended-pre-processing)
 
-
 ### Quality metrics 
 * [Overview of quality metrics and options](Overview-of-quality-metrics-and-options)
 * [Detailed overview of quality metrics](Detailed-overview-of-quality-metrics)
@@ -22,3 +21,4 @@
 * [Important changes log](Important-changes-log)
 * [Other ephys utilities](Other-ephys-utilities)
 * [Contact us](Contact-us)
+* [Support and citing)(Support-and-citing)
