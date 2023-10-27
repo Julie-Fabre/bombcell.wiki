@@ -1,5 +1,11 @@
 Here's a log of important changes in bombcell:
 
+- :sparkle: 2023/10/27: Option to detrend raw spikes. Set `param.detrendWaveforms` to `1` to enable this. 
+
+- :adhesive_bandage: 2023/10/19: Optional, if you are using another recording software than spikeGLX or OpenEphys (e.g. Intan), you can still use bombcell. You need to change the inputs to the parameter function `param = bc_qualityParamValues(ephysMetaDir, rawFile, ephysKilosortPath, gain_to_uV); `. Set `ephysMetaDir = ''` *AND* `gain_to_uV = your_value_here`. For Intan data, `gain_to_uV = 0.195;`.
+
+- :adhesive_bandage: 2023/10/16: Optional, if you are using spikeGLX and there is some error in your metafile where your probe type is not defined, change param.probeType to the appropriate value. 
+
 - :handshake: 2023/08/29: Optional compatibility with [phy](https://phy.readthedocs.io/en/latest/). If `param.saveAsTSV` is true, bombcell saves a tsv file per quality metric in the `param.ephysKilosortPath` path. This needs to be the same path as where all your kilosort output paths are saved. 
 
 - :magic_wand: 2023/08/23: Move `makepretty` function to a separate repo, so it can be easily used across different projects. Users now need to download `https://github.com/Julie-Fabre/prettify_matlab` and add it to their matlab path.
