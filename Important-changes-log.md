@@ -1,6 +1,6 @@
 Here's a log of important changes in bombcell:
 
-- :sparkle: 2023/10/27: Option to detrend raw spikes. Set `param.detrendWaveforms` to `1` to enable this. 
+- :sparkles: 2023/10/27: Option to detrend raw spikes. Set `param.detrendWaveforms` to `1` to enable this. 
 
 - :adhesive_bandage: 2023/10/19: Optional, if you are using another recording software than spikeGLX or OpenEphys (e.g. Intan), you can still use bombcell. You need to change the inputs to the parameter function `param = bc_qualityParamValues(ephysMetaDir, rawFile, ephysKilosortPath, gain_to_uV); `. Set `ephysMetaDir = ''` *AND* `gain_to_uV = your_value_here`. For Intan data, `gain_to_uV = 0.195;`.
 
