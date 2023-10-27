@@ -33,3 +33,4 @@ Follow us on [twitter: basal_gang](https://twitter.com/basal_gang) for updates o
 - [Other ephys utilities](https://github.com/Julie-Fabre/bombcell/wiki/Other-ephys-utilities)
 - [Important changes log](https://github.com/Julie-Fabre/bombcell/wiki/Important-changes-log)
 - [Contact us](https://github.com/Julie-Fabre/bombcell/wiki/Contact-us)
+- [Support and citing](https://github.com/Julie-Fabre/bombcell/wiki/Support-and-citing)
