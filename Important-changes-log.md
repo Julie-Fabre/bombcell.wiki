@@ -1,5 +1,9 @@
 Here's a log of important changes in bombcell:
 
+- :two_women_holding_hands: 2023/10/29: Added option to remove duplicate spikes. 
+
+- :bricks: 2023/10/29: Better back-compatibility management. Introduced the function `bc_checkParameterFields` that checks the inputed parameter structure/table has all necessary fields. This code adds any missing fields with values resulting in the same behavior as before any new feature or feature flag was added.
+
 - :sparkles: 2023/10/27: Option to detrend raw spikes. Set `param.detrendWaveforms` to `1` to enable this. 
 
 - :adhesive_bandage: 2023/10/19: Optional, if you are using another recording software than spikeGLX or OpenEphys (e.g. Intan), you can still use bombcell. You need to change the inputs to the parameter function `param = bc_qualityParamValues(ephysMetaDir, rawFile, ephysKilosortPath, gain_to_uV); `. Set `ephysMetaDir = ''` *AND* `gain_to_uV = your_value_here`. For Intan data, `gain_to_uV = 0.195;`.
