@@ -126,7 +126,7 @@ If the estimated percentage of spikes missing (`qMetric.percentageSpikesMissing_
 
 Below: example of unit with many spikes below the detection threshold in the first two time chunks of the recording.
 
-<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/percSpikesMissingDrift.png" width=60% height=60%>
+<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/main/images/percSpikesMissingDrift.png" width=60% height=60%>
 
 #### Fraction of refractory period violations
 
@@ -140,7 +140,7 @@ If the estimated percent of refractory period violations (`qMetric.fractionRPVs_
 
 Below: examples of a unit with a small fraction of refractory period violations (left) and one with a large fraction (right).
 
-<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/rpv.png" width=60% height=60%>
+<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/main/images/rpv.png" width=60% height=60%>
 
 #### Drift estimate
 
@@ -168,7 +168,7 @@ If a unit's raw mean waveform maximum amplitude is below `param.minAmplitude`, i
 
 Below: examples of a unit with high amplitude (blue) and one with low amplitude (red).
 
-<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/amplitude.png" width=30% height=30%>
+<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/main/images/amplitude.png" width=30% height=30%>
 
 #### Signal-to-noise ratio
 
@@ -186,7 +186,7 @@ If a unit has distance metrics below `param.minIsoD` for the isolation distance,
 
 Below: examples of a unit with high isolation distance (left) and one with low isolation distance (right).
 
-<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/master/images/isolationDistance.png" width=60% height=60%>
+<img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/main/images/isolationDistance.png" width=60% height=60%>
 
 
 
@@ -196,13 +196,13 @@ If `param.plotGlobal` is set to true, after computing quality metrics, bombcell 
 
 - a [Euler diagram](https://en.wikipedia.org/wiki/Euler_diagram) of the number of units classified as noise/multi-unit with each quality metric. Numbers in the circles indicate the number of units classifying as noise/multi-unit by that quality metric/intersection of quality metrics.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/master/images/unitRemovedEulerVenn.png" width=60% height=60%>
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/unitRemovedEulerVenn.png" width=60% height=60%>
 
 - for each a quality metric, a histogram of the distribution of values for all units. The red lines indicate classification thresholds.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/master/images/generalPlotHist.png" width=100% height=100%>
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/generalPlotHist.png" width=100% height=100%>
 
 - template waveforms for each unit classified as good, multi-unit and noise, overlaid on top of each other. This is a quick way of checking there is no odd, noisy unit that has mistakenly been classified as either good or multi-unit.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/master/images/waveformsSingleNoise.png" width=70% height=70%>
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/waveformsSingleNoise.png" width=70% height=70%>
 
