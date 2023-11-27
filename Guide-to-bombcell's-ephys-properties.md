@@ -3,15 +3,21 @@
 See the end of the script `bc_qualityMetrics_pipeline.m` to get started. 
 
 Bombcell can compute ephys properties for every unit, namely: 
+
 Spike-timing based properties:
 - the fano factor
+- the maximum and minimum firing rate 
+
+ISI-based properties:
+- proportion of ISI > 2 s 
+- isi skewness 
 - the coefficient of variation
 - the coefficient of variation 2
-- the maximum and minimum firing rate 
-- proportion of ISI > 2 s 
+
+ACG-based properties:
 - post spike suppression
 - refractory period
-- isi skewness 
+
 Waveform based properties: 
 - waveform peak to trough duration
 - number of peaks and troughs
