@@ -14,6 +14,7 @@
 
 ### Ephys properties and classifying cells 
 * [Guide to bombcell's ephys properties](Guide-to-bombcell's-ephys-properties)
+* [Classifying cell types](Classifying-cell-types)
 
 ### Troubleshooting and other resources
 * [Troubleshooting: common errors](Troubleshooting)
