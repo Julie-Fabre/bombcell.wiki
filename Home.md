@@ -28,6 +28,7 @@ Follow us on [twitter: basal_gang](https://twitter.com/basal_gang) for updates o
 
 ### Ephys properties and classifying cells 
 - [Guide to bombcell's ephys properties](https://github.com/Julie-Fabre/bombcell/wiki/Guide-to-bombcell's-ephys-properties)
+- [Classifying cell types](https://github.com/Julie-Fabre/bombcell/wiki/Classifying-cell-types)
 
 ### Troubleshooting and other resources
 - [Troubleshooting: common errors](https://github.com/Julie-Fabre/bombcell/wiki/Troubleshooting)
