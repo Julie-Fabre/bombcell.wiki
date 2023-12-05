@@ -1,6 +1,6 @@
 Here's a log of important changes in bombcell:
 
-- :monocle_face: 2023/12/05: Added option to fine-tune the non-somatic classification. Now, if a unit has a its largest detected peak before the trough, it is no longer automatically classified as non-somatic. The peak needs to be `param.firstPeakRatio` times larger than any value after the waveform's trough. Thanks @[LaurenzMuessig](https://github.com/LaurenzMuessig) .
+- :monocle_face: 2023/12/05: Added option to fine-tune the non-somatic classification. Now, if a unit has a its largest detected peak before the trough, it is no longer automatically classified as non-somatic. The peak needs to be `param.firstPeakRatio` times larger than any value after the waveform's trough. Thanks @[LaurenzMuessig](https://github.com/LaurenzMuessig).
 
 - :bento: 2023/11/27: New module to compute a host of ephys parameters and to classify striatal and cortical units. See the last section in the example script `bc_qualityMetrics_pipeline.m` to get started. 
 
@@ -22,9 +22,9 @@ Here's a log of important changes in bombcell:
 
 - :bookmark: 2023/07/21: Bombcell version 1 released! [10.5281/zenodo.8172821](https://doi.org/10.5281/zenodo.8172821)
 
-- :goal_net: 2023/07/06: Updated SNR calculation. Previously was using largest peak rather largest absolute value - thanks @LaurenzMuessig!
+- :goal_net: 2023/07/06: Updated SNR calculation. Previously was using largest peak rather largest absolute value - thanks @[LaurenzMuessig](https://github.com/LaurenzMuessig).!
 
-- :broom: 2023/06/23: Added un-whitening step to templates - thanks @petersaj!
+- :broom: 2023/06/23: Added un-whitening step to templates - thanks @[petersaj](https://github.com/petersaj).!
 
 - :sparkles: 2023/05/30: New bombcell quality metric parameter `param.extractRaw` to extract or not raw waveforms. This is currently one of bombcell's most time consuming steps. Note that if this option is disabled, you will not compute each units' rawAmplitude or each units' signal-to-noise ratio. 
 
