@@ -1,5 +1,11 @@
 Here's a log of important changes in bombcell:
 
+- :monocle_face: 2023/12/05: Added option to fine-tune the non-somatic classification. Now, if a unit has a its largest detected peak before the trough, it is no longer automatically classified as non-somatic. The peak needs to be `param.firstPeakRatio` times larger than any value after the waveform's trough. Thanks @[LaurenzMuessig](https://github.com/LaurenzMuessig) .
+
+- :bento: 2023/11/27: New module to compute a host of ephys parameters and to classify striatal and cortical units. See the last section in the example script `bc_qualityMetrics_pipeline.m` to get started. 
+
+- :card_file_box: 2023/11/23: New option to separate non-axonal spikes into MUA and good. Thanks @cbimbo !If `param.splitGoodAndMua_NonSomatic` is set to 1, non-somatic units are further separated into non-somatic multi-unit and non-somatic good unit.
+
 - :two_women_holding_hands: 2023/10/29: Added option to remove duplicate spikes. 
 
 - :bricks: 2023/10/29: Better back-compatibility management. Introduced the function `bc_checkParameterFields` that checks the inputed parameter structure/table has all necessary fields. This code adds any missing fields with values resulting in the same behavior as before any new feature or feature flag was added.
