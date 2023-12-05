@@ -4,7 +4,7 @@ Here's a log of important changes in bombcell:
 
 - :bento: 2023/11/27: New module to compute a host of ephys parameters and to classify striatal and cortical units. See the last section in the example script `bc_qualityMetrics_pipeline.m` to get started. 
 
-- :card_file_box: 2023/11/23: New option to separate non-axonal spikes into MUA and good. Thanks @cbimbo !If `param.splitGoodAndMua_NonSomatic` is set to 1, non-somatic units are further separated into non-somatic multi-unit and non-somatic good unit.Thanks @[cbimbo](https://github.com/cbimbo)
+- :card_file_box: 2023/11/23: New option to separate non-axonal spikes into MUA and good. Thanks @cbimbo !If `param.splitGoodAndMua_NonSomatic` is set to 1, non-somatic units are further separated into non-somatic multi-unit and non-somatic good unit. Thanks @[cbimbo](https://github.com/cbimbo).
 
 - :two_women_holding_hands: 2023/10/29: Added option to remove duplicate spikes. 
 
@@ -22,9 +22,9 @@ Here's a log of important changes in bombcell:
 
 - :bookmark: 2023/07/21: Bombcell version 1 released! [10.5281/zenodo.8172821](https://doi.org/10.5281/zenodo.8172821)
 
-- :goal_net: 2023/07/06: Updated SNR calculation. Previously was using largest peak rather largest absolute value - thanks @[LaurenzMuessig](https://github.com/LaurenzMuessig).!
+- :goal_net: 2023/07/06: Updated SNR calculation. Previously was using largest peak rather largest absolute value - thanks @[LaurenzMuessig](https://github.com/LaurenzMuessig).
 
-- :broom: 2023/06/23: Added un-whitening step to templates - thanks @[petersaj](https://github.com/petersaj).!
+- :broom: 2023/06/23: Added un-whitening step to templates - thanks @[petersaj](https://github.com/petersaj).
 
 - :sparkles: 2023/05/30: New bombcell quality metric parameter `param.extractRaw` to extract or not raw waveforms. This is currently one of bombcell's most time consuming steps. Note that if this option is disabled, you will not compute each units' rawAmplitude or each units' signal-to-noise ratio. 
 
