@@ -194,10 +194,6 @@ Below: examples of a unit with high isolation distance (left) and one with low i
 
 If `param.plotGlobal` is set to true, after computing quality metrics, bombcell will output 3 summary plots for each dataset :
 
-- a [Euler diagram](https://en.wikipedia.org/wiki/Euler_diagram) of the number of units classified as noise/multi-unit with each quality metric. Numbers in the circles indicate the number of units classifying as noise/multi-unit by that quality metric/intersection of quality metrics.
-
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/unitRemovedEulerVenn.png" width=60% height=60%>
-
 - for each a quality metric, a histogram of the distribution of values for all units. The red lines indicate classification thresholds.
 
     <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/generalPlotHist.png" width=100% height=100%>
@@ -206,3 +202,8 @@ If `param.plotGlobal` is set to true, after computing quality metrics, bombcell 
 
     <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/waveformsSingleNoise.png" width=70% height=70%>
 
+<!---
+- a [Euler diagram](https://en.wikipedia.org/wiki/Euler_diagram) of the number of units classified as noise/multi-unit with each quality metric. Numbers in the circles indicate the number of units classifying as noise/multi-unit by that quality metric/intersection of quality metrics.
+
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/unitRemovedEulerVenn.png" width=60% height=60%>
+---> 
