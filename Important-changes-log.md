@@ -10,7 +10,7 @@ Here's a log of important changes in bombcell:
 
 - :bento: 2023/11/27: New module to compute a host of ephys parameters and to classify striatal and cortical units. See the last section in the example script `bc_qualityMetrics_pipeline.m` to get started. 
 
-- :card_file_box: 2023/11/23: New option to separate non-axonal spikes into MUA and good. Thanks @cbimbo !If `param.splitGoodAndMua_NonSomatic` is set to 1, non-somatic units are further separated into non-somatic multi-unit and non-somatic good unit. Thanks @[cbimbo](https://github.com/cbimbo).
+- :card_file_box: 2023/11/23: New option to separate non-axonal spikes into MUA and good. If `param.splitGoodAndMua_NonSomatic` is set to 1, non-somatic units are further separated into non-somatic multi-unit and non-somatic good unit. Thanks @[cbimbo](https://github.com/cbimbo).
 
 - :two_women_holding_hands: 2023/10/29: Added option to remove duplicate spikes. 
 
