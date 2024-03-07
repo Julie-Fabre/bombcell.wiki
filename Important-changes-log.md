@@ -1,5 +1,11 @@
 Here's a log of important changes in bombcell:
 
+- :sparkles: 2023/03/07: Now compatible with Kilosort4. For now, change param.spikeWidth to 61 is using KS4 (and use the default value of 82 otherwise). Thanks @petersaj !
+
+- :bento: 2023/03/05: Added UpSet plots for outputs (more details on [what they are](https://upset.app/) and [the original paper that introduced them](https://sci.utah.edu/~vdl/papers/2014_infovis_upset.pdf).
+
+- :wastebasket: 2023/12/08: Now handles empty or non-existent `pcFeatures`, which are no longer outputted by Kilosort3. Thanks @Spencer Hanson! In this case, metrics dependant on PCFeatures (distance and drift metrics) cannot be computed.
+
 - :monocle_face: 2023/12/05: Added option to fine-tune the non-somatic classification. Now, if a unit has a its largest detected peak before the trough, it is no longer automatically classified as non-somatic. The peak needs to be `param.firstPeakRatio` times larger than any value after the waveform's trough. Thanks @[LaurenzMuessig](https://github.com/LaurenzMuessig).
 
 - :bento: 2023/11/27: New module to compute a host of ephys parameters and to classify striatal and cortical units. See the last section in the example script `bc_qualityMetrics_pipeline.m` to get started. 
