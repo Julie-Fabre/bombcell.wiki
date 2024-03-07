@@ -1,6 +1,6 @@
 Here's a log of important changes in bombcell:
 
-- :sparkles: 2024/03/07: Now compatible with Kilosort4. For now, change param.spikeWidth to 61 is using KS4 (and use the default value of 82 otherwise). Thanks @petersaj !
+- :sparkles: 2024/03/07: Now compatible with Kilosort4. For now, change param.spikeWidth to 61 is using KS4 (and use the default value of 82 otherwise). Thanks @[petersaj](https://github.com/petersaj)!
 
 - :bento: 2024/03/05: Added UpSet plots for outputs (more details on [what they are](https://upset.app/) and [the original paper that introduced them](https://sci.utah.edu/~vdl/papers/2014_infovis_upset.pdf).
 
