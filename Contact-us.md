@@ -1,2 +1,2 @@
 If you run into any issues or if you have any suggestions, please raise a github issue.
-You can also email [us: juliemfabre[at]gmail[dot]com](mailto:juliemfabre@gmail.com). Bombcell jokes, puns and praise are most welcome! 
+You can also email [us: juliemfabre[at]gmail[dot]com](mailto:juliemfabre@gmail.com). Bombcell jokes, puns and praise are most welcome!  You can also use the [Neuropixels slack workgroup](https://join.slack.com/t/neuropixelsgroup/shared_invite/zt-2h3sp1nfr-JZrpKWxeVptI0EPbHAoxKA).
