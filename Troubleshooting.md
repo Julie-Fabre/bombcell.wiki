@@ -1,6 +1,6 @@
 ### *Help, my extracted raw waveforms look very flat and odd / I get errors on the raw waveform extraction step.*
 
-Check that the `param.nChannels` value is correctly set. This number must correspond to the total number of channels in your raw data, including any sync channels. For Neuropixels probes, this value should typically be either 384 or 385 channels.
+Check that the `param.nChannels` and `param.nSyncChannels` are correctly set in `bc_qualityParamValues`. `param.nChannels` must correspond to the total number of channels in your raw data, including any sync channels. For Neuropixels probes, this value should typically be either 384 or 385 channels. `param.nSyncChannels` must correspond to the number of sync channels you recorded. This value is typically 1 or 0. 
 
 ### *Why do I have less units in Bombcell's outputs than in kilosort?*
 
