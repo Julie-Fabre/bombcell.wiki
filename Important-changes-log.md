@@ -1,4 +1,7 @@
 Here's a log of important changes in bombcell:
+- :safety_vest: 2024/06/05: more robust spatial decay computation: template values are optionally (if `param.normalizeSpDecay` is set to `1`) normalized relative to the peak value, making the spatial decay slope calculation more robust. - thanks @cbimbo for the suggestion. Tp update previously computed values, see the function [`bc_updateSpatialDecaySlope`](https://github.com/Julie-Fabre/bombcell/blob/main/qualityMetrics/bc_updateSpatialDecaySlope.m)
+
+- :bug: 2024/06/05: distance metric bug fix - thanks @chrisan97
 
 - :sparkles: 2024/03/07: Now compatible with Kilosort4. For now, change param.spikeWidth to 61 is using KS4 (and use the default value of 82 otherwise). Thanks @[petersaj](https://github.com/petersaj)!
 
