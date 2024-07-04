@@ -19,9 +19,9 @@
 - [Percentage of spikes below detection threshold](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#percentage-of-spikes-below-detection-threshold)
 - [Fraction of refractory period violations](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#fraction-of-refractory-period-violations)
 - [Drift estimate](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#drift-estimate)
-- [Presence ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#resence-ratio)
+- [Presence ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#presence-ratio)
 - [Mean raw waveform amplitude](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#mean-raw-waveform-amplitude)
-- [Signal-to-noise ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#ignal-to-noise-ratio)
+- [Signal-to-noise ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#signal-to-noise-ratio)
 - [Distance metrics: isolation distance, L-ratio and silhouette score](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#distance-metrics-isolation-distance-l-ratio-and-silhouette-score)
 
 [**Detailed overview of bombcell's summary global output plots**](Detailed-overview-of-bombcell's-global-output-plots)
@@ -74,7 +74,7 @@ On high-density probes, like Neuropixels, recording sites are tightly spaced tog
 
 We compute each units spatial decay by taking the waveform's absolute maximum value for each unit, on the peak channel and channels up to 75-100 um away from the peak channel. We use MATLAB's function `polyfit` to fit a first-order polynomial to these points and extract the slope of this fit. 
 
-Units with a spatial decay slope (`qMetric.spatialDecaySlope`) of less than `param.minSpatialDecaySlope` (a.u.)/um 
+Units with a spatial decay slope (`qMetric.spatialDecaySlope`) of lgreater than `param.minSpatialDecaySlope` (a.u.)/um are classified as noise. 
 
  <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/860a6c00-3fa4-40a9-a292-cc9ca0d46afb" width="100%" title="spDecay_ex" alt="spDecay_ex">
 
@@ -158,7 +158,7 @@ Bombcell can uses anotherhelpful tool to assess drift, and can also define time 
 
 The presence ratio is defined as number of time chunks of size `param.presenceRatioBinSize` which contain at least one spike over the total number of time chunks in the recording. 
 
-Units with a presence ratio `qMetric.presenceRatio` smaller than `` are classified as multi-unit activity. 
+Units with a presence ratio `qMetric.presenceRatio` smaller than `param.minPresenceRatio` are classified as multi-unit activity. 
 
 #### Mean raw waveform amplitude
 
