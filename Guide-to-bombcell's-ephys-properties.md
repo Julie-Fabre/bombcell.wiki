@@ -1,6 +1,6 @@
 :construction: Work in progress! This is still under active development :construction: 
 
-See the end of the script `bc_qualityMetrics_pipeline.m` to get started. 
+See the end of the script `bombcell_pipeline.m` to get started. 
 
 Bombcell can compute ephys properties for every unit, namely: 
 
