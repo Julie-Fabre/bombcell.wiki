@@ -1,14 +1,14 @@
-<img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/5d3f3d21-628d-46d1-8496-df9b87af66e0/ezgif com-optimize.gif" align="left" width=10% vspace="10" hspace="-10" >
+<img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/5d3f3d21-628d-46d1-8496-df9b87af66e0/ezgif com-optimize.gif" align="left" width=50% vspace="10" hspace="-10" >
 
 </br>
 
 
 ## Bombcell GUI overview
 
-Plot a GUI to flip through the quality metrics for each cell with the function `bc_unitQualityGUI` Eg:
+Plot a GUI to flip through the quality metrics for each cell with the function `viz.unitQualityGUI` Eg:
 
 ```MATLAB
-    bc_unitQualityGUI(memMapData, ephysData, qMetrics, param, probeLocation, unitType, plotRaw)
+    viz.unitQualityGUI(memMapData, ephysData, qMetrics, param, probeLocation, unitType, plotRaw)
 ```
 
 Toggle units by using the <kbd>→</kbd> and <kbd>←</kbd> keys. Pressing <kbd>g</kbd>, <kbd>m</kbd>, <kbd>n</kbd> brings you to the next good, multi-unit or noise unit, respectively.
@@ -26,47 +26,47 @@ Press <kbd>u</kbd> to select a particular unit. Navigate in time through the raw
 
     This view plots the depth of each unit on the probe in y, and it's log-normalized firing rate in x. Single units are plotted in green, multi-units in indigo and noise in red. The current unit is plotted larger and circled in black.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/GUI_location.png" height=20% >
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/GUI_location.png" height=20% >
     
 
 - Template waveform view
 
     This view plots the template waveforms for the current unit. The maximum waveform is in blue, and detected peaks are overlaid.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/GUI_tempwv.png" width=20% >
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/GUI_tempwv.png" width=20% >
 
 - Raw waveform view
 
     This view plots the mean raw waveforms for the current unit. The maximum waveform is in blue, and detected peaks are overlaid.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/GUI_rawWv.png" width=30% height=30%>
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/GUI_rawWv.png" width=30% height=30%>
 
 
 - ACG view
 
     This view plots the auto-correlogram (ACG) for the current unit. The horizontal red line indicates the ACG asymptote, which corresponds to the unit's firing rate. The vertical red line plot the refractory period location.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/GUI_acg.png" width=30% height=30%>
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/GUI_acg.png" width=30% height=30%>
 
 
 - ISI view
 
     This view plots the inter-spike-intervals (ISI) for the current unit. The vertical red line plot the refractory period location.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/GUI_isi.png" width=30% height=30%>
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/GUI_isi.png" width=30% height=30%>
 
 - Isolation distance view
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/GUI_isoD.png" width=30% height=30%>
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/GUI_isoD.png" width=30% height=30%>
 
 - Raw waveform view
 
     Plots the raw data in black, with detected spikes for this unit in blue.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/GUI_raw.png" width=40% height=40%>
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/GUI_raw.png" width=40% height=40%>
 
 - Amplitude view
 
     This view plots the scaling factor applied to each spike by kilosort in black. Spikes currently displayed in the raw data view are shown in blue, and spikes that have an ISI < refractory period threshold are shown in purple.
 
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/images/GUI_ampli.png" width=60% height=60%>
+    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/GUI_ampli.png" width=60% height=60%>
