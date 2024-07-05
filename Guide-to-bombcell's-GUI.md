@@ -5,10 +5,10 @@
 
 ## Bombcell GUI overview
 
-Plot a GUI to flip through the quality metrics for each cell with the function `viz.unitQualityGUI` Eg:
+Plot a GUI to flip through the quality metrics for each cell with the function `bc.viz.unitQualityGUI` Eg:
 
 ```MATLAB
-    viz.unitQualityGUI(memMapData, ephysData, qMetrics, param, probeLocation, unitType, plotRaw)
+    bc.viz.unitQualityGUI(memMapData, ephysData, qMetrics, param, probeLocation, unitType, plotRaw)
 ```
 
 Toggle units by using the <kbd>→</kbd> and <kbd>←</kbd> keys. Pressing <kbd>g</kbd>, <kbd>m</kbd>, <kbd>n</kbd> brings you to the next good, multi-unit or noise unit, respectively.
