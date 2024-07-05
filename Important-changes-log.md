@@ -1,6 +1,6 @@
 Here's a log of important changes in bombcell:
 
-- :art: 2024/07/04: changed code structure to [namespace folders](https://uk.mathworks.com/help/matlab/matlab_oop/namespaces.html), added [.mltvx file](https://uk.mathworks.com/help/matlab/matlab_prog/live-script-file-format.html)
+- :art: 2024/07/04: changed code structure to [namespace folders](https://uk.mathworks.com/help/matlab/matlab_oop/namespaces.html), added [.mltvx file](https://uk.mathworks.com/help/matlab/matlab_prog/live-script-file-format.html), added MATLAB online/live demo script. 
 
 - :safety_vest: 2024/06/05: more robust spatial decay computation: template values are optionally (if `param.normalizeSpDecay` is set to `1`) normalized relative to the peak value, making the spatial decay slope calculation more robust. - thanks @cbimbo for the suggestion. Tp update previously computed values, see the function [`bc_updateSpatialDecaySlope`](https://github.com/Julie-Fabre/bombcell/blob/main/qualityMetrics/bc_updateSpatialDecaySlope.m)
 
