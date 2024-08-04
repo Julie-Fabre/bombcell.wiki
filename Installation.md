@@ -26,7 +26,7 @@ In addition we would like to acknowledge:
 Bombcell requires MATLAB >= 2019a. In previous version, the built-in function `parquetwrite` that bombcell uses does not exist. 
 
 #### Operating system 
-Bombcell has been successfully used on Ubuntu (20.04 LTS "Focal Fossa"), Debian (11 "Bullseye" and 12 "Bookworm") and Windows 10.
+Bombcell has been successfully used on Ubuntu (20.04 LTS "Focal Fossa"), Debian (11 "Bullseye" and 12 "Bookworm") and Windows 9, 10 and 11.
 
 #### Recording probes 
 
