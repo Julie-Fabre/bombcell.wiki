@@ -22,5 +22,13 @@ In addition we would like to acknowledge:
   
 
 ### Requirements 
-
-Bombcell requires MATLAB >= 2019a. In previous version, the built-in function `parquetwrite` that bombcell uses does not exist. Bombcell has been successfully used on Ubuntu (20.04 LTS "Focal Fossa"), Debian (11 "Bullseye" and 12 "Bookworm") and Windows 10.
+- MATLAB
+Bombcell requires MATLAB >= 2019a. In previous version, the built-in function `parquetwrite` that bombcell uses does not exist. 
+- Operating system 
+Bombcell has been successfully used on Ubuntu (20.04 LTS "Focal Fossa"), Debian (11 "Bullseye" and 12 "Bookworm") and Windows 10.
+- Recording probes 
+Bombcell has been tested with Neuropixels (3A, 1.0, 2.0). It might need a few changes to properly work for other probes. In that case, please create a github issue or email us and we will implement them for you! 
+- Recording software
+Bombcell has been tested with SpikeGLX and OpenEphys. It might need a few changes to properly work for other software. In that case, please create a github issue or email us and we will implement them for you! 
+- Spike-sorter
+Bombcell has been tested with Kilsort. It will need changes to properly work for other spike-sorters. In that case, please create a github issue or email us and we will implement them for you! 
