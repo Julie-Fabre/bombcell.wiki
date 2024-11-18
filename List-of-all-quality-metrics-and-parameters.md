@@ -78,6 +78,9 @@
 | Threshold to detect template waveform peaks | `minThreshDetectPeaksTroughs` | `qMetric.nPeaks` and `qMetric.nTroughs` | |
 | Compute distance metrics or not | `computeDistanceMetrics` | `qMetric.isoD`, `qMetric.lratio` and `qMetric.silhouetteScore` | |
 | Number of channels to use for distance metrics | `nChannelsIsoDist` | `qMetric.isoD`, `qMetric.lratio` and `qMetric.silhouetteScore` | |
+| Use a linear or exponential fit for spatial decay | `spDecayLinFit` | `qMetric.spDecay` | |
+| Whether to normalize the spatial decay before computing the metric | `normalizeSpDecay` | `qMetric.spDecay` | |
+| Use the Hill or Llobet et al. method to compute refractory period violations | `hillOrLlobetMethod` | `qMetric.fractionRPVs_estimatedTauR` | |
 
 - Classification parameters: 
 
@@ -94,8 +97,14 @@
 | Classify non-somatic unit into a separate class | `somatic` | N/A | |
 | Minimum waveform duration (in us) | `minWvDuration` | N/A | |
 | Maximum waveform duration (in us) | `maxWvDuration` | N/A | |
-| Minimum template spatial decay slope | `minSpatialDecaySlope` | N/A | |
+| Minimum template spatial decay slope (if param.hillOrLlobetMethod == 1) | `minSpatialDecaySlope` | N/A | |
+| Minimum template spatial decay slope (if param.hillOrLlobetMethod == 0) | `minSpatialDecaySlopeExp` | N/A | |
+| Miaximum template spatial decay slope (if param.hillOrLlobetMethod == 0) | `maxSpatialDecaySlopeExp` | N/A | |
 | Maximum fraction of template waveform peak that baseline should not exceed | `maxWvBaselineFraction` | N/A | |
 | Minimum isolation distance | `isoDmin` | N/A | |
 | Maximum L-Ratio | `lratioMax` | N/A | |
 | Minimum silhouette score | `ssMin` | N/A | |
+| 'Repolarization peak'-to-trough ratio  | `minTroughToPeakRatio` | N/A | |
+| 'First peak'-to-'repolarization peak' ratio  | `firstPeakRatio` (conditional on unit not passing the `minWidthFirstPeak`, `minWidthMainTrough` criteria)| N/A | |
+| 'Main peak'-to-trough ratio | `minMainPeakToTroughRatio`| N/A | |
+
