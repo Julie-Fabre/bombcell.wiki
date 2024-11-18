@@ -5,16 +5,17 @@
 | --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
 | Number of waveform peaks                      | `nPeaks`            | Always               | N/A                  | `param.maxNPeaks`| 
 | Number of waveform troughs                    | `nTroughs`          | Always               | N/A                  | `param.maxNTroughs`|
-| Waveform peak-to-trough duration      | `waveformDuration` `_peakTrough` | Always        | N/A | Yes (see below) | N/A|
-| Waveform spatial decay slope                  | `spatialDecaySlope`   | Always               | Yes (see below) | `param.` `minSpatialDecaySlope` | 
-| Waveform baseline flatness                | `waveformBaselineFlatness`| Always               | Yes (see below)  | `param.` `maxWvBaselineFraction` |
+| Waveform peak-to-trough duration      | `waveformDuration_peakTrough` | Always        | Yes (see below) | `param.minWvDuration`,`param.maxWvDuration` | 
+| Waveform spatial decay slope                  | `spatialDecaySlope`   | Always               | Yes (see below) | `param.minSpatialDecaySlope` | 
+| Waveform baseline flatness                | `waveformBaselineFlatness`| Always               | Yes (see below)  | `param.maxWvBaselineFraction` |
+| 'Repolarization peak'-to-trough ratio                | `scndPeakToTroughRatio`| Always               | N/A  | `param.minTroughToPeakRatio` |
 
 - Non-somatic parameters:
 
 | Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter |
 | --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
-| Main waveform peak precedes trough            | `isSomatic`           | Always               | N/A                  | `param.somatic` | 
-| Main waveform peak is larger than trough      | `isSomatic`           | Always               | N/A                  | `param.somatic` | 
+| 'First peak'-to-'repolarization (second) peak' ratio           | `peak1ToPeak2Ratio`           | Yes (see below)              | N/A                  | `param.firstPeakRatio` | 
+| 'Main peak'-to-trough ratio      | `mainPeakToTroughRatio`           | Always               | N/A                  | `param.minWidthMainTrough` | 
 
 - Multi-unit parameters:
 
@@ -22,7 +23,7 @@
 | --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
 | Number of spikes                              | `nSpikes`     | Always               | N/A                  | `param.minNumSpikes` |
 | Percentage of spikes below detection threshold| `percentageSpikesMissing` `_gaussian`   | Always               | N/A          | `param.` `maxPercSpikesMissing`|
-| Fraction of refractory period violations      | `fractionRPVs` `_estimatedTauR` | Always               | Yes (see below) | `param.` `maxRPVviolations` | 
+| Fraction of refractory period violations      | `fractionRPVs_estimatedTauR` | Always               | Yes (see below) | `param.` `maxRPVviolations` | 
 | Drift estimate                                | `maxDriftEstimate`           | Always               | N/A                  | `param.maxDrift` |
 | Presence ratio                                | `presenceRatio`           | Always            | Yes (see below) | `param.` `minPresenceRatio` |
 | Mean raw waveform amplitude                   | `rawAmplitude`            | if `param.extractRaw`  |Yes (see below)|  `param.minAmplitude` |
