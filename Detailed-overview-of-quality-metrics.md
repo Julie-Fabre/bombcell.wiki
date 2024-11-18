@@ -12,7 +12,7 @@
 [**Quality metrics to classify non-somatic units**](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#quality-metrics-to-classify-noise-units):
 
 - ['Main peak'-to-trough ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-main-peak-to-trough-ratio)
-- ['Repolarization peak'-to-trough ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-repolarization-peak-to-trough-ratio)
+- ['First peak'-to-'repolarization peak' ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-first-peak-to-repolarization-peak-ratio)
 
 [**Quality metrics to weed out multi-units**](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#quality-metrics-to-weed-out-multi-units):
 
