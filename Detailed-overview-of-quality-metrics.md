@@ -10,8 +10,7 @@
 
 [**Quality metrics to classify non-somatic units**](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#quality-metrics-to-classify-noise-units):
 
-- [Main waveform peak time relative to trough](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#main-waveform-peak-time-relative-to-trough)
-- [Main waveform peak size relative to trough](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#main-waveform-peak-size-relative-to-trough)
+- 
 
 [**Quality metrics to weed out multi-units**](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#quality-metrics-to-weed-out-multi-units):
 
@@ -92,17 +91,22 @@ Empirically, we noticed that artefactual units often had a 'non-flat' baseline (
 
 Units with a maximum waveform baseline value (`qMetric.waveformBaselineFlatness`) exceeding a fraction of the waveforms maximum absolute value by `param.maxWvBaselineFraction` are classified as noise. 
 
+#### Waveform 'repolarization peak'-to-trough ratio
+
+Units with a 'repolarization peak'-to-trough ratio greater than `param.minTroughToPeakRatio` (yes, this parameter is stupidly named) is classified as noise. 
+
 ### Quality metrics to classify non-somatic units
 
 Somatic waveforms are defined as waveforms where the largest trough precedes the largest peak, and the trough is larger than the peak ([Deligkaris, Bullmann & Frey, 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5021702/)). If `param.somatic` is equal to 1, the waveforms that meet these criteria are classified into a separate non-somatic category.
 
-#### Main waveform peak time relative to trough
+#### Waveform 'main peak'-to-trough ratio
 
-![bombcell_axonal1](https://github.com/Julie-Fabre/bombcell/assets/29582008/c2508a7f-b2c2-4349-a285-99983aad2c49)
+Units with a 'main peak'-to-trough ratio greater than `param.minMainPeakToTroughRatio` are classified as non-somatic. 
 
-#### Main waveform peak size relative to trough
+#### Waveform 'first peak'-to-'repolarization peak' ratio
 
-![bombcell_axonal2](https://github.com/Julie-Fabre/bombcell/assets/29582008/8acea97e-99b5-4d18-95bb-0365654c2c83)
+Units with a 'first peak'-to-'repolarization peak' ratio greater than `param.firstPeakRatio`, as well as a first peak of width smaller than `param.minWidthFirstPeak` samples and main peak-to-trough ratio greater than `param.minWidthMainTrough`) are classified as non-somatic. 
+
 
 ### Quality metrics to weed out multi-units
 
