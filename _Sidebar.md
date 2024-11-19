@@ -1,6 +1,7 @@
 ### [Home](Home)
 
 ### Overview
+* [Quick start guide](Quick-start-guide)
 * [Why use quality metrics?](Why-use-quality-metrics%3F)
 * [Installation](Installation)
 * [Recommended pre-processing and data acquisition](Recommended-pre-processing)
