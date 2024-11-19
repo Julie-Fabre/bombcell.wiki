@@ -1,5 +1,19 @@
 Here's a log of important changes in bombcell:
 
+- :zap: 2024/11/1: support for post-hoc splitting/merging in phy - bombcell can now run on those new outputs
+
+- :dizzy: 2024/10/13: updated GUI to be in two parts, with dynamic histograms that show where the current unit falls in the distribution
+
+- :sparkles: 2024/09/26: option to fit spatial decay with an exponential function
+
+- :lipstick: 2024/08/19: better non-somatic metrics 
+
+- :art: 2024/08/19: another (better) option to compute refractory period violations: Llobet et al. set `param.hillOrLlobetMethod` to 0 / false to enable.
+
+- :ambulance: 2024/08/06: only compute spatial decay of geometry of probe allows (ie if it is a high density probe)
+
+- :sparkles: 2024/08/04: more robust waveform peak and trough detection 
+
 - :art: 2024/07/04: changed code structure to [namespace folders](https://uk.mathworks.com/help/matlab/matlab_oop/namespaces.html)
 
 - :safety_vest: 2024/06/05: more robust spatial decay computation: template values are optionally (if `param.normalizeSpDecay` is set to `1`) normalized relative to the peak value, making the spatial decay slope calculation more robust. - thanks @cbimbo for the suggestion. To update previously computed values, see the function [`bc_updateSpatialDecaySlope`](https://github.com/Julie-Fabre/bombcell/blob/main/qualityMetrics/bc_updateSpatialDecaySlope.m)
