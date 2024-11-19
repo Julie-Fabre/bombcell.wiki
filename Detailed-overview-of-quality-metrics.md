@@ -44,6 +44,7 @@ We detect waveform peaks using the template waveform for each unit on the peak c
 
 Units with a template waveform containing more than detected peaks (`qMetric.nPeaks`) than `param.maxNPeaks` are classified as noise. 
 
+Note: for units that are recorded in brain regions with atypical numbers of peaks and troughs (like the complex spikes of Purkinje cells) in the cerebellum
 
 #### Number of waveform troughs 
 
@@ -55,6 +56,8 @@ We detect waveform troughs using the template waveform for each unit on the peak
 </p>
 
 Units with a template waveform containing more detected troughs (`qMetric.nTroughs`) than `param.maxNTroughs` are classified as noise. 
+
+Note: for units that are recorded in brain regions with atypical numbers of peaks and troughs (like the complex spikes of Purkinje cells) in the cerebellum
 
 #### Waveform peak-to-trough duration
 
