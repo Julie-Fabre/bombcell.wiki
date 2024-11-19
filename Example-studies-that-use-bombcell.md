@@ -1,6 +1,6 @@
-Bombcell has been used in the following studies:
+Bombcell has been used in the following studies (see the full list on [google scholar](https://scholar.google.co.uk/scholar?oi=bibs&hl=en&cites=3758949875957170989):
 
-- [van Beest and Bimbard et al., bioRxiv, 2023](https://github.com/EnnyvanBeest/UnitMatch). Bombcell was used to define real, well-isolated cortical, superior colliculus, striatal, hippocampal and globus pallidus external units in order to match units across days. 
+- [van Beest and Bimbard et al., Nature Methods, 2024](https://github.com/EnnyvanBeest/UnitMatch). Bombcell was used to define real, well-isolated cortical, superior colliculus, striatal, hippocampal and globus pallidus external units in order to match units across days. 
 
 - [Bimbard et al., eLife, 2024](https://elifesciences.org/reviewed-preprints/98522v1/reviews). Bombcell was used to define real, well-isolated cortical, superior colliculus, striatal, hippocampal and globus pallidus external units in order to evaluate a novel implant's stability.
 
