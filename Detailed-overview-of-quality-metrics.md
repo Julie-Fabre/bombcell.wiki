@@ -18,7 +18,7 @@
 
 - [Number of spikes](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#number-of-spikes)
 - [Percentage of spikes below detection threshold](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#percentage-of-spikes-below-detection-threshold)
-- [Fraction of refractory period violations](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#fraction-of-refractory-period-violations)
+- [Refractory period violations](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#refractory-period-violations)
 - [Drift estimate](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#drift-estimate)
 - [Presence ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#presence-ratio)
 - [Mean raw waveform amplitude](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#mean-raw-waveform-amplitude)
@@ -136,11 +136,13 @@ Below: example of unit with many spikes below the detection threshold in the fir
 
 <img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/percSpikesMissingDrift.png" width=60% height=60%>
 
-#### Fraction of refractory period violations
+#### Refractory period violations
 
-We have two possible methods to compute refractory period violations:
+We have two possible methods to compute rate of refractory period violations:
 - If `param.hillOrLlobetMethod` is true, the Hill et al. method is used. In brief, the fraction of refractory period violations (false positives) is estimated using  r = 2*(tauR - tauC) * N^2 * (1-Fp) * Fp / T , solving for Fp, with tauR the refractory period, tauC the censored period, T the total experiment duration, r the number of refractory period violations, Fp the fraction of contamination. method from [Hill et al., J. Neuro, 2011](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3123734/). tauC is defined in `param.tauC` and tauR is defined in `param.tauR_valuesMin`, in seconds. 
 - If `param.hillOrLlobetMethod` is false, the Llobet et al. method is used. Hill et al's solution is partially incorrect because they used an expression from Meunier et al (2003) that assumed contaminating spikes came from a single neuron with a refractory period. The correct expression, derived in Llobet et al (bioRxiv 2022), accounts for contamination from true Poisson processes like electrical noise or multiple nearby neurons. In practice, below a rate of 30, both methods are highly correlated and agree. 
+You can see in the plot below how the two are correlated in one dataset (each dot is one unit) 
+![image](https://github.com/user-attachments/assets/fffefbea-04fb-4527-9dc3-2e0e1fbf8db4)
 
 Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the fraction of refractory period violations (and the percentage of spikes missing - see above) estimated separately on these time chunks. Then, only the time chunks with a fraction of refractory period violation and percentage of spikes missing (see above) below the threshold are kept, and the rest of the quality metrics are computed on these epochs. These time points are stored in `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop`. This can be of use in cases where there is a lot of drift during the recording. All subsequent metrics are computed only on these time chunks. 
 
