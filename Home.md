@@ -15,6 +15,7 @@ Follow us on [twitter: basal_gang](https://twitter.com/basal_gang) for updates o
 # Table of contents
 
 ### Overview
+- [Quick start guide](https://github.com/Julie-Fabre/bombcell/wiki/Quick-start-guide)
 - [Why use quality metrics?](https://github.com/Julie-Fabre/bombcell/wiki/Why-use-quality-metrics%3F)
 - [Installation](https://github.com/Julie-Fabre/bombcell/wiki/Installation)
 - [Recommended pre-processing and data acquisition](https://github.com/Julie-Fabre/bombcell/wiki/Recommended-pre-processing)
