@@ -25,8 +25,6 @@
 - [Signal-to-noise ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#signal-to-noise-ratio)
 - [Distance metrics: isolation distance, L-ratio and silhouette score](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#distance-metrics-isolation-distance-l-ratio-and-silhouette-score)
 
-[**Detailed overview of bombcell's summary global output plots**](Detailed-overview-of-bombcell's-global-output-plots)
-
 ## Detailed overview of the quality metrics
 
 ### Quality metrics to weed out noise units
@@ -203,23 +201,3 @@ If a unit has distance metrics below `param.minIsoD` for the isolation distance,
 Below: examples of a unit with high isolation distance (left) and one with low isolation distance (right).
 
 <img style="float: right;" src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/isolationDistance.png" width=60% height=60%>
-
-
-
-## Detailed overview of bombcell's global output plots
-
-If `param.plotGlobal` is set to true, after computing quality metrics, bombcell will output 3 summary plots for each dataset :
-
-- for each a quality metric, a histogram of the distribution of values for all units. The red lines indicate classification thresholds.
-
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/generalPlotHist.png" width=100% height=100%>
-
-- template waveforms for each unit classified as good, multi-unit and noise, overlaid on top of each other. This is a quick way of checking there is no odd, noisy unit that has mistakenly been classified as either good or multi-unit.
-
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/waveformsSingleNoise.png" width=70% height=70%>
-
-<!---
-- a [Euler diagram](https://en.wikipedia.org/wiki/Euler_diagram) of the number of units classified as noise/multi-unit with each quality metric. Numbers in the circles indicate the number of units classifying as noise/multi-unit by that quality metric/intersection of quality metrics.
-
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/unitRemovedEulerVenn.png" width=60% height=60%>
----> 
