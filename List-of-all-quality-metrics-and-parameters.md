@@ -15,7 +15,7 @@
 | Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter |
 | --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
 | 'First peak'-to-'repolarization (second) peak' ratio           | `peak1ToPeak2Ratio`           | Yes (see below)              | N/A                  | `param.firstPeakRatio` | 
-| 'Main peak'-to-trough ratio      | `mainPeakToTroughRatio`           | Always               | N/A                  | `param.minWidthMainTrough` | 
+| 'Main peak'-to-trough ratio      | `mainTroughToPeakRatio`           | Always               | N/A                  | `param.minWidthMainTrough` | 
 
 - Multi-unit parameters:
 
