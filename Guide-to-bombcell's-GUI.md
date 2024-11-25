@@ -1,7 +1,3 @@
-<img src="https://github.com/user-attachments/assets/c0a2ea76-68a7-45ff-9eea-eb7e4e0e2b6d" align="left" width=60% vspace="10" hspace="-10" >
-</br>
-
-
 ## Bombcell GUI overview
 
 Plot a GUI to flip through the quality metrics for each cell with the function `bc.viz.unitQualityGUI_synced` Eg:
@@ -9,6 +5,7 @@ Plot a GUI to flip through the quality metrics for each cell with the function `
 ```MATLAB
     bc.viz.unitQualityGUI_synced(memMapData, ephysData, qMetrics, param, probeLocation, unitType, plotRaw)
 ```
+<img src="https://github.com/user-attachments/assets/c0a2ea76-68a7-45ff-9eea-eb7e4e0e2b6d" align="left" width=60% vspace="10">
 
 This commands brings up to synced windows:
 - One window will display histograms of all unit distributions, with a small vertical black line showing where the current unit lies in the distribution. The colored lines at the bottom indicate how the units are classified based on the metric: red for noise, blue for non-somatic, green for good and orange for MUA. This can be useful to see which parameters you might want to tweak. 
