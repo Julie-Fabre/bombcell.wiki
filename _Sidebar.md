@@ -10,6 +10,7 @@
 * [Overview of quality metrics and options](Overview-of-quality-metrics-and-options)
 * [Detailed overview of quality metrics](Detailed-overview-of-quality-metrics)
 * [List of all quality metrics and parameters](List-of-all-quality-metrics-and-parameters)
+* [Summary output plots](Summary-output-plots)
 * [Guide to bombcell's GUI](Guide-to-bombcell's-GUI)
 * [Using bombcell with phy](Compatibility-with-phy)
 
