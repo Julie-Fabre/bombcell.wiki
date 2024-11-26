@@ -11,7 +11,7 @@ This commands brings up to synced windows:
 - One window will display histograms of all unit distributions, with a small vertical black line showing where the current unit lies in the distribution. The colored lines at the bottom indicate how the units are classified based on the metric: red for noise, blue for non-somatic, green for good and orange for MUA. This can be useful to see which parameters you might want to tweak. 
 
 - The other unit displays all waveform and spike properties and quality metrics for the current unit. 
-Toggle units by using the <kbd>→</kbd> and <kbd>←</kbd> keys. Pressing <kbd>g</kbd>, <kbd>m</kbd>, <kbd>n</kbd> brings you to the next good, multi-unit or noise unit, respectively.
+Toggle units by using the <kbd>→</kbd> and <kbd>←</kbd> keys. Pressing <kbd>g</kbd>, <kbd>m</kbd>, <kbd>n</kbd>, <kbd>a</kbd> brings you to the next good, multi-unit, noise or non-somatic unit, respectively.
 Press <kbd>u</kbd> to select a particular unit. Navigate in time through the raw data to see this units' individual spikes with the <kbd>↑</kbd> and <kbd>↓</kbd> keys.
 
 </br>
