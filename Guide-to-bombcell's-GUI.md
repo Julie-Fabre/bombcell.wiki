@@ -48,17 +48,6 @@ Press <kbd>u</kbd> to select a particular unit. Navigate in time through the raw
 
     <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/GUI_acg.png" width=30% height=30%>
 
-
-- ISI view
-
-    This view plots the inter-spike-intervals (ISI) for the current unit. The vertical red line plot the refractory period location.
-
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/GUI_isi.png" width=30% height=30%>
-
-- Isolation distance view
-
-    <img src="https://github.com/Julie-Fabre/bombcell/blob/main/docs/images/GUI_isoD.png" width=30% height=30%>
-
 - Raw waveform view
 
     Plots the raw data in black, with detected spikes for this unit in blue.
