@@ -96,7 +96,7 @@ Units with a maximum waveform baseline value (`qMetric.waveformBaselineFlatness`
 
 #### Waveform 'repolarization peak'-to-trough ratio
 
-Units with a 'repolarization peak'-to-trough ratio greater than `param.minTroughToPeakRatio` (yes, this parameter is stupidly named) is classified as noise. 
+Units with a 'repolarization peak'-to-trough ratio greater than `param.maxScndPeakToTroughRatio`  is classified as noise. 
 
 ### Quality metrics to classify non-somatic units
 
@@ -108,7 +108,7 @@ Units with a 'main peak'-to-trough ratio greater than `param.minTroughToPeakRati
 
 #### Waveform 'first peak'-to-'repolarization peak' ratio
 
-Units with a 'first peak'-to-'repolarization peak' ratio greater than `param.firstPeakRatio`, as well as a first peak of width smaller than `param.minWidthFirstPeak` samples and main peak-to-trough ratio greater than `param.minMainPeakToTroughRatio`) are classified as non-somatic. 
+Units with a 'first peak'-to-'repolarization peak' ratio greater than `param.maxPeak1ToPeak2Ratio_nonSomatic`, as well as a first peak of width smaller than `param.minWidthFirstPeak_nonSomatic` samples, a ttough of width smaller than `param.minWidthTroughnonSomatic` samples and main peak-to-trough ratio greater than `param.minTroughToPeak2Ratio_nonSomatic`) are classified as non-somatic. 
 
 
 ### Quality metrics to weed out multi-units
