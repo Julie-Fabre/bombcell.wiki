@@ -8,14 +8,14 @@
 | Waveform peak-to-trough duration      | `waveformDuration_peakTrough` | Always        | Yes (see below) | `param.minWvDuration`,`param.maxWvDuration` | 
 | Waveform spatial decay slope                  | `spatialDecaySlope`   | Always               | Yes (see below) | `param.minSpatialDecaySlope` | 
 | Waveform baseline flatness                | `waveformBaselineFlatness`| Always               | Yes (see below)  | `param.maxWvBaselineFraction` |
-| 'Repolarization peak'-to-trough ratio                | `scndPeakToTroughRatio`| Always               | N/A  | `param.minTroughToPeakRatio` |
+| 'Repolarization peak'-to-trough ratio                | `scndPeakToTroughRatio`| Always               | N/A  | `param.maxScndPeakToTroughRatio_noise` |
 
 - Non-somatic parameters:
 
 | Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter |
 | --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
-| 'First peak'-to-'repolarization (second) peak' ratio           | `peak1ToPeak2Ratio`           | Yes (see below)              | N/A                  | `param.firstPeakRatio` | 
-| 'Main peak'-to-trough ratio      | `mainTroughToPeakRatio`           | Always               | N/A                  | `param.minWidthMainTrough` | 
+| 'First peak'-to-'repolarization (second) peak' ratio           | `peak1ToPeak2Ratio`           | Yes (see below)              | N/A                  | `param.maxPeak1ToPeak2Ratio_nonSomatic` | 
+| 'Main peak'-to-trough ratio      | `mainTroughToPeak2Ratio`           | Always               | N/A                  | `param.maxMainPeakToTroughRatio_nonSomatic` | 
 
 - Multi-unit parameters:
 
@@ -104,7 +104,7 @@
 | Minimum isolation distance | `isoDmin` | N/A | |
 | Maximum L-Ratio | `lratioMax` | N/A | |
 | Minimum silhouette score | `ssMin` | N/A | |
-| 'Repolarization peak'-to-trough ratio  | `minTroughToPeakRatio` | N/A | |
-| 'First peak'-to-'repolarization peak' ratio  | `firstPeakRatio` (conditional on unit not passing the `minWidthFirstPeak`, `minWidthMainTrough` criteria)| N/A | |
-| 'Main peak'-to-trough ratio | `minMainPeakToTroughRatio`| N/A | |
+| 'Repolarization peak'-to-trough ratio  | `maxScndPeakToTroughRatio_noise` | N/A | |
+| 'First peak'-to-'repolarization peak' ratio  | `maxPeak1ToPeak2Ratio_nonSomatic` (conditional on unit not passing the `minWidthFirstPeak_nonSomatic`, `minWidthMainTrough_nonSomatic` and `minTroughToPeak2Ratio_nonSomatic` criteria)| N/A | |
+| 'Main peak'-to-trough ratio | `maxMainPeakToTroughRatio_nonSomatic`| N/A | |
 
