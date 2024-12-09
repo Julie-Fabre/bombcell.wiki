@@ -172,7 +172,7 @@ Bombcell can uses anotherhelpful tool to assess drift, and can also define time 
 
 #### Presence ratio
 
-The presence ratio is defined as number of time chunks of size `param.presenceRatioBinSize` which contain at least one spike over the total number of time chunks in the recording. 
+The presence ratio is the fraction of time chunks that contain recordings from this unit, with a chunk considered "present" if it has at least 5% of the maximum spike count seen in any chunk.
 
 Units with a presence ratio `qMetric.presenceRatio` smaller than `param.minPresenceRatio` are classified as multi-unit activity. 
 
