@@ -3,7 +3,7 @@
 ### Quality metrics and associated parameters 
 - Noise quality metrics 
 
-| Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter | Reference |
+| Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter |
 | --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
 | Number of waveform peaks                      | `nPeaks`            | Always               | N/A                  | `param.maxNPeaks`| 
 | Number of waveform troughs                    | `nTroughs`          | Always               | N/A                  | `param.maxNTroughs`|
