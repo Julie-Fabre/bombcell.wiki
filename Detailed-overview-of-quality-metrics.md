@@ -106,6 +106,7 @@ Somatic waveforms are defined as waveforms where the largest trough precedes the
 
 Units with a 'main peak'-to-trough ratio greater than `param.minTroughToPeakRatio` are classified as non-somatic. 
  To explain what we mean by the different peaks and troughs, here are two example waveforms with labels: 
+
 ![image](https://github.com/user-attachments/assets/927cc948-dc4e-479a-8f09-35caf091b9a5)
 
 #### Waveform 'first peak'-to-'repolarization peak' ratio
