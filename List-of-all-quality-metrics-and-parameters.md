@@ -1,5 +1,7 @@
-### List of all the quality metrics, and associated parameters
--Noise parameters: 
+## List of all the quality metrics, and associated parameters
+
+### Quality metrics and associated parameters 
+- Noise quality metrics 
 
 | Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter | 
 | --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
@@ -10,14 +12,14 @@
 | Waveform baseline flatness                | `waveformBaselineFlatness`| Always               | Yes (see below)  | `param.maxWvBaselineFraction` |
 | 'Repolarization peak'-to-trough ratio                | `scndPeakToTroughRatio`| Always               | N/A  | `param.maxScndPeakToTroughRatio_noise` |
 
-- Non-somatic parameters:
+- Non-somatic quality metrics:
 
 | Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter |
 | --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
 | 'First peak'-to-'repolarization (second) peak' ratio           | `peak1ToPeak2Ratio`           | Yes (see below)              | N/A                  | `param.maxPeak1ToPeak2Ratio_nonSomatic` | 
 | 'Main peak'-to-trough ratio      | `mainTroughToPeak2Ratio`           | Always               | N/A                  | `param.maxMainPeakToTroughRatio_nonSomatic` | 
 
-- Multi-unit parameters:
+- Multi-unit quality metrics:
 
 | Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter |
 | --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
@@ -32,7 +34,7 @@
 | L-ratio                                       | `Lratio`           | if `param.` `computeDistanceMetrics`| Yes (see below) | `param.lratioMax` |
 | Silhouette score                              | `silhouetteScore`           | if `param.` `computeDistanceMetrics` | Yes (see below) | `param.ssMin` |  
 
-### List of all the parameters associated with quality metrics
+### Computation parameters
 
 - General parameters: 
 
@@ -82,7 +84,7 @@
 | Whether to normalize the spatial decay before computing the metric | `normalizeSpDecay` | `qMetric.spDecay` | |
 | Use the Hill or Llobet et al. method to compute refractory period violations | `hillOrLlobetMethod` | `qMetric.fractionRPVs_estimatedTauR` | |
 
-- Classification parameters: 
+### Classification parameters (thresholds)
 
 | Brief description                             | Parameter             | Associated quality metrics | Options |
 | --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
