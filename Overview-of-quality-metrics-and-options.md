@@ -29,7 +29,7 @@ Take a look at [bombcell_pipeline](https://github.com/Julie-Fabre/bombcell/blob/
 3. Look at global output plots and flip through cells with the GUI:
 
 ```MATLAB
-    unitQualityGuiHandle = bc.viz.unitQualityGUI(memMapData, ephysData, qMetric, forGUI, rawWaveforms,
+    unitQualityGuiHandle = bc.viz.unitQualityGUI_synced(memMapData, ephysData, qMetric, forGUI, rawWaveforms,
       param, probeLocation, unitType, loadRawTraces)
 ```
 4. Refine classification : choose quality metric thresholds (see the section Setting appropriate quality metric parameters and thresholds below).
