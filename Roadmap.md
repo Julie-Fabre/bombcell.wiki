@@ -6,6 +6,8 @@ Currently in progress:
 - Align mean raw waveforms to each other 
 - Implement mad_ratio from: https://www.biorxiv.org/content/10.1101/2024.12.04.626805v1  
 - Python version finish: clean up scripts 
+- Automatically save global output plots for later viewing 
+- Simple, minimal input function to to check recordings (get outputs, global plots, ...). Only input should be folder path. 
 
 Future: 
 - Better integration with UnitMatch
