@@ -7,6 +7,7 @@ Currently in progress:
 - [ ] Python version finish: clean up scripts 
 
 Future: 
+- [ ] Better time chunk control: for perc. mssing and RPV. Also extend to presence ratio. Save time series for drift too
 - [ ] Implement IBL's sliding RPV window
 - [ ] Documentation: 
    - [ ] add more interactive (widgets) tutorial
