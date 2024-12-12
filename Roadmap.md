@@ -3,13 +3,14 @@ Here's a roadmap of things we are currently (or will soon) be working on. Feel f
 Currently in progress: 
 - Making bombcell run on MATLAB online 
 - Curate a set of threshold settings that people are using in different brain regions
-- Align mean raw waveforms to each other 
 - Implement mad_ratio from: https://www.biorxiv.org/content/10.1101/2024.12.04.626805v1  
 - Python version finish: clean up scripts 
-- Automatically save global output plots for later viewing 
-- Simple, minimal input function to to check recordings (get outputs, global plots, ...). Only input should be folder path. 
 
 Future: 
+- Align mean raw waveforms to each other 
+- Automatically save global output plots for later viewing 
+- Simple, minimal input function to to check recordings (get outputs, global plots, ...). Only input should be folder path. 
+- Waveform-based metrics: compute on several channels around the peak channel, then choose optimal values. 
 - Better integration with UnitMatch
 - Splitting options (using HBDBSCAN?)
 - GUI refactoring using datoviz 
