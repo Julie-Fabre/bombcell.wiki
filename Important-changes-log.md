@@ -2,7 +2,7 @@ Here's a log of important changes in bombcell:
 
 - :art: 2024/12/08: better, clearer variable names. Call the function `[qMetric, param] = bc.qm.prettify_names(qMetric, param);` to convert your param and qMetric fields. Bombcell automatically calls this function and handles the changes. 
 
-- :zap: 2024/11/01: support for post-hoc splitting/merging in phy - bombcell can now run on those new outputs. **INTRODUCED A BREAKING CHANGE - you now have to call the function `bc.load.loadEphysData` with **TWO** inputs: `ephysKilosortPath` and `savePath`
+- :zap: 2024/11/01: support for post-hoc splitting/merging in phy - bombcell can now run on those new outputs. **INTRODUCED A BREAKING CHANGE** - you now have to call the function `bc.load.loadEphysData` with **TWO** inputs: `ephysKilosortPath` and `savePath`
 
 - :dizzy: 2024/10/13: updated GUI to be in two parts, with dynamic histograms that show where the current unit falls in the distribution
 
@@ -16,7 +16,7 @@ Here's a log of important changes in bombcell:
 
 - :sparkles: 2024/08/04: more robust waveform peak and trough detection 
 
-- :art: 2024/07/04: changed code structure to [namespace folders](https://uk.mathworks.com/help/matlab/matlab_oop/namespaces.html). **INTRODUCED BREAKING CHANGES - you now have to call functions differently - see the `gettingStarted.mlx` script. 
+- :art: 2024/07/04: changed code structure to [namespace folders](https://uk.mathworks.com/help/matlab/matlab_oop/namespaces.html). **INTRODUCED BREAKING CHANGES** - you now have to call functions differently - see the `gettingStarted.mlx` script. 
 
 - :safety_vest: 2024/06/05: more robust spatial decay computation: template values are optionally (if `param.normalizeSpDecay` is set to `1`) normalized relative to the peak value, making the spatial decay slope calculation more robust. - thanks @cbimbo for the suggestion. To update previously computed values, see the function [`bc_updateSpatialDecaySlope`](https://github.com/Julie-Fabre/bombcell/blob/main/qualityMetrics/bc_updateSpatialDecaySlope.m)
 
