@@ -7,14 +7,18 @@ Currently in progress:
 - [ ] Python version finish: clean up scripts 
 
 Future: 
+- [ ] Implement IBL's sliding RPV window
 - [ ] Documentation: 
    - [ ] add more interactive (widgets) tutorial
    - [ ] add guide on using different probes / recording software
    - [ ] add presentation resources 
+   - [ ] add guide on how to use your own extracted waveform
+   - [ ] add cerebellum guide
 - [ ] Align mean raw waveforms to each other 
 - [ ] Automatically save global output plots for later viewing 
 - [ ] Simple, minimal input function to to check recordings (get outputs, global plots, ...). Only input should be folder path. 
 - [ ] Waveform-based metrics: compute on several channels around the peak channel, then choose optimal values. 
 - [ ] Better integration with UnitMatch
 - [ ] Splitting options (using HBDBSCAN?)
-- [ ] GUI refactoring using datoviz 
+- [ ] GUI refactoring using datoviz. Will resolve rounding errors with phy, integrate duplicate spikes directly. 
+- [ ] Benchmarking
