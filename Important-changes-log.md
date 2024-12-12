@@ -1,6 +1,8 @@
 Here's a log of important changes in bombcell:
 
-- :zap: 2024/11/1: support for post-hoc splitting/merging in phy - bombcell can now run on those new outputs
+- :art: 2024/12/08: better, clearer variable names. Call the function `[qMetric, param] = bc.qm.prettify_names(qMetric, param);` to convert your param and qMetric fields. Bombcell automatically calls this function and handles the changes. 
+
+- :zap: 2024/11/01: support for post-hoc splitting/merging in phy - bombcell can now run on those new outputs
 
 - :dizzy: 2024/10/13: updated GUI to be in two parts, with dynamic histograms that show where the current unit falls in the distribution
 
