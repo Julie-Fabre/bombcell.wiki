@@ -7,7 +7,7 @@ The plot should look similar to the example one below (but yours will be slightl
 
 ### Upset plots 
 
-These plots show the intersections and relationships between multiple sets of data, displaying both the size and composition of these intersections in a compact and easily interpretable format. MOre information on UpSet plots can be found [here](https://upset.app/). Bombcell generates 3: one for units classified as noise, one for units classified as non-somatic and one for units classified as MUA. Looking at them will give you an idea of how well bombcell is performing.
+These plots show the intersections and relationships between multiple sets of data, displaying both the size and composition of these intersections in a compact and easily interpretable format. More information on UpSet plots can be found [here](https://upset.app/). Bombcell generates 3: one for units classified as noise, one for units classified as non-somatic and one for units classified as MUA. Looking at them will give you an idea of how well bombcell is performing. (Note: these look slightly different in Python - no colors - but the plots are otherwise the same).
 
 |  | | |
 |-----|-------|-----|
@@ -16,6 +16,6 @@ These plots show the intersections and relationships between multiple sets of da
 
 ### Histograms of the distributions for each quality metric
 
-The lines at the bottom indicate how the units are classified based on the metric: red for noise, blue for non-somatic, green for good and orange for MUA. 
+The lines at the bottom indicate how the units are classified based on the metric: red for noise, blue for non-somatic, green for good and orange for MUA. (Note: these look slightly different in Python but the plots are otherwise the same).
 
 ![image](https://github.com/user-attachments/assets/2be5bcb9-f2ef-4fcc-9960-3799ed6e9edc)
