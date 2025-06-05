@@ -1,5 +1,11 @@
 Here's a log of important changes in bombcell:
 
+- :tada: 2025/06/05: Beta-release of the python version of bombcell!
+
+- :beers: 2025/05/22: Pre-release of the python version of bombcell 
+
+- :wrench: 2025/04/22: bug fix in the GUI where some channels for units on the edge of the probe were not properly displayed and returned an error (see https://github.com/Julie-Fabre/bombcell/issues/206) 
+
 - :art: 2024/12/08: better, clearer variable names. Call the function `[qMetric, param] = bc.qm.prettify_names(qMetric, param);` to convert your param and qMetric fields. Bombcell automatically calls this function and handles the changes. 
 
 - :zap: 2024/11/01: support for post-hoc splitting/merging in phy - bombcell can now run on those new outputs. **INTRODUCED A BREAKING CHANGE** - you now have to call the function `bc.load.loadEphysData` with **TWO** inputs: `ephysKilosortPath` and `savePath`
