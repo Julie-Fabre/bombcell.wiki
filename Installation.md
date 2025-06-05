@@ -1,4 +1,28 @@
-### Installing bombcell 
+### Python 
+#### To install the latest stable version:
+```bash
+conda create -n bombcell python=3.11
+conda activate bombcell
+pip install uv
+uv pip install bombcell # you could do `pip install .`, but uv is much quicker!
+```
+And if you want to reinstall:
+```bash
+pip uninstall bombcell
+uv pip install bombcell
+```
+#### To install the dev version (with the latest updates): 
+```bash
+conda create -n bombcell python=3.11
+conda activate bombcell
+git clone https://github.com/Julie-Fabre/bombcell.git
+cd bombcell/pyBombCell
+pip install uv
+uv pip install -e .
+```
+
+
+### MATLAB
 
 To begin using Bombcell:
 - [clone](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) the [repository](https://github.com/Julie-Fabre/bombcell/bombcell) and the [dependencies](#Dependencies).
@@ -26,7 +50,7 @@ In addition we would like to acknowledge:
 Bombcell requires MATLAB >= 2019a. In previous version, the built-in function `parquetwrite` that bombcell uses does not exist. 
 
 #### Operating system 
-Bombcell has been successfully used on Ubuntu (20.04 LTS "Focal Fossa"), Debian (11 "Bullseye" and 12 "Bookworm") and Windows 9, 10 and 11.
+Bombcell has been successfully used on Ubuntu (20.04 and 22.04 LTS), Debian (11 "Bullseye" and 12 "Bookworm") and Windows 9, 10 and 11.
 
 #### Recording probes 
 
@@ -36,4 +60,4 @@ Bombcell has been tested with Neuropixels (3A, 1.0, 2.0). It might need a few ch
 Bombcell has been tested with SpikeGLX and OpenEphys. It might need a few changes to properly work for other software. In that case, please create a github issue or email us and we will implement them for you! 
 
 #### Spike-sorter
-Bombcell has been tested with Kilsort. It will need changes to properly work for other spike-sorters. In that case, please create a github issue or email us and we will implement them for you! 
+Bombcell has been tested with Kilosort. It will need changes to properly work for other spike-sorters. In that case, please create a github issue or email us and we will implement them for you! 
