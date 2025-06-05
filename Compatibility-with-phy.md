@@ -6,4 +6,4 @@ To enable this, simply set `param.saveAsTSV` to 1. Bombcell will then save a tsv
 
 All the columns in the Cluster view can get crowded. We recommend removing some of phy and bombcell's default ones if you don't use them. To do this, you can take a look at the phyPlugins [here]() - in particular the plugin `removeColumnsPlugin`. 
 
-** Note that currently phy rounds values below 0.01. For some quality metrics, you may want to artificially multiply the values so you can properly see the full value in phy **
+**Note that currently phy rounds values below 0.01. For some quality metrics, you may want to artificially multiply the values so you can properly see the full value in phy**
