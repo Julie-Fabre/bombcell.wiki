@@ -1,4 +1,9 @@
-## Bombcell GUI overview
+
+## Python GUI overview
+
+Description in progress. In the meantime, refer to the MATLAB guide below (the GUI is very similar)
+
+## MATLAB GUI overview
 
 Plot a GUI to flip through the quality metrics for each cell with the function `bc.viz.unitQualityGUI_synced` Eg:
 
