@@ -16,7 +16,7 @@ uv pip install bombcell
 conda create -n bombcell python=3.11
 conda activate bombcell
 git clone https://github.com/Julie-Fabre/bombcell.git
-cd bombcell/pyBombCell
+cd bombcell/py_bombCell
 pip install uv
 uv pip install -e .
 ```
