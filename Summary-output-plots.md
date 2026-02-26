@@ -134,13 +134,13 @@ fig_waveforms.savefig("custom_waveforms.png", dpi=300)
 ## Troubleshooting
 
 **Upset plots not appearing:**
-- Ensure `upsetplot-bombcell` is installed: `pip install upsetplot-bombcell`
 - If no units are classified as a given type, the plot will be skipped
+- Python: ensure `upsetplot-bombcell` is installed (`pip install upsetplot-bombcell`)
 
-**Plots not saving:**
+**Plots not saving (Python):**
 - Set `param["savePlots"] = True`
 - Check that `param["plotsSaveDir"]` is a valid writable path
 
-**Histograms look wrong:**
+**Histograms look sparse:**
 - Metrics with all NaN values are skipped
-- Very few units may result in sparse histograms
+- Very few units may result in sparse histograms - this is expected for small datasets
