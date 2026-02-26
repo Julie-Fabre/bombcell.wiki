@@ -80,16 +80,6 @@ Use the "Next unclassified" button to quickly find units that haven't been manua
 
 After manually classifying some units, you can analyze how well BombCell's automatic classification matches your labels and get suggestions for improving the thresholds.
 
-#### How it works
-
-1. **Load your manual labels** from `manual_unit_classifications.csv`
-2. **Load BombCell's classifications** from `cluster_bc_unitType.tsv`
-3. **Merge and compare** - For each unit you manually classified, compare your label to BombCell's
-4. **Calculate concordance** - What percentage of units do you agree on?
-5. **Build confusion matrix** - Which types of disagreements are most common?
-6. **Analyze quality metrics** - For units where you disagree, examine what metric values they have
-7. **Suggest threshold changes** - Find thresholds that would make BombCell match your labels better
-
 #### Running the analysis
 
 ```python
@@ -138,29 +128,14 @@ All                  27   15      8   50
 
 #### How parameter suggestions work
 
-The suggestion algorithm analyzes disagreements between your manual labels and BombCell's classifications:
+For each quality metric, the algorithm uses a simple min/max approach:
 
-1. **Identify disagreements** - Find units where your label differs from BombCell's
-2. **For each quality metric**, compare values between:
-   - Units you labeled as "Good"
-   - Units you labeled as "Noise" or "MUA"
-3. **Find optimal thresholds** that would:
-   - Keep all your "Good" units classified as good
-   - Exclude your "Noise"/"MUA" units
-4. **Compare to current thresholds** - Only suggest changes that would improve classification
-5. **Report improvement** - Show how many more units would be correctly classified
+1. Get the metric values for all units you labeled "Good" vs "Noise"
+2. For **minimum thresholds** (e.g., `minNumSpikes`): suggest the minimum value among your good units
+3. For **maximum thresholds** (e.g., `maxRPVviolations`): suggest the minimum value among your noise units (to exclude them)
+4. Only suggest a change if it would improve classification
 
-**Example:** If you labeled 27 units as "Good" but BombCell only classified 25 of them as good (because 2 had RPV > 0.1), the algorithm might suggest lowering `maxRPVviolations` from 0.1 to 0.05, which would capture all 27 of your good units.
-
-**Metrics analyzed:**
-- `nSpikes` → `minNumSpikes`
-- `presenceRatio` → `minPresenceRatio`
-- `fractionRPVs_estimatedTauR` → `maxRPVviolations`
-- `percentageSpikesMissing_gaussian` → `maxPercSpikesMissing`
-- `nPeaks` → `maxNPeaks`
-- `nTroughs` → `maxNTroughs`
-- `waveformDuration_peakTrough` → `maxWvDuration`
-- `spatialDecaySlope` → `minSpatialDecaySlope`
+No regression or machine learning - just finding the decision boundary that best separates your labeled groups.
 
 #### Detailed analysis
 
