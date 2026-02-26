@@ -9,10 +9,13 @@
 - [Waveform baseline 'flatness'](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-baseline-flatness)
 - ['Repolarization peak'-to-trough ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-repolarization-peak-to-trough-ratio)
 
-[**Quality metrics to classify non-somatic units**](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#quality-metrics-to-classify-noise-units):
+[**Quality metrics to classify non-somatic units**](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#quality-metrics-to-classify-non-somatic-units):
 
-- ['Main peak'-to-trough ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-main-peak-to-trough-ratio)
-- ['First peak'-to-'repolarization peak' ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#waveform-first-peak-to-repolarization-peak-ratio)
+- [Trough-to-'repolarization peak' ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#trough-to-repolarization-peak-ratio)
+- [First peak width](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#first-peak-width)
+- [Main trough width](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#main-trough-width)
+- ['First peak'-to-'repolarization peak' ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#first-peak-to-repolarization-peak-ratio)
+- ['Main peak'-to-trough ratio](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#main-peak-to-trough-ratio)
 
 [**Quality metrics to weed out multi-units**](https://github.com/Julie-Fabre/bombcell/wiki/Detailed-overview-of-quality-metrics#quality-metrics-to-weed-out-multi-units):
 
@@ -27,9 +30,11 @@
 
 ## Detailed overview of the quality metrics
 
+> **Variable naming:** Throughout this page, quality metrics are shown as `quality_metrics["metricName"]` (Python) / `qMetric.metricName` (MATLAB). Parameters are shown as `param["paramName"]` (Python) / `param.paramName` (MATLAB).
+
 ### Quality metrics to weed out noise units
 
-Spikes that come from real neurons (as opposed to being artifacts) have stereotypical waveform shapes that typically include a set number of peaks (1-2) and troughs (1), waveforms with set durations, and a waveform with spatial decay across channels. We use the following waveform-based metrics to weed-out artefactual units. 
+Spikes from real neurons have stereotypical waveform shapes: typically 1-2 peaks, 1 trough, characteristic durations, and spatial decay across channels. We use the following waveform-based metrics to identify artefactual units.
 
 #### Number of waveform peaks
 
@@ -37,23 +42,23 @@ Spikes that come from real neurons (as opposed to being artifacts) have stereoty
 <p align="center">
  <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/72a46006-f8ae-4cf1-8a63-6caafa69c333" width="50%" title="nPeaks" alt="nPeaks" align="right">
 </p>
-We detect waveform peaks using the template waveform for each unit on the peak channel for that unit (channel with maximum absolute value). Any peak with a minimum prominence of `param.minThreshDetectPeaksTroughs` multiplied by the waveform maximum absolute value are detected, using MATLAB's `findpeaks` function. If this function returns no peak, the maximum value is taken as peak. 
+We detect waveform peaks using the template waveform on the peak channel (channel with maximum absolute amplitude). Peaks with prominence exceeding `param.minThreshDetectPeaksTroughs` × maximum absolute value are detected using `scipy.signal.find_peaks` (Python) or MATLAB's `findpeaks`. If no peak is found, the maximum value is used.
 </p>
 
-Units with a template waveform containing more than detected peaks (`qMetric.nPeaks`) than `param.maxNPeaks` are classified as noise. 
+Units with more peaks (`quality_metrics["nPeaks"]` / `qMetric.nPeaks`) than `param.maxNPeaks` are classified as noise. 
 
 Note: for units that are recorded in brain regions with atypical numbers of peaks and troughs (like the complex spikes of Purkinje cells in the cerebellum), adjust the default parameters. 
 
-#### Number of waveform troughs 
+#### Number of waveform troughs
 
 <p>
 <p align="center">
  <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/f9ce7c65-d657-41ba-94fc-6c1b1746c216" width="50%" title="nTroughs" alt="nTroughs"  align="right">
 </p>
-We detect waveform troughs using the template waveform for each unit on the peak channel for that unit (channel with maximum absolute value). Any trough with a minimum prominence of `param.minThreshDetectPeaksTroughs` multiplied by the waveform maximum absolute value are detected, using MATLAB's `findpeaks` function. If this function returns no trough, the minimum value is taken as peak. 
+We detect waveform troughs using the template waveform on the peak channel. Troughs with prominence exceeding `param.minThreshDetectPeaksTroughs` × maximum absolute value are detected (by finding peaks on the inverted waveform). If no trough is found, the minimum value is used.
 </p>
 
-Units with a template waveform containing more detected troughs (`qMetric.nTroughs`) than `param.maxNTroughs` are classified as noise. 
+Units with more troughs (`quality_metrics["nTroughs"]` / `qMetric.nTroughs`) than `param.maxNTroughs` are classified as noise. 
 
 Note: for units that are recorded in brain regions with atypical numbers of peaks and troughs (like the complex spikes of Purkinje cells in the cerebellum), adjust the default parameters. 
 
@@ -61,24 +66,28 @@ Note: for units that are recorded in brain regions with atypical numbers of peak
 
 <p>
 <p align="center">
- <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/417d4063-8f8c-41a5-aa64-7ccf754a4e43" width="50%" title="nTroughs" alt="nTroughs"  align="right">
+ <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/417d4063-8f8c-41a5-aa64-7ccf754a4e43" width="50%" title="waveformDuration" alt="waveformDuration"  align="right">
 </p>
-To calculate a waveform's peak-to-trough duration (in us), we take the time samples (divided by `param.ephys_sample_rate` and multiplied by `1e6`) either:
-- if the waveform has a trough that is bigger any of the peaks: from the waveforms biggest trough to the biggest peak that occurs *after* the trough
-- if the waveform has a trough that is smaller any of the peaks: from the waveforms biggest peak to the biggest trough that occurs *after* the peak.
+To calculate a waveform's peak-to-trough duration (in µs), we measure the time between the largest trough and the largest peak:
+- If the trough is larger than any peak: from trough to the biggest peak *after* the trough
+- If a peak is larger than the trough: from peak to the biggest trough *after* the peak
 
-Units with peak-to-trough template waveform durations (`qMetric.waveformDuration_peakTrough`) of less than `param.minWvDuration` us or more than `param.maxWvDuration` are classified as noise. 
+Duration = time samples × (1e6 / `param.ephys_sample_rate`)
 
-#### Waveform spatial decay 
+Units with duration (`quality_metrics["waveformDuration_peakTrough"]` / `qMetric.waveformDuration_peakTrough`) less than `param.minWvDuration` or more than `param.maxWvDuration` (in µs) are classified as noise. 
+
+#### Waveform spatial decay
 
  <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/17b0237f-e00b-4521-8d97-858f70344513" width="15%" title="spDecay" alt="spDecay" align="left">
-On high-density probes, like Neuropixels, recording sites are tightly spaced together (typically between 15 and 20um). Thanks to this, each neuron is recorded on multiple sites, that are at different distances from the neuron. The sites closest to the neuron will record the highest amplitude spikes, and spikes' amplitudes will decrease as sites get further away from the neuron. This property if often not true in the case of artefactual units.
+On high-density probes like Neuropixels, recording sites are tightly spaced (15-20 µm). Each neuron is recorded on multiple sites at different distances. Sites closest to the neuron record the highest amplitude spikes, with amplitude decreasing with distance. This spatial decay pattern is often absent in artefactual units.
 
-We compute each units spatial decay by taking the waveform's absolute maximum value for each unit, on the peak channel and channels up to 75-100 um away from the peak channel. Then if param.spDecayLinFit is true, we use MATLAB's function `polyfit` to fit a first-order polynomial to these points and extract the slope of this fit. Otherwise, we use an exponential fit (this is the preferred method). 
+We compute spatial decay by measuring the waveform's absolute maximum on the peak channel and channels up to 75-100 µm away, then fitting:
+- **Exponential fit** (preferred, default): `param.spDecayLinFit = False`
+- **Linear fit**: `param.spDecayLinFit = True`
 
-If using a linear fit, units with a spatial decay slope (`qMetric.spatialDecaySlope`) smaller than `param.minSpatialDecaySlope` (a.u.)/um are classified as noise (image below). 
-
-If using an exponential fit units with a spatial decay slope (`qMetric.spatialDecaySlope`) smaller than `param.minSpatialDecaySlopeExp` or greater than `param.maxSpatialDecaySlopeExp` (a.u.)/um are classified as noise. 
+**Classification thresholds:**
+- Linear fit: units with slope (`quality_metrics["spatialDecaySlope"]` / `qMetric.spatialDecaySlope`) < `param.minSpatialDecaySlope` → noise
+- Exponential fit: units with slope < `param.minSpatialDecaySlopeExp` or > `param.maxSpatialDecaySlopeExp` → noise 
 
  <img src="https://github.com/Julie-Fabre/bombcell/assets/29582008/860a6c00-3fa4-40a9-a292-cc9ca0d46afb" width="100%" title="spDecay_ex" alt="spDecay_ex">
 
@@ -100,41 +109,77 @@ Units with a 'repolarization peak'-to-trough ratio greater than `param.maxScndPe
 
 ### Quality metrics to classify non-somatic units
 
-Somatic waveforms are defined as waveforms where the largest trough precedes the largest peak, and the trough is larger than the peak ([Deligkaris, Bullmann & Frey, 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5021702/)). If `param.somatic` is equal to 1, the waveforms that meet these criteria are classified into a separate non-somatic category.
+Somatic waveforms typically have a large trough (the action potential) followed by a smaller repolarization peak. Non-somatic (e.g., axonal) waveforms have different characteristics ([Deligkaris, Bullmann & Frey, 2016](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5021702/)). Bombcell uses several waveform shape metrics to identify non-somatic units.
 
-#### Waveform 'main peak'-to-trough ratio
-
-Units with a 'main peak'-to-trough ratio greater than `param.minTroughToPeakRatio` are classified as non-somatic. 
- To explain what we mean by the different peaks and troughs, here are two example waveforms with labels: 
+**Waveform anatomy:** To understand these metrics, here are two example waveforms with labels:
 
 ![image](https://github.com/user-attachments/assets/927cc948-dc4e-479a-8f09-35caf091b9a5)
 
-#### Waveform 'first peak'-to-'repolarization peak' ratio
+**Classification logic:** A unit is classified as non-somatic if:
+- All of criteria 1-4 are met, **OR**
+- Criterion 5 is met
 
-Units with a 'first peak'-to-'repolarization peak' ratio greater than `param.maxPeak1ToPeak2Ratio_nonSomatic`, as well as a first peak of width smaller than `param.minWidthFirstPeak_nonSomatic` samples, a ttough of width smaller than `param.minWidthTroughnonSomatic` samples and main peak-to-trough ratio greater than `param.minTroughToPeak2Ratio_nonSomatic`) are classified as non-somatic. 
+#### Trough-to-'repolarization peak' ratio
+
+The ratio of the main trough amplitude to the second peak (repolarization peak) amplitude.
+
+**Criterion 1:** `quality_metrics["troughToPeak2Ratio"]` / `qMetric.troughToPeak2Ratio` < `param.minTroughToPeak2Ratio_nonSomatic`
+
+Non-somatic waveforms typically have a smaller trough relative to the repolarization peak.
+
+#### First peak width
+
+The width of the first peak (before the main trough), measured in samples.
+
+**Criterion 2:** `quality_metrics["mainPeak_before_width"]` / `qMetric.mainPeak_before_width` < `param.minWidthFirstPeak_nonSomatic`
+
+Non-somatic waveforms tend to have narrower initial peaks.
+
+#### Main trough width
+
+The width of the main trough, measured in samples.
+
+**Criterion 3:** `quality_metrics["mainTrough_width"]` / `qMetric.mainTrough_width` < `param.minWidthMainTrough_nonSomatic`
+
+Non-somatic waveforms tend to have narrower troughs.
+
+#### 'First peak'-to-'repolarization peak' ratio
+
+The ratio of the first peak amplitude to the second peak (repolarization peak) amplitude.
+
+**Criterion 4:** `quality_metrics["peak1ToPeak2Ratio"]` / `qMetric.peak1ToPeak2Ratio` > `param.maxPeak1ToPeak2Ratio_nonSomatic`
+
+Non-somatic waveforms often have a larger first peak relative to the repolarization peak.
+
+#### 'Main peak'-to-trough ratio
+
+The ratio of the main peak amplitude to the main trough amplitude.
+
+**Criterion 5 (standalone):** `quality_metrics["mainPeakToTroughRatio"]` / `qMetric.mainPeakToTroughRatio` > `param.maxMainPeakToTroughRatio_nonSomatic`
+
+Units meeting this criterion alone are classified as non-somatic, as somatic waveforms typically have a trough larger than any peak. 
 
 
 ### Quality metrics to weed out multi-units
 
 After classifying noise units, the remaining units are classified as good single units if the criteria below are met. They are classifying as multi-units otherwise.
 
-#### Number of spikes 
+#### Number of spikes
 
-Below a certain amount of spikes, ephys properties like ACGs will not be reliable. A good minimum to use is 300 empirically, because Kilosort2 does not attempt to split any clusters that have less than 300 spikes in the post-processing phase.
+Below a certain number of spikes, metrics like ACGs become unreliable. The default minimum of 300 aligns with Kilosort's cluster splitting threshold.
 
-If a unit has less than `param.minSpikes` spikes, it is classified as multi-unit activity.
+Units with fewer than `param.minNumSpikes` spikes (`quality_metrics["nSpikes"]` / `qMetric.nSpikes`) are classified as multi-unit activity.
 
 #### Percentage of spikes below detection threshold
 
-The percent of spikes missing (false negatives) is estimated by fitting a gaussian the distribution of amplitudes, with a cutoff parameter. This assumes the spike amplitudes follow a gaussian distribution, which is not strictly true for bursty cells, like for instance Medium Spiny Neurons in the striatum. 
+The percentage of spikes missing (false negatives) is estimated by fitting a Gaussian to the amplitude distribution with a cutoff parameter. This assumes spike amplitudes follow a Gaussian distribution, which may not hold for bursty cells (e.g., Medium Spiny Neurons in striatum).
 
-Optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the percentage of spikes missing (and the fraction of refractpry period violations -see below) is estimated separately on these time chunks. Then, only the time chunks with a percent of spikes missing  and fraction of refractory period violations (see below) below the threshold are kept, and the rest of the quality metrics are computed on these epochs. These time points are stored in `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop`. This can be of use in cases where there is a lot of drift during the recording. All subsequent metrics are computed only on these time chunks. 
+**Time chunk analysis:** If `param.computeTimeChunks` is True, the recording is split into chunks of `param.deltaTimeChunk` seconds. The percentage missing and RPV fraction are computed per-chunk. Only chunks passing both thresholds are kept for subsequent metrics. The selected time range is stored in `quality_metrics["useTheseTimesStart"]` / `qMetric.useTheseTimesStart` and `quality_metrics["useTheseTimesStop"]` / `qMetric.useTheseTimesStop`. This is useful for recordings with significant drift.
 
-Two additional metrics are calculated, but not currently used: 
-- `qMetric.ksTest_pValue` gives the output p-value of a Kolmogorov–Smirnov test
-- `qMetric.percentageSpikesMissing_symmetric` estimates the percentage of spikes missing a distribution of spike amplitudes symmetric on both sides of its mode. 
+**Additional metrics (computed but not used for classification):**
+- `quality_metrics["percentageSpikesMissing_symmetric"]` / `qMetric.percentageSpikesMissing_symmetric`: estimates missing spikes assuming symmetric amplitude distribution
 
-If the estimated percentage of spikes missing (`qMetric.percentageSpikesMissing_gaussian`) is above the `param.maxPercSpikesMissing`, the unit is classified as multi-unit activity. 
+If the estimated percentage missing (`quality_metrics["percentageSpikesMissing_gaussian"]` / `qMetric.percentageSpikesMissing_gaussian`) exceeds `param.maxPercSpikesMissing`, the unit is classified as multi-unit activity. 
 
 Below: example of unit with many spikes below the detection threshold in the first two time chunks of the recording.
 
@@ -153,7 +198,7 @@ Optionally, if `param.computeTimeChunks` is true, the recording is split in time
 
 Additionally, if `param.tauR_valuesMax` is larger than `param.tauR_valuesMin`, the rate refractory violations is calculated for several possible tauR values, ranging from `param.tauR_valuesMin` to `param.tauR_valuesMax` in steps of `param.tauR_valuesStep`. This matrix (units by tauR value) of rate of refractory period values is saved seperatly from the other quality metrics, in a `templates._bc_fractionRefractoryPeriodViolationsPerTauR.parquet` file. The tauR value used to calculate the rate of refractory periods to classify a unit is defined as the tauR value which gives the smallest estimate. 
 
-If the estimated rate refractory period violations (`qMetric.fractionRPVs_estimatedTauR`) is above `param.maxRPVviolations`, the unit is classified as multi-unit activity.
+If the estimated fraction of refractory period violations (`quality_metrics["fractionRPVs_estimatedTauR"]` / `qMetric.fractionRPVs_estimatedTauR`) exceeds `param.maxRPVviolations`, the unit is classified as multi-unit activity.
 
 Below: examples of a unit with a small rate of refractory period violations (left) and one with a large rate (right).
 
@@ -161,27 +206,31 @@ Below: examples of a unit with a small rate of refractory period violations (lef
 
 #### Drift estimate
 
-If `param.computeDrift` is equal to 1, we estimate the amount of drift based on a metrics described in [Seigle et al., 2021](https://doi.org/10.1038/s41586-020-03171-x): 
+If `param.computeDrift` is True (disabled by default), we estimate drift based on [Siegle et al., 2021](https://doi.org/10.1038/s41586-020-03171-x):
 
-> To compute the maximum drift for one unit, the peak channel was calculated from the top principal components of every spike. Next, the peak channel values are binned in 51-s intervals, and the median value is calculated across all spikes in each bin (assuming at least 10 spikes per bin). The maximum drift is defined as the difference between the maximum peak channel and the minimum peak channel across all bins. The average maximum drift across all units is used to identify sessions with a high amount of probe motion relative to the brain.
+> The peak channel is calculated from the top principal components of every spike. Peak channel values are binned in time intervals (`param.driftBinSize` seconds), and the median is calculated per bin. Maximum drift is the difference between maximum and minimum median peak channels across bins.
 
-Each units cumulative drift is also calculated, and stored in `qMetric.cumDriftEstimate`. This metric is not currently in use. 
+**Output metrics:**
+- `quality_metrics["maxDriftEstimate"]` / `qMetric.maxDriftEstimate`: maximum drift in µm
+- `quality_metrics["cumDriftEstimate"]` / `qMetric.cumDriftEstimate`: cumulative drift (computed but not used for classification)
 
-Units with a maximum drift (`qMetric.maxDriftEstimate`) larger than `param.maxDrift` are classified as multi-unit activity. 
+Units with maximum drift larger than `param.maxDrift` are classified as multi-unit activity.
 
-Bombcell can uses anotherhelpful tool to assess drift, and can also define time chunks of low drift:  optionally, if `param.computeTimeChunks` is true, the recording is split in time chunks of size `param.deltaTimeChunk`, and the fraction of refractory period violations and percentage of spikes missing is estimated separately on these time chunks. Then, only the time chunks with a fraction of refractory period violation and percentage of spikes missing below the threshold are kept, and the rest of the quality metrics are computed on these epochs. These time points are stored in `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop`. This can be of use in cases where there is a lot of drift during the recording. All subsequent metrics are computed only on these time chunks. 
+**Time chunk analysis:** See "Percentage of spikes below detection threshold" above for how `param.computeTimeChunks` can help identify stable recording periods when drift is present. 
 
 #### Presence ratio
 
-The presence ratio is the fraction of time chunks that contain recordings from this unit, with a chunk considered "present" if it has at least 5% of the maximum spike count seen in any chunk.
+The presence ratio is the fraction of time bins (of size `param.presenceRatioBinSize` seconds) that contain spikes from this unit. A bin is considered "present" if it has at least 5% of the 90th percentile spike count across bins.
 
-Units with a presence ratio `qMetric.presenceRatio` smaller than `param.minPresenceRatio` are classified as multi-unit activity. 
+Units with presence ratio (`quality_metrics["presenceRatio"]` / `qMetric.presenceRatio`) smaller than `param.minPresenceRatio` are classified as multi-unit activity. 
 
 #### Mean raw waveform amplitude
 
-Units with low amplitude are noisy, further away units, that are more likely to be multi-unit activity. If `param.extractRaw` is equal to 1, bombcell extracts `param.nRawSpikesToExtract` spikes of width `param.spikeWidth` (in samples) from the raw binary file located at `param.rawFile`. Bombcell then uses information in the recording's .meta or .oebin meta file located at `param.ephysMetaFile` to get amplitude values in uV. 
+> **Note:** Amplitude is a **proxy metric** that correlates with unit isolation quality, but does not directly measure it. Units with higher amplitude are typically closer to the probe and better isolated from neighboring units. However, the "correct" amplitude threshold varies significantly across brain regions, recording conditions, and experimental setups. **We strongly recommend adjusting `minAmplitude` based on your specific data** rather than relying on default values.
 
-If a unit's raw mean waveform maximum amplitude is below `param.minAmplitude`, it is classified as multi-unit activity. 
+Units with low amplitude are further from the probe and more likely to contain multi-unit activity. If `param.extractRaw` is True (Python) or `param.extractRaw = 1` (MATLAB), bombcell extracts `param.nRawSpikesToExtract` spikes from the raw binary file. Bombcell uses the recording's `.meta` (SpikeGLX) or `.oebin` (OpenEphys) file to convert to amplitude values in µV.
+
+If a unit's raw mean waveform amplitude (`quality_metrics["rawAmplitude"]` / `qMetric.rawAmplitude`) is below `param.minAmplitude`, it is classified as multi-unit activity.
 
 Below: examples of a unit with high amplitude (blue) and one with low amplitude (red).
 
@@ -189,17 +238,28 @@ Below: examples of a unit with high amplitude (blue) and one with low amplitude 
 
 #### Signal-to-noise ratio
 
-If `param.extractRaw` is equal to 1, bombcell extracts `param.nRawSpikesToExtract` spikes of width `param.spikeWidth` (in samples) from the raw binary file located at `param.rawFile`. A signal-to-noise ratio is calculated by taking each units maximum waveform value (on its peak channel) and dividing that by the variance across its raw extracted waveform baselines. The waveform baseline is defined by `param.waveformBaselineNoiseWindow` (in samples). 
+> **Note:** Like amplitude, SNR is a **proxy metric** that correlates with unit isolation but does not directly measure it. The relationship between SNR and isolation quality can vary across brain regions and recording conditions. **We recommend tuning `minSNR` for your specific dataset** by examining the GUI and distribution histograms.
 
-Units with a signal-to-noise ratio (`qMetric.signalToNoiseRatio`) below `param.minSNR` are classified as multi-unit activity. 
+If raw waveform extraction is enabled, bombcell calculates signal-to-noise ratio by taking each unit's maximum waveform value (on its peak channel) and dividing by the standard deviation of the waveform baseline. The baseline window is defined by `param.waveformBaselineNoiseWindow` (in samples).
+
+Units with a signal-to-noise ratio (`quality_metrics["signalToNoiseRatio"]` / `qMetric.signalToNoiseRatio`) below `param.minSNR` are classified as multi-unit activity. 
 
 #### Distance metrics: isolation distance, L-ratio and silhouette score
 
-If `param.computeDistanceMetrics` is equal to 1, bombcell computes a few distance metrics. This is the most time-consuming part of the script. See [Harris et al., Neuron, 2001](https://www.sciencedirect.com/science/article/pii/S0896627301004470?via%3Dihub) for more information on isolation distance, (see [Schmitzer-Torbert and Redish, 2004](https://journals.physiology.org/doi/full/10.1152/jn.00687.2003)) for more information on l-ratio and (see [Rousseeuw, 1987](https://www.sciencedirect.com/science/article/pii/0377042787901257) for more information on silhouette-score.
+If `param.computeDistanceMetrics` is True (Python) or `param.computeDistanceMetrics = 1` (MATLAB), bombcell computes distance metrics in principal component space. This is the most time-consuming part of the pipeline. See [Harris et al., Neuron, 2001](https://www.sciencedirect.com/science/article/pii/S0896627301004470?via%3Dihub) for isolation distance, [Schmitzer-Torbert and Redish, 2004](https://journals.physiology.org/doi/full/10.1152/jn.00687.2003) for L-ratio, and [Rousseeuw, 1987](https://www.sciencedirect.com/science/article/pii/0377042787901257) for silhouette score.
 
-Note that these metrics take a long time to compute, and they are not very robust to recordings with a lot of drift (as is the case for most acute Neuropixels recordings). For this reason, these distance metrics are disabled by default. Empirically, we have found that good proxies for how well a unit is isolated from others is the unit's mean raw waveform amplitude and signal-to-noise ratio. Neurons that are larger/closer to the probe tend to be well isolated. 
+> **Note:** These metrics are **disabled by default** for two reasons:
+> 1. They are computationally expensive
+> 2. They are sensitive to probe drift, which is common in acute Neuropixels recordings
+>
+> Empirically, amplitude and SNR serve as reasonable proxies for unit isolation—neurons closer to the probe tend to be better isolated. However, as noted above, these are indirect measures and thresholds should be tuned per-dataset.
 
-If a unit has distance metrics below `param.minIsoD` for the isolation distance, above `param.lratioMax` for l-ratio, or above `param.ssMax` for the silhouette score it is classified as multi-unit activity. 
+If a unit has:
+- Isolation distance (`quality_metrics["isolationDistance"]` / `qMetric.isolationDistance`) below `param.isoDmin`
+- L-ratio (`quality_metrics["Lratio"]` / `qMetric.Lratio`) above `param.lratioMax`
+- Silhouette score below `param.ssMin` (not currently implemented)
+
+...it is classified as multi-unit activity.
 
 Below: examples of a unit with high isolation distance (left) and one with low isolation distance (right).
 

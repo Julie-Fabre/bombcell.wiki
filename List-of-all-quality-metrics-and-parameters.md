@@ -1,112 +1,209 @@
-## List of all the quality metrics, and associated parameters
+## List of all the quality metrics and parameters
 
-### Quality metrics and associated parameters 
-- Noise quality metrics 
+> **Variable naming:** Quality metrics are accessed as `quality_metrics["metricName"]` (Python) or `qMetric.metricName` (MATLAB). Parameters are accessed as `param["paramName"]` (Python) or `param.paramName` (MATLAB).
 
-| Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter |
-| --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
-| Number of waveform peaks                      | `nPeaks`            | Always               | N/A                  | `param.maxNPeaks`| 
-| Number of waveform troughs                    | `nTroughs`          | Always               | N/A                  | `param.maxNTroughs`|
-| Waveform peak-to-trough duration      | `waveformDuration_peakTrough` | Always        | Yes (see below) | `param.minWvDuration`,`param.maxWvDuration` | 
-| Waveform spatial decay slope                  | `spatialDecaySlope`   | Always               | Yes (see below) | `param.minSpatialDecaySlope` | 
-| Waveform baseline flatness                | `waveformBaselineFlatness`| Always               | Yes (see below)  | `param.maxWvBaselineFraction` |
-| 'Repolarization peak'-to-trough ratio                | `scndPeakToTroughRatio`| Always               | N/A  | `param.maxScndPeakToTroughRatio_noise` |
+---
 
-- Non-somatic quality metrics:
+## Quality metrics
 
-| Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter |
-| --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
-| 'First peak'-to-'repolarization (second) peak' ratio           | `peak1ToPeak2Ratio`           | Yes (see below)              | N/A                  | `param.maxPeak1ToPeak2Ratio_nonSomatic` | 
-| 'Main peak'-to-trough ratio      | `mainTroughToPeak2Ratio`           | Always               | N/A                  | `param.maxMainPeakToTroughRatio_nonSomatic` | 
+### Noise quality metrics
 
-- Multi-unit quality metrics:
+| Brief description | Quality metric field | Calculated | Classification parameter |
+| --- | --- | --- | --- |
+| Number of waveform peaks | `nPeaks` | Always | `maxNPeaks` |
+| Number of waveform troughs | `nTroughs` | Always | `maxNTroughs` |
+| Waveform peak-to-trough duration (µs) | `waveformDuration_peakTrough` | Always | `minWvDuration`, `maxWvDuration` |
+| Waveform spatial decay slope | `spatialDecaySlope` | If `computeSpatialDecay` | `minSpatialDecaySlope` (linear) or `minSpatialDecaySlopeExp`, `maxSpatialDecaySlopeExp` (exponential) |
+| Waveform baseline flatness | `waveformBaselineFlatness` | Always | `maxWvBaselineFraction` |
+| 'Repolarization peak'-to-trough ratio | `scndPeakToTroughRatio` | Always | `maxScndPeakToTroughRatio_noise` |
 
-| Brief description                             | Quality metric field  | Calculated           | Associated parameter | Associated classification parameter |
-| --------------------------------------------- | --------------------- | -------------------- | -------------------- |----------------------------- |
-| Number of spikes                              | `nSpikes`     | Always               | N/A                  | `param.minNumSpikes` |
-| Percentage of spikes below detection threshold| `percentageSpikesMissing` `_gaussian`   | Always               | N/A          | `param.` `maxPercSpikesMissing`|
-| Fraction of refractory period violations      | `fractionRPVs_estimatedTauR` | Always               | Yes (see below) | `param.` `maxRPVviolations` | 
-| Drift estimate                                | `maxDriftEstimate`           | Always               | N/A                  | `param.maxDrift` |
-| Presence ratio                                | `presenceRatio`           | Always            | Yes (see below) | `param.` `minPresenceRatio` |
-| Mean raw waveform amplitude                   | `rawAmplitude`            | if `param.extractRaw`  |Yes (see below)|  `param.minAmplitude` |
-| Signal-to-noise ratio                         | `signalToNoiseRatio`           | if `param.computeDrift`|Yes (see below)|  `param.minSNR` | 
-| Isolation distance                            | `isoD`            | if `param.` `computeDistanceMetrics` | Yes (see below) | `param.isoDmin` |
-| L-ratio                                       | `Lratio`           | if `param.` `computeDistanceMetrics`| Yes (see below) | `param.lratioMax` |
-| Silhouette score                              | `silhouetteScore`           | if `param.` `computeDistanceMetrics` | Yes (see below) | `param.ssMin` |  
+### Non-somatic quality metrics
 
-### Computation parameters
+| Brief description | Quality metric field | Calculated | Classification parameter |
+| --- | --- | --- | --- |
+| Trough-to-'repolarization peak' ratio | `troughToPeak2Ratio` | Always | `minTroughToPeak2Ratio_nonSomatic` |
+| First peak width (samples) | `mainPeak_before_width` | Always | `minWidthFirstPeak_nonSomatic` |
+| Main trough width (samples) | `mainTrough_width` | Always | `minWidthMainTrough_nonSomatic` |
+| 'First peak'-to-'repolarization peak' ratio | `peak1ToPeak2Ratio` | Always | `maxPeak1ToPeak2Ratio_nonSomatic` |
+| 'Main peak'-to-trough ratio | `mainPeakToTroughRatio` | Always | `maxMainPeakToTroughRatio_nonSomatic` |
 
-- General parameters: 
+### Multi-unit quality metrics
 
-| Brief description                             | Parameter             | Associated quality metrics | Options |
-| --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
-| Plot all quality metrics, for each unit | `plotDetails` | N/A | |
-| Plot global summary plots for each dataset | `plotGlobal` | N/A | |
-| Display progress bar and information | `verbose` | N/A | |
-| Re-extract raw mean waveforms | `reextractRaw` | N/A | |
-| Save data in .parquet files | `saveAsParquet` | N/A | |
-| Save a .mat structure, to be used in GUI | `saveMatFileForGUI` | N/A | |
+| Brief description | Quality metric field | Calculated | Classification parameter |
+| --- | --- | --- | --- |
+| Number of spikes | `nSpikes` | Always | `minNumSpikes` |
+| Percentage of spikes below detection threshold | `percentageSpikesMissing_gaussian` | Always | `maxPercSpikesMissing` |
+| Percentage missing (symmetric estimate) | `percentageSpikesMissing_symmetric` | Always | N/A (not used for classification) |
+| Fraction of refractory period violations | `fractionRPVs_estimatedTauR` | Always | `maxRPVviolations` |
+| Maximum drift estimate (µm) | `maxDriftEstimate` | If `computeDrift` | `maxDrift` |
+| Cumulative drift estimate (µm) | `cumDriftEstimate` | If `computeDrift` | N/A (not used for classification) |
+| Presence ratio | `presenceRatio` | Always | `minPresenceRatio` |
+| Mean raw waveform amplitude (µV) | `rawAmplitude` | If `extractRaw` | `minAmplitude` |
+| Signal-to-noise ratio | `signalToNoiseRatio` | If `extractRaw` | `minSNR` |
+| Isolation distance | `isolationDistance` | If `computeDistanceMetrics` | `isoDmin` |
+| L-ratio | `Lratio` | If `computeDistanceMetrics` | `lratioMax` |
+| Silhouette score | `silhouetteScore` | If `computeDistanceMetrics` | `ssMin` (not currently implemented) |
 
-- Ephys data parameters:
+### Time chunk metrics
 
-| Brief description                             | Parameter             | Associated quality metrics | Options |
-| --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
-| Ephys sample rate | `ephys_sample_rate` | `qMetric.rawAmplitude` | |
-| Number of channels recorded in ephys binary file | `nChannels` |`qMetric.rawAmplitude`| |
-| Number of sync channels recorded in ephys binary file | `nSyncChannels` | `qMetric.rawAmplitude` | |
-| Location of ephys .meta or .oebin file | `ephysMetaFile` | `qMetric.rawAmplitude` | |
-| Location of ephys .bin or .dat raw data file | `rawFile` | `qMetric.rawAmplitude` | |
+| Brief description | Quality metric field | Calculated | Notes |
+| --- | --- | --- | --- |
+| Start of valid time window (s) | `useTheseTimesStart` | If `computeTimeChunks` | Used for subsequent metric calculations |
+| End of valid time window (s) | `useTheseTimesStop` | If `computeTimeChunks` | Used for subsequent metric calculations |
+| RPV tauR window index | `RPV_window_index` | Always | Internal: which tauR value was selected |
 
-- Quality metric parameters: 
+---
 
-| Brief description                             | Parameter             | Associated quality metrics | Options |
-| --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
-| Number of raw spikes to extract | `nRawSpikesToExtract` | `qMetric.rawAmplitude` | |
-| Save individual raw waveform traces for each unit | `saveMultipleRaw` | `qMetric.rawAmplitude` | |
-| Decompress data or not  | `decompressData` | `qMetric.rawAmplitude` | |
-| Spike width (in samples) to extract | `spikeWidth` | `qMetric.rawAmplitude` | |
-| Extract raw data or not | `extractRaw` | `qMetric.rawAmplitude` | |
-| Time samples in the baseline raw waveforms to use for signal-to-noise ratio | `waveformBaselineNoiseWindow` | `qMetric.fractionRPVs` | |
-| Refractory period time (s) | `tauR_valuesMin` | `qMetric.fractionRPVs` | If this value is different than `tauR_valuesMax`, bombcell will estimate the tauR value taking possible values between `tauR_valuesMin:tauR_valuesStep:tauR_valuesMax` |
-| Refractory period time (s) step | `tauR_valuesStep` | `qMetric.fractionRPVs` | Only used if `tauR_valuesMin` and `tauR_valuesMax` are not equal |
-| Refractory period time (s) | `tauR_valuesMax` |`qMetric.fractionRPVs` | |
-| Refractory period censored time (s) | `tauC` | `qMetric.fractionRPVs` | |
-| Divide the recording into time chunks or not | `computeTimeChunks` | `qMetric.fractionRPVs`, `qMetric.percentageSpikesMissing_gaussian`, `qMetric.useTheseTimesStart` and `qMetric.useTheseTimesStop` | If this is enabled, the recording is split into chunks of size `deltaTimeChunk` and the refractory period violations and percentage of spikes missing are evaluated on these time chunks |
-| Size of recording time chunks | `deltaTimeChunk` | same as above | |
-| Bin size in seconds for presence ratio | `driftBinSize` | `presenceRatio` | |
-| Compute presence ratio or not | `computeDrift` | `presenceRatio` | |
-| Start time in samples to compute template waveform flatness | `waveformBaselineWindowStart` | `qMetric.waveformBaselineFlatness` | |
-| Stop time in samples to compute template waveform flatness | `waveformBaselineWindowStop` | `qMetric.waveformBaselineFlatness` | |
-| Threshold to detect template waveform peaks | `minThreshDetectPeaksTroughs` | `qMetric.nPeaks` and `qMetric.nTroughs` | |
-| Compute distance metrics or not | `computeDistanceMetrics` | `qMetric.isoD`, `qMetric.lratio` and `qMetric.silhouetteScore` | |
-| Number of channels to use for distance metrics | `nChannelsIsoDist` | `qMetric.isoD`, `qMetric.lratio` and `qMetric.silhouetteScore` | |
-| Use a linear or exponential fit for spatial decay | `spDecayLinFit` | `qMetric.spDecay` | |
-| Whether to normalize the spatial decay before computing the metric | `normalizeSpDecay` | `qMetric.spDecay` | |
-| Use the Hill or Llobet et al. method to compute refractory period violations | `hillOrLlobetMethod` | `qMetric.fractionRPVs_estimatedTauR` | |
+## Parameters
 
-### Classification parameters (thresholds)
+### General parameters
 
-| Brief description                             | Parameter             | Associated quality metrics | Options |
-| --------------------------------------------- | --------------------- | -------------------------- | -------------------- | 
-| Minimum waveform amplitude (in uV) | `minAmplitude` | N/A | |
-| Maximum fraction of refractory period violations | `maxRPVviolations` | N/A | |
-| Maximum percentage of spikes missing | `maxPercSpikesMissing` | N/A | |
-| Minimum number of spikes | `minNumSpikes` | N/A | |
-| Maximum amount of drift | `maxDrift` | N/A | |
-| Minimum raw waveform signal-to-noise ratio | `minSNR` | N/A | |
-| Maximum number of template waveform peaks | `maxNPeaks` | N/A | |
-| Maximum number of template waveform troughs | `maxNTroughs` | N/A | |
-| Classify non-somatic unit into a separate class | `somatic` | N/A | |
-| Minimum waveform duration (in us) | `minWvDuration` | N/A | |
-| Maximum waveform duration (in us) | `maxWvDuration` | N/A | |
-| Minimum template spatial decay slope (if param.hillOrLlobetMethod == 1) | `minSpatialDecaySlope` | N/A | |
-| Minimum template spatial decay slope (if param.hillOrLlobetMethod == 0) | `minSpatialDecaySlopeExp` | N/A | |
-| Miaximum template spatial decay slope (if param.hillOrLlobetMethod == 0) | `maxSpatialDecaySlopeExp` | N/A | |
-| Maximum fraction of template waveform peak that baseline should not exceed | `maxWvBaselineFraction` | N/A | |
-| Minimum isolation distance | `isoDmin` | N/A | |
-| Maximum L-Ratio | `lratioMax` | N/A | |
-| Minimum silhouette score | `ssMin` | N/A | |
-| 'Repolarization peak'-to-trough ratio  | `maxScndPeakToTroughRatio_noise` | N/A | |
-| 'First peak'-to-'repolarization peak' ratio  | `maxPeak1ToPeak2Ratio_nonSomatic` (conditional on unit not passing the `minWidthFirstPeak_nonSomatic`, `minWidthMainTrough_nonSomatic` and `minTroughToPeak2Ratio_nonSomatic` criteria)| N/A | |
-| 'Main peak'-to-trough ratio | `maxMainPeakToTroughRatio_nonSomatic`| N/A | |
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Plot per-unit detailed figures | `plotDetails` | `False` | Generates many plots, use sparingly |
+| Plot global summary plots | `plotGlobal` | `True` | Histograms, upset plots |
+| Save plots to disk | `savePlots` | `False` | |
+| Directory to save plots | `plotsSaveDir` | `None` | If None, saves to kilosort_path/bombcell_plots/ |
+| Display progress information | `verbose` | `True` | |
+| Re-extract raw waveforms | `reextractRaw` | `False` | Set True to regenerate cached waveforms |
+| Save outputs as TSV | `saveAsTSV` | `True` | Useful for Phy integration |
+| Save unit_type TSV for Phy | `unit_type_for_phy` | `True` | Creates cluster_bc_unitType.tsv |
+| Path to Kilosort directory | `ephysKilosortPath` | (required) | |
 
+### Duplicate spike parameters
+
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Remove duplicate spikes | `removeDuplicateSpikes` | `False` | |
+| Duplicate spike window (s) | `duplicateSpikeWindow_s` | `0.000034` | ~1 sample at 30kHz |
+| Save spikes without duplicates | `saveSpikes_withoutDuplicates` | `True` | |
+| Recompute duplicate spikes | `recomputeDuplicateSpikes` | `False` | |
+
+### Raw waveform / amplitude parameters
+
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Extract raw waveforms | `extractRaw` | `True` | Required for amplitude/SNR metrics |
+| Number of raw spikes to extract | `nRawSpikesToExtract` | `100` | Increase for UnitMatch (1000) |
+| Detrend average waveforms | `detrendWaveform` | `True` | Linear detrend for quality metrics |
+| Detrend raw waveforms for UnitMatch | `detrendForUnitMatch` | `False` | UnitMatch does its own detrending |
+| Save individual raw waveforms | `saveMultipleRaw` | `False` | Required for UnitMatch |
+| Decompress .cbin data | `decompress_data` | `False` | Enable for compressed data |
+| Probe type | `probeType` | `1` | 1 = Neuropixels 1.0, 2 = Neuropixels 2.0 |
+
+### Recording parameters
+
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Ephys sample rate (Hz) | `ephys_sample_rate` | `30000` | Overridden by meta file if provided |
+| Number of channels in raw data | `nChannels` | `385` | Including sync channels |
+| Number of sync channels | `nSyncChannels` | `1` | |
+| Path to meta file | `ephys_meta_file` | `None` | .meta (SpikeGLX) or .oebin (OpenEphys) |
+| Path to raw data file | `raw_data_file` | `None` | .bin, .dat, or .cbin |
+| Gain to µV conversion | `gain_to_uV` | Auto-detected | From meta file if available |
+
+### Spike width parameters (Kilosort version dependent)
+
+| Brief description | Parameter | KS4 default | KS2/3 default |
+| --- | --- | --- | --- |
+| Spike width (samples) | `spike_width` | `61` | `82` |
+| Baseline noise window (samples) | `waveformBaselineNoiseWindow` | `10` | `20` |
+| Baseline window start (samples) | `waveform_baseline_window_start` | `0` | `21` |
+| Baseline window stop (samples) | `waveform_baseline_window_stop` | `10` | `31` |
+
+### Refractory period parameters
+
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Refractory period minimum (s) | `tauR_valuesMin` | `0.002` | |
+| Refractory period maximum (s) | `tauR_valuesMax` | `0.002` | If different from min, estimates optimal tauR |
+| Refractory period step (s) | `tauR_valuesStep` | `0.0005` | |
+| Censored period (s) | `tauC` | `0.0001` | To prevent duplicate spikes |
+| Use Hill or Llobet method | `hillOrLlobetMethod` | `True` | True = Hill, False = Llobet et al. |
+
+### Time chunk parameters
+
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Compute time chunks | `computeTimeChunks` | `False` | Split recording into chunks |
+| Time chunk size (s) | `deltaTimeChunk` | `360` | 6 minutes |
+
+### Presence ratio parameters
+
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Presence ratio bin size (s) | `presenceRatioBinSize` | `60` | |
+
+### Drift parameters
+
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Compute drift | `computeDrift` | `False` | Disabled by default (slow) |
+| Drift bin size (s) | `driftBinSize` | `60` | |
+
+### Waveform shape parameters
+
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Peak/trough detection threshold | `minThreshDetectPeaksTroughs` | `0.2` | × max waveform value |
+| Compute spatial decay | `computeSpatialDecay` | `True` | |
+| Use linear fit for spatial decay | `spDecayLinFit` | `False` | False = exponential (preferred) |
+| Normalize spatial decay | `normalizeSpDecay` | `True` | Invariant to spike-sorting |
+
+### Distance metric parameters
+
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Compute distance metrics | `computeDistanceMetrics` | `False` | Disabled by default (slow) |
+| Number of channels for distance metrics | `nChannelsIsoDist` | `4` | |
+
+---
+
+## Classification thresholds
+
+### Noise classification thresholds
+
+| Brief description | Parameter | Default |
+| --- | --- | --- |
+| Maximum number of peaks | `maxNPeaks` | `2` |
+| Maximum number of troughs | `maxNTroughs` | `1` |
+| Minimum waveform duration (µs) | `minWvDuration` | `100` |
+| Maximum waveform duration (µs) | `maxWvDuration` | `1150` |
+| Maximum baseline fraction | `maxWvBaselineFraction` | `0.3` |
+| Maximum 'repolarization peak'-to-trough ratio | `maxScndPeakToTroughRatio_noise` | `0.8` |
+| Minimum spatial decay slope (linear fit) | `minSpatialDecaySlope` | `-0.008` |
+| Minimum spatial decay slope (exponential fit) | `minSpatialDecaySlopeExp` | `0.01` |
+| Maximum spatial decay slope (exponential fit) | `maxSpatialDecaySlopeExp` | `0.1` |
+
+### Non-somatic classification thresholds
+
+| Brief description | Parameter | Default | Criterion |
+| --- | --- | --- | --- |
+| Minimum trough-to-peak2 ratio | `minTroughToPeak2Ratio_nonSomatic` | `5` | 1 |
+| Minimum first peak width (samples) | `minWidthFirstPeak_nonSomatic` | `4` | 2 |
+| Minimum main trough width (samples) | `minWidthMainTrough_nonSomatic` | `5` | 3 |
+| Maximum peak1-to-peak2 ratio | `maxPeak1ToPeak2Ratio_nonSomatic` | `3` | 4 |
+| Maximum main peak-to-trough ratio | `maxMainPeakToTroughRatio_nonSomatic` | `0.8` | 5 (standalone) |
+| Split good/MUA non-somatic | `splitGoodAndMua_NonSomatic` | `False` | Separate GOOD NON-SOMA vs MUA NON-SOMA |
+
+> **Non-somatic classification logic:** A unit is classified as non-somatic if criteria 1-4 are ALL met, OR if criterion 5 alone is met.
+
+### Multi-unit classification thresholds
+
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Minimum amplitude (µV) | `minAmplitude` | `40` | **Tune per dataset** |
+| Minimum SNR | `minSNR` | `5` | **Tune per dataset** |
+| Maximum RPV fraction | `maxRPVviolations` | `0.1` | |
+| Maximum % spikes missing | `maxPercSpikesMissing` | `20` | |
+| Minimum number of spikes | `minNumSpikes` | `300` | |
+| Minimum presence ratio | `minPresenceRatio` | `0.7` | |
+| Maximum drift (µm) | `maxDrift` | `100` | |
+
+### Distance metric thresholds
+
+| Brief description | Parameter | Default | Notes |
+| --- | --- | --- | --- |
+| Minimum isolation distance | `isoDmin` | `20` | |
+| Maximum L-ratio | `lratioMax` | `0.3` | |
+| Minimum silhouette score | `ssMin` | `NaN` | Not currently implemented |
