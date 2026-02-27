@@ -6,13 +6,15 @@
 * [Installation](Installation)
 * [Recommended pre-processing and data acquisition](Recommended-pre-processing)
 
-### Quality metrics 
+### Quality metrics
 * [Overview of quality metrics and options](Overview-of-quality-metrics-and-options)
 * [Detailed overview of quality metrics](Detailed-overview-of-quality-metrics)
 * [List of all quality metrics and parameters](List-of-all-quality-metrics-and-parameters)
 * [Summary output plots](Summary-output-plots)
 * [Guide to bombcell's GUI](Guide-to-bombcell's-GUI)
 * [Using bombcell with phy](Compatibility-with-phy)
+* [Running BombCell and UnitMatch](Running-BombCell-and-UnitMatch)
+* [Publishing your results](Publishing-your-results)
 
 ### Ephys properties and classifying cells 
 * [Guide to bombcell's ephys properties](Guide-to-bombcell's-ephys-properties)
