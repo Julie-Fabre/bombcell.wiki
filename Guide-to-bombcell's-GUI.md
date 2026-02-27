@@ -2,7 +2,6 @@
 
 The Bombcell GUI allows you to interactively explore units and their quality metrics, manually classify units, and fine-tune classification thresholds.
 
----
 
 ## Python GUI
 
@@ -27,7 +26,6 @@ gui = bc.InteractiveUnitQualityGUI(ephys_data, quality_metrics, param=param,
 
 > **Note:** The Python GUI requires `ipywidgets` and runs in Jupyter notebooks. Install with `pip install ipywidgets`.
 
----
 
 ### Manual classification system
 
@@ -61,7 +59,6 @@ gui = bc.unit_quality_gui(ks_dir, save_path=save_path, auto_advance=False)
 
 Use the "Next unclassified" button to quickly find units that haven't been manually classified yet.
 
----
 
 ### Navigation
 
@@ -74,7 +71,6 @@ Use the "Next unclassified" button to quickly find units that haven't been manua
 | Unit slider | Jump to specific unit index |
 | Go to unit # | Jump to specific unit ID |
 
----
 
 ### Comparing manual vs BombCell classifications
 
@@ -161,8 +157,6 @@ suggestions = results['parameter_suggestions']
 stats = results['concordance_stats']
 ```
 
----
-
 ### Applying parameter suggestions
 
 After getting suggestions, update your parameters and re-run BombCell:
@@ -186,7 +180,6 @@ quality_metrics, param, unit_type, unit_type_string = bc.run_bombcell(
 bc.compare_manual_vs_bombcell(save_path)
 ```
 
----
 
 ### Exporting classifications
 
@@ -201,7 +194,6 @@ stats = gui.compare_classifications()
 print(f"Agreement rate: {stats['agreement_rate']:.1%}")
 ```
 
----
 
 ## MATLAB GUI
 
@@ -230,7 +222,6 @@ This opens two synced windows:
 
 <img src="https://github.com/user-attachments/assets/c0a2ea76-68a7-45ff-9eea-eb7e4e0e2b6d" width="60%">
 
----
 
 ## GUI views (both Python and MATLAB)
 
@@ -274,7 +265,6 @@ Spike amplitudes over time (black). Currently displayed spikes in blue. ISI viol
 
 Distribution histograms for each quality metric with the current unit's value marked. Colored lines show classification thresholds.
 
----
 
 ## Workflow: Fine-tuning parameters with the GUI
 
