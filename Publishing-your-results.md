@@ -2,6 +2,8 @@
 
 BombCell provides tools to generate publication-ready methods text and supplementary figures. This ensures reproducibility and makes it easy to report exactly what quality control criteria you used.
 
+
+
 ---
 
 ## Generating a Methods Section
@@ -64,108 +66,7 @@ generate_methods_text(param, citation_style="numbered")
 
 BombCell can generate publication-quality figures summarizing your quality metrics.
 
-### Summary Plots
-
-```python
-import bombcell as bc
-from bombcell.plot_functions import plot_summary_data
-
-# Run BombCell with plotting enabled
-param = bc.get_default_parameters(kilosort_path, raw_file, meta_file)
-param["plotGlobal"] = True
-param["savePlots"] = True
-param["plotsSaveDir"] = "/path/to/figures"
-
-quality_metrics, param, unit_type, unit_type_string = bc.run_bombcell(
-    ks_dir=kilosort_path,
-    save_path=save_path,
-    param=param
-)
-
-# Or generate plots from saved results
-from bombcell.loading_utils import load_saved_metrics, load_ephys_data
-
-param, quality_metrics = load_saved_metrics(save_path)
-_, _, template_waveforms, _, _, _, _ = load_ephys_data(kilosort_path)
-
-# Get figures as objects for further customization
-figures = plot_summary_data(
-    quality_metrics,
-    template_waveforms,
-    unit_type,
-    unit_type_string,
-    param,
-    return_figures=True
-)
-
-# Access individual figures
-fig_waveforms = figures['waveforms_overlay']
-fig_upset_list = figures['upset_plots']
-fig_histograms = figures['histograms']
-
-# Customize and save at higher resolution
-fig_histograms.savefig('/path/to/figure_S1.pdf', dpi=600, bbox_inches='tight')
-```
-
-### Generated Figures
-
-| Figure | Description | Use in Paper |
-|--------|-------------|--------------|
-| `waveforms_overlay.png` | Overlaid waveforms by unit type | Supplementary figure showing waveform characteristics |
-| `upset_plot_noise.png` | Upset plot for noise classification | Shows which metrics flagged units as noise |
-| `upset_plot_mua.png` | Upset plot for MUA classification | Shows which metrics flagged units as MUA |
-| `upset_plot_non_soma.png` | Upset plot for non-somatic classification | Shows which metrics flagged non-somatic units |
-| `quality_metrics_histograms.png` | Histograms of all quality metrics | Overview of quality metric distributions |
-
-### Individual Metric Plots
-
-```python
-from bombcell.plot_functions import generate_histogram, generate_waveform_overlay
-import matplotlib.pyplot as plt
-
-# Create a custom figure with specific metrics
-fig, axes = plt.subplots(2, 3, figsize=(12, 8))
-
-# Plot specific metrics
-metrics_to_plot = ['fractionRPVs', 'percentageSpikesMissing', 'rawAmplitude',
-                   'signalToNoiseRatio', 'presenceRatio', 'nSpikes']
-
-for ax, metric in zip(axes.flat, metrics_to_plot):
-    generate_histogram(metric, quality_metrics, param, ax=ax)
-
-plt.tight_layout()
-plt.savefig('/path/to/custom_figure.pdf', dpi=600)
-```
-
----
-
-## Reporting Unit Counts
-
-Include unit classification counts in your results:
-
-```python
-import numpy as np
-
-# Count units by type
-unit_counts = {}
-for label in np.unique(unit_type_string):
-    unit_counts[label] = np.sum(unit_type_string == label)
-
-print(f"Total units: {len(unit_type_string)}")
-for label, count in unit_counts.items():
-    print(f"  {label}: {count} ({100*count/len(unit_type_string):.1f}%)")
-```
-
-Example output:
-```
-Total units: 847
-  GOOD: 312 (36.8%)
-  MUA: 198 (23.4%)
-  NOISE: 287 (33.9%)
-  NON-SOMA: 50 (5.9%)
-```
-
----
+<img width="1280" height="1225" alt="image" src="https://github.com/user-attachments/assets/ef9649c9-0d6e-49e3-b8fe-8a155e9ee86b" />
 
 ## Recommended Reporting Checklist
 
