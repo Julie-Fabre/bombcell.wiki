@@ -2,7 +2,6 @@
 
 Bombcell generates 3 types of summary plots that help you quickly assess performance and identify if any thresholds need adjustment.
 
----
 
 ## Enabling summary plots
 
@@ -37,7 +36,6 @@ param.plotGlobal = 1;
     templateWaveforms, templateAmplitudes, pcFeatures, pcFeatureIdx, channelPositions, savePath);
 ```
 
----
 
 ## Plot types
 
@@ -60,7 +58,6 @@ This plot shows overlaid template waveforms for each unit classification categor
 
 **Saved as:** `waveforms_overlay.png`
 
----
 
 ### 2. Upset plots
 
@@ -86,7 +83,6 @@ If `splitGoodAndMua_NonSomatic=True`, separate plots are generated for "NON-SOMA
 
 > **Note:** Python upset plots may look slightly different from MATLAB (no colors) but contain the same information. Requires the `upsetplot-bombcell` package.
 
----
 
 ### 3. Quality metric histograms
 
@@ -106,30 +102,6 @@ Distribution histograms for each computed quality metric, with threshold lines a
 
 **Saved as:** `quality_metrics_histograms.png`
 
----
-
-## Programmatic access (Python)
-
-For custom analysis or figure modification:
-
-```python
-from bombcell.plot_functions import (
-    plot_waveforms_overlay,
-    upset_plots,
-    plot_histograms
-)
-
-# Generate individual plots
-fig_waveforms = plot_waveforms_overlay(quality_metrics, template_waveforms, unit_type, param)
-fig_upset_list = upset_plots(quality_metrics, unit_type_string, param)
-fig_histograms = plot_histograms(quality_metrics, param)
-
-# Customize and save
-fig_waveforms.suptitle("My Custom Title")
-fig_waveforms.savefig("custom_waveforms.png", dpi=300)
-```
-
----
 
 ## Troubleshooting
 
