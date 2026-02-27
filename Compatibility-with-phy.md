@@ -2,7 +2,6 @@
 
 Bombcell integrates with [Phy](https://phy.readthedocs.io/en/latest/) by saving quality metrics as TSV files that Phy automatically loads and displays in the Cluster view.
 
----
 
 ## Enabling Phy integration
 
@@ -20,7 +19,7 @@ param["unit_type_for_phy"] = True  # Save unit classifications for Phy
 param.saveAsTSV = 1;
 ```
 
----
+
 
 ## What gets saved
 
@@ -40,7 +39,7 @@ When `saveAsTSV` is enabled, Bombcell saves TSV files **directly to your Kilosor
 | `cluster_signalToNoiseRatio.tsv` | Signal-to-noise ratio |
 | ... | (one file per quality metric) |
 
----
+
 
 ## Using quality metrics in Phy
 
@@ -54,7 +53,6 @@ The quality metrics will appear as columns in the Cluster view:
 
 ![Phy cluster view with Bombcell metrics](https://github.com/Julie-Fabre/bombcell/assets/29582008/42dd14ce-1d07-4743-8a34-d7604edc5c99)
 
----
 
 ## Tips
 
@@ -67,7 +65,6 @@ Phy rounds values below 0.01 in the display. For metrics with small values (like
 **Split/merged units:**
 Quality metrics are pre-computed, so any units you split or merge in Phy will not have updated quality metrics. You would need to re-run Bombcell after manual curation to update the metrics.
 
----
 
 ## File location
 
