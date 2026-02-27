@@ -2,7 +2,6 @@
 
 Beyond quality metrics, BombCell can compute electrophysiological properties for each unit. These properties are useful for characterizing neurons and classifying cell types.
 
----
 
 ## Overview
 
@@ -15,7 +14,6 @@ BombCell computes properties in four categories:
 | **ACG-based** | Post-spike suppression, tau rise, tau decay |
 | **Waveform-based** | Peak-to-trough duration, half-width, peak/trough ratio, number of peaks/troughs |
 
----
 
 ## Running Ephys Properties
 
@@ -61,7 +59,6 @@ paramEP = bc.ep.ephysPropValues();
 [ephysProperties, unitClassif] = bc.ep.ephysPropertiesPipeline(ephysKilosortPath, savePath, false, 'striatum');
 ```
 
----
 
 ## Computed Properties
 
@@ -103,7 +100,6 @@ paramEP = bc.ep.ephysPropValues();
 | `n_peaks` | Number of peaks in waveform | - |
 | `n_troughs` | Number of troughs in waveform | - |
 
----
 
 ## Parameters
 
@@ -130,7 +126,6 @@ ephys_param = {
 }
 ```
 
----
 
 ## Output Files
 
@@ -152,7 +147,6 @@ ephys_properties, param = load_ephys_properties(save_path)
 print(ephys_properties.columns)
 ```
 
----
 
 ## Cell Type Classification
 
@@ -172,7 +166,6 @@ cell_types = classify_striatum_cells(ephys_properties, ephys_param)
 cell_types = classify_cortex_cells(ephys_properties, ephys_param)
 ```
 
----
 
 ## Typical Workflow
 
@@ -214,7 +207,6 @@ for ct in set(cell_types):
     print(f"  {ct}: {n} ({100*n/len(cell_types):.1f}%)")
 ```
 
----
 
 ## References
 
