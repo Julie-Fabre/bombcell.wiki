@@ -4,8 +4,6 @@ BombCell provides tools to generate publication-ready methods text and supplemen
 
 
 
----
-
 ## Generating a Methods Section
 
 BombCell can automatically generate a methods paragraph with appropriate citations based on the exact parameters you used.
@@ -60,7 +58,6 @@ generate_methods_text(param, citation_style="inline")
 generate_methods_text(param, citation_style="numbered")
 ```
 
----
 
 ## Generating Supplementary Figures
 
@@ -96,7 +93,6 @@ If the auto-generated text is too detailed, here's a minimal version:
 }
 ```
 
----
 
 ## Reproducing Your Analysis
 
