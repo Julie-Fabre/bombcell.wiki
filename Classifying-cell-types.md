@@ -2,7 +2,6 @@
 
 BombCell can classify neurons based on their electrophysiological properties. Classification is available for striatum and cortex, based on established criteria from the literature.
 
----
 
 ## Supported Brain Regions
 
@@ -11,7 +10,6 @@ BombCell can classify neurons based on their electrophysiological properties. Cl
 | **Striatum** | MSN, FSI, TAN, UIN | [Peters et al., Nature 2021](https://www.nature.com/articles/s41586-020-03166-8) |
 | **Cortex** | Narrow-spiking, Wide-spiking | [Peters et al., Cell Reports 2022](https://www.cell.com/cell-reports/fulltext/S2211-1247(22)01337-7) |
 
----
 
 ## Classification Criteria
 
@@ -31,7 +29,7 @@ BombCell can classify neurons based on their electrophysiological properties. Cl
 | **Narrow-spiking** | Waveform duration ≤ 400 μs |
 | **Wide-spiking** | Waveform duration > 400 μs |
 
----
+
 
 ## Python Usage
 
@@ -94,7 +92,7 @@ plot_striatum_classification(ephys_properties, cell_types)
 plot_cortex_classification(ephys_properties, cell_types)
 ```
 
----
+
 
 ## MATLAB Usage
 
@@ -112,7 +110,6 @@ plot_cortex_classification(ephys_properties, cell_types)
 [ephysProperties, unitClassif] = bc.ep.ephysPropertiesPipeline(ephysKilosortPath, savePath, false, 'cortex');
 ```
 
----
 
 ## Classification Parameters
 
@@ -131,7 +128,6 @@ ephys_param = {
 }
 ```
 
----
 
 ## Output
 
@@ -152,7 +148,6 @@ Units are classified as `'Unknown'` if:
 - Required ephys properties could not be computed (e.g., too few spikes)
 - Property values are NaN
 
----
 
 ## Tips
 
@@ -188,7 +183,6 @@ quality_metrics['cell_type'] = cell_types
 quality_metrics.to_parquet(save_path + '/combined_metrics.parquet')
 ```
 
----
 
 ## Visualization Examples
 
