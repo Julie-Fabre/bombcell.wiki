@@ -2,7 +2,6 @@
 
 > **Variable naming:** Quality metrics are accessed as `quality_metrics["metricName"]` (Python) or `qMetric.metricName` (MATLAB). Parameters are accessed as `param["paramName"]` (Python) or `param.paramName` (MATLAB).
 
----
 
 ## Quality metrics
 
@@ -52,7 +51,6 @@
 | End of valid time window (s) | `useTheseTimesStop` | If `computeTimeChunks` | Used for subsequent metric calculations |
 | RPV tauR window index | `RPV_window_index` | Always | Internal: which tauR value was selected |
 
----
 
 ## Parameters
 
@@ -157,7 +155,6 @@
 | Compute distance metrics | `computeDistanceMetrics` | `False` | Disabled by default (slow) |
 | Number of channels for distance metrics | `nChannelsIsoDist` | `4` | |
 
----
 
 ## Classification thresholds
 
