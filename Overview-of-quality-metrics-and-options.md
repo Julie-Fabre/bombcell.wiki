@@ -2,7 +2,6 @@
 
 Bombcell is available in both **Python** and **MATLAB**. Both versions share the same core functionality and output formats, making it easy to switch between them or integrate with your existing workflow.
 
----
 
 ## Python Version
 
@@ -67,7 +66,6 @@ gui = bc.InteractiveUnitQualityGUI(kilosort_path, save_path)
 gui.show()
 ```
 
----
 
 ## MATLAB Version
 
@@ -109,7 +107,7 @@ unitQualityGuiHandle = bc.viz.unitQualityGUI_synced(memMapData, ephysData, qMetr
 - Set `param.plotGlobal = 1` to plot summary histograms and upset plots
 - Set `param.plotThis = 1` to plot per-unit detailed figures (generates many plots, use sparingly)
 
----
+
 
 ## Loading and saving data (Both versions)
 
@@ -138,7 +136,7 @@ param, quality_metrics = load_saved_metrics(save_path)
 [param, qMetric] = bc.load.loadSavedMetrics(savePath)
 ```
 
----
+
 
 ## Setting appropriate quality metric parameters and thresholds
 
@@ -152,7 +150,7 @@ We suggest first computing quality metrics with the default parameter values. Yo
 
 4. **Correlating with your measurements** - Plot your dependent variable as a function of each quality metric (see [Fig. 2 Harris et al., Nat. Neuro, 2016](https://www.nature.com/articles/nn.4365/figures/2))
 
----
+
 
 ## Running speed and bottlenecks
 
