@@ -2,7 +2,6 @@
 
 BombCell and [UnitMatch](https://github.com/EnnyvanBeest/UnitMatch) are designed to work together seamlessly. BombCell extracts quality metrics and raw waveforms that UnitMatch uses for cross-session unit tracking.
 
----
 
 ## Overview
 
@@ -13,7 +12,6 @@ The typical workflow is:
 
 BombCell creates a `RawWaveforms/` folder in each Kilosort output directory containing the waveform data that UnitMatch requires.
 
----
 
 ## Python Workflow
 
@@ -113,7 +111,6 @@ unique_ids = um.assign_unique_id(prob_matrix, clus_info, param)
 um.launch_gui(session_paths, prob_matrix, clus_info)
 ```
 
----
 
 ## MATLAB Workflow
 
@@ -158,7 +155,6 @@ UMparam.KSDir = KilosortPaths;
 [UniqueIDConversion, MatchTable] = UnitMatch(UMparam);
 ```
 
----
 
 ## Output Files
 
@@ -178,7 +174,6 @@ UMparam.KSDir = KilosortPaths;
 | `UnitMatch/UniqueIDConversion.mat/.npy` | Mapping of cluster IDs to unique tracked IDs |
 | `probability_templates.npy` | Within-session probability matrix (for Phy plugin) |
 
----
 
 ## Tips
 
@@ -201,7 +196,6 @@ good_cluster_ids = param['unique_templates'][good_mask]
 
 UnitMatch generates a `probability_templates.npy` file that can replace Phy's built-in similarity view. See the [UnitMatch Phy plugin](https://github.com/EnnyvanBeest/UnitMatch#phy-plugin) documentation.
 
----
 
 ## Troubleshooting
 
