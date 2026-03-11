@@ -1,11 +1,16 @@
-To maximize the quality of your data, we suggest:
+### Maximizing data quality
 
-* minimizing the noise and artefacts on your data. 
-    * To minimize noise and artefacts while recording, we recommend either:
-        * recording with either both a ground wire and reference wire going from the probe to the mouse,
-        * or with a ground wire and the internal reference (if using probes other than the 3A - the internal reference on these doesn't work well). 
-    * To remove artefacts from your recorded data, either:
-        * temporally align your channels with each other, before feeding this data into kilosort (which then common-average references the data, removing artefacts). Indeed, A to DC conversation on the probe base is done in batches of channels - [ie some channel batches will end being acquired slightly before/after others](https://billkarsh.github.io/SpikeGLX/help/catgt_tshift/catgt_tshift). Because of this, it is best to first align all channels before performing common average referencing. [This command line](https://billkarsh.github.io/SpikeGLX/#catgt) tool will temporally align the channels. 
-        * or use [pyKilosort](https://github.com/int-brain-lab/pykilosort), where this channel aligning and common-average referencing are already built-in.
+#### Grounding and referencing
 
-* fine-tuning kilosort's spike detection parameters. We recommend looking at your raw data and spikes detected by kilosort, to assess whether most spikes are being detected. If not, consider lowering kilosort's detection thresholds.
+Use either a ground wire plus reference wire from the probe to the mouse, or a ground wire plus the probe's internal reference (note: internal referencing works poorly on 3A probes).
+
+#### Removing artifacts: common average referencing (CAR)
+
+CAR is a noise-reduction step applied across channels. At each timepoint, the mean signal across all channels is computed and subtracted from every individual channel. The logic is that genuine neural signals — spikes — are spatially local, appearing on at most a few neighboring electrodes. Noise sources like electrical interference, motion artifacts, and slow drift tend to appear simultaneously across many or all channels. Subtracting the cross-channel mean therefore removes shared noise while leaving spike signals intact.
+For CAR to work correctly, the channels must first be temporally aligned. Analog-to-digital conversion on the probe base happens in batches of channels, meaning different channel groups are sampled at slightly different times. These offsets are small but not negligible at spike timescales: averaging across misaligned channels produces a smeared estimate of the shared noise, and subtracting it introduces artifacts rather than removing them.
+
+The recommended workflow is therefore: (1) use [CatGT](https://billkarsh.github.io/SpikeGLX/#catgt) ([details here](https://billkarsh.github.io/SpikeGLX/help/catgt_tshift/catgt_tshift)) to temporally align your channels and apply CAR, saving the resulting aligned, CAR'd file. (2) Pass this file into both Kilosort and Bombcell. Kilosort applies its own CAR internally but does not perform alignment and does not save the CAR'd data — so the aligned, CAR'd file from CatGT is what Bombcell requires for raw unit extraction.
+
+#### Spike detection
+
+Inspect your raw data alongside Kilosort's detected spikes to check whether detection looks complete. If spikes are being missed, lower Kilosort's detection thresholds.
